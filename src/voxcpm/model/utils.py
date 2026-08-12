@@ -37,18 +37,23 @@ def apply_generation_seed(seed: int) -> None:
         torch.cuda.manual_seed_all(seed)
 
 
+def _is_cjk_or_khmer(c: str) -> bool:
+    """Check if a character is Chinese (CJK Unified) or Khmer."""
+    return ("\u4e00" <= c <= "\u9fff") or ("\u1780" <= c <= "\u17ff")
+
+
 def mask_multichar_chinese_tokens(tokenizer: PreTrainedTokenizer):
-    """Create a tokenizer wrapper that converts multi-character Chinese tokens to single characters.
+    """Create a tokenizer wrapper that converts multi-character CJK/Khmer tokens to single characters.
 
     This function creates a wrapper around the provided tokenizer that automatically
-    splits multi-character Chinese tokens into individual characters. This is useful
-    for ensuring consistent tokenization of Chinese text.
+    splits multi-character Chinese and Khmer tokens into individual characters. This
+    is useful for ensuring consistent tokenization of Chinese and Khmer text.
 
     Args:
         tokenizer: The base tokenizer to wrap
 
     Returns:
-        A CharTokenizerWrapper instance that handles multi-character Chinese tokens
+        A CharTokenizerWrapper instance that handles multi-character CJK/Khmer tokens
 
     Example:
         >>> from transformers import LlamaTokenizerFast
@@ -56,9 +61,9 @@ def mask_multichar_chinese_tokens(tokenizer: PreTrainedTokenizer):
         >>> wrapped_tokenizer = mask_multichar_chinese_tokens(tokenizer)
         >>> tokens = wrapped_tokenizer("你好世界")
     """
-    # Pre-compute multi-character tokens (length >= 2, pure Chinese characters)
+    # Pre-compute multi-character tokens (length >= 2, pure Chinese or Khmer characters)
     multichar_tokens = {
-        token for token in tokenizer.vocab.keys() if len(token) >= 2 and all("\u4e00" <= c <= "\u9fff" for c in token)
+        token for token in tokenizer.vocab.keys() if len(token) >= 2 and all(_is_cjk_or_khmer(c) for c in token)
     }
 
     class CharTokenizerWrapper:

@@ -5,11 +5,17 @@ import inflect
 from wetext import Normalizer
 
 chinese_char_pattern = re.compile(r"[\u4e00-\u9fff]+")
+khmer_char_pattern = re.compile(r"[\u1780-\u17FF]+")
 
 
 # whether contain chinese character
 def contains_chinese(text):
     return bool(chinese_char_pattern.search(text))
+
+
+# whether contain khmer character
+def contains_khmer(text):
+    return bool(khmer_char_pattern.search(text))
 
 
 # replace special symbol
@@ -57,19 +63,23 @@ def spell_out_number(text: str, inflect_parser):
 # 3. split sentence according to puncatation
 def split_paragraph(text: str, tokenize, lang="zh", token_max_n=80, token_min_n=60, merge_len=20, comma_split=False):
     def calc_utt_length(_text: str):
-        if lang == "zh":
+        if lang in ("zh", "km"):
             return len(_text)
         else:
             return len(tokenize(_text))
 
     def should_merge(_text: str):
-        if lang == "zh":
+        if lang in ("zh", "km"):
             return len(_text) < merge_len
         else:
             return len(tokenize(_text)) < merge_len
 
-    if lang == "zh":
-        pounc = ["。", "？", "！", "；", "：", "、", ".", "?", "!", ";"]
+    if lang == "km":
+        # Khmer punctuation: \u17D4 (khan / period), \u17D5 (bariyoosan / full stop),
+        # plus common ASCII punctuation used in Khmer text
+        pounc = ["\u17D4", "\u17D5", "?", "!", ";", ".", "\u17D6"]
+    elif lang == "zh":
+        pounc = ["\u3002", "\uff1f", "\uff01", "\uff1b", "\uff1a", "\u3001", ".", "?", "!", ";"]
     else:
         pounc = [".", "?", "!", ";", ":"]
     if comma_split:
@@ -87,8 +97,10 @@ def split_paragraph(text: str, tokenize, lang="zh", token_max_n=80, token_min_n=
             else:
                 st = i + 1
     if len(utts) == 0:
-        if lang == "zh":
-            utts.append(text + "。")
+        if lang == "km":
+            utts.append(text + "\u17D4")
+        elif lang == "zh":
+            utts.append(text + "\u3002")
         else:
             utts.append(text + ".")
     final_utts = []
@@ -161,22 +173,38 @@ def clean_text(text):
 
 
 class TextNormalizer:
-    def __init__(self, tokenizer=None):
+    def __init__(self, tokenizer=None, km_segment=False):
         self.tokenizer = tokenizer
+        # Whether to insert word-boundary markers for Khmer (opt-in; see
+        # khmer_frontend.segment_words for the prosody trade-off).
+        self.km_segment = km_segment
         self.zh_tn_model = Normalizer(lang="zh", operator="tn", remove_erhua=True)
         self.en_tn_model = Normalizer(lang="en", operator="tn")
         self.inflect_parser = inflect.engine()
 
     def normalize(self, text, split=False):
         # 去除 Markdown 语法，去除表情符号，去除换行符
-        lang = "zh" if contains_chinese(text) else "en"
+        # Detect language: Khmer > Chinese > English
+        if contains_khmer(text):
+            lang = "km"
+        elif contains_chinese(text):
+            lang = "zh"
+        else:
+            lang = "en"
         text = clean_text(text)
-        if lang == "zh":
+        if lang == "km":
+            # Khmer is not supported by the wetext normalizer; use the dedicated
+            # Khmer frontend for number/symbol verbalization (+ optional word
+            # segmentation). clean_text already stripped markdown/emoji above.
+            from .khmer_frontend import normalize_khmer
+
+            text = normalize_khmer(text, segment=self.km_segment)
+        elif lang == "zh":
             text = text.replace(
-                "=", "等于"
-            )  # 修复 ”550 + 320 等于 870 千卡。“ 被错误正则为 ”五百五十加三百二十等于八七十千卡.“
-            if re.search(r"([\d$%^*_+≥≤≠×÷?=])", text):  # 避免 英文连字符被错误正则为减
-                text = re.sub(r"(?<=[a-zA-Z0-9])-(?=\d)", " - ", text)  # 修复 x-2 被正则为 x负2
+                "=", "\u7b49\u4e8e"
+            )  # \u4fee\u590d \u201c550 + 320 \u7b49\u4e8e 870 \u5343\u5361\u3002\u201d \u88ab\u9519\u8bef\u6b63\u5219\u4e3a \u201c\u4e94\u767e\u4e94\u5341\u52a0\u4e09\u767e\u4e8c\u5341\u7b49\u4e8e\u516b\u4e03\u5341\u5343\u5361.\u201d
+            if re.search(r"([\d$%^*_+\u2265\u2264\u2260\u00d7\u00f7?=])", text):  # \u907f\u514d \u82f1\u6587\u8fde\u5b57\u7b26\u88ab\u9519\u8bef\u6b63\u5219\u4e3a\u51cf
+                text = re.sub(r"(?<=[a-zA-Z0-9])-(?=\d)", " - ", text)  # \u4fee\u590d x-2 \u88ab\u6b63\u5219\u4e3a x\u8d1f2
             text = self.zh_tn_model.normalize(text)
             text = replace_blank(text)
             text = replace_corner_mark(text)

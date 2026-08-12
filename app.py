@@ -8,6 +8,7 @@ import gradio as gr
 from typing import Optional, Tuple
 from funasr import AutoModel
 from pathlib import Path
+from deep_translator import GoogleTranslator
 
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
@@ -146,11 +147,139 @@ _I18N_TRANSLATIONS = {
         "usage_instructions": _USAGE_INSTRUCTIONS_ZH,
         "examples_footer": _EXAMPLES_FOOTER_ZH,
     },
-    "zh-Hans": None,  # alias, filled below
-    "zh": None,  # alias, filled below
+    "km": {
+        "reference_audio_label": "Reference Audio (optional)",
+        "show_prompt_text_label": "Ultimate Cloning Mode",
+        "show_prompt_text_info": "Auto-transcribes reference audio for every vocal nuance reproduced.",
+        "target_text_label": "Target Text",
+        "generate_btn": "Generate Speech",
+        "generated_audio_label": "Generated Audio",
+        "advanced_settings_title": "Advanced Settings",
+        "voice_input_label": "Voice Input",
+        "voice_input_btn": "Transcribe Voice to Text",
+        "voice_append_label": "Append to existing text",
+        "char_counter_label": "Character Count",
+        "usage_instructions": _USAGE_INSTRUCTIONS_EN,
+        "examples_footer": _EXAMPLES_FOOTER_EN,
+    },
+    "zh-Hans": None,
+    "zh": None,
 }
 _I18N_TRANSLATIONS["zh-Hans"] = _I18N_TRANSLATIONS["zh-CN"]
 _I18N_TRANSLATIONS["zh"] = _I18N_TRANSLATIONS["zh-CN"]
+
+# Voice Presets for S-Voice (Male / Female / Specialty voices)
+VOICE_PRESETS = {
+    "Default / Custom": "",
+    "👨 Man - Deep & Authoritative": "A deep, warm, and authoritative male voice",
+    "👨 Man - Young & Energetic": "A young, energetic, and cheerful male voice",
+    "👨 Man - Professional News Anchor": "A professional male news anchor with clear diction",
+    "👨 Man - Calm & Gentle": "A calm, gentle, and soft male voice",
+    "👩 Woman - Warm & Friendly": "A warm, friendly, and gentle young woman's voice",
+    "👩 Woman - Professional & Corporate": "A professional and confident corporate female voice",
+    "👩 Woman - Soft & Calm": "A soft, quiet, and calming female voice",
+    "👩 Woman - News Anchor": "A clear, articulate female news anchor voice",
+    "👴 Senior Man - Wise & Mature": "A mature, wise, and deep elderly male voice",
+    "👧 Young Girl - Bright & Lively": "A bright, lively, and cute young girl's voice",
+}
+
+# Voice Styles & Emotions
+VOICE_STYLES = {
+    "Standard / Neutral": "",
+    "Warm & Friendly": "with a warm and friendly tone",
+    "Professional & Articulate": "speaking in a clear, professional tone",
+    "Energetic & Excited": "speaking energetically and with excitement",
+    "Calm & Relaxed": "speaking softly, calmly, and slowly",
+    "Serious & Authoritative": "with a serious and authoritative tone",
+    "Soft & Whispering": "in a soft, gentle whisper",
+    "Storyteller / Dramatic": "narrating expressively like a storyteller",
+    "Fast-Paced & Dynamic": "speaking quickly and dynamically",
+}
+
+# Language Sample Texts for Multi-Language Selector
+LANGUAGE_SAMPLE_TEXTS = {
+    "🇰🇭 Khmer (ខ្មែរ)": "VoxCPM2 គឺជាម៉ូដែលបំប្លែងអត្ថបទទៅជាសំឡេងច្រើនភាសាដ៏ច្នៃប្រឌិតពី ModelBest ដែលត្រូវបានរចនាឡើងដើម្បីបង្កើតសំឡេងដែលមានភាពរស់រវើក និងប្រាកដនិយមបំផុត។",
+    "🇺🇸 English": "VoxCPM2 is a creative multilingual TTS model from ModelBest, designed to generate highly realistic speech.",
+    "🇨🇳 Chinese (中文)": "VoxCPM2 是来自 ModelBest 的一个富有创意的多语言 TTS 模型，旨在生成高度逼真的语音。",
+    "🇯🇵 Japanese (日本語)": "VoxCPM2はModelBestによる多言語TTSモデルであり、非常にリアルな音声を生成するように設計されています。",
+    "🇰🇷 Korean (한국어)": "VoxCPM2는 ModelBest의 창의적인 다국어 TTS 모델로, 매우 사실적인 음성을 생성하도록 설계되었습니다.",
+    "🇪🇸 Spanish (Español)": "VoxCPM2 es un modelo TTS multilingüe creativo de ModelBest, diseñado para generar voz altamente realista.",
+    "🇫🇷 French (Français)": "VoxCPM2 est un modèle TTS multilingue créatif de ModelBest, conçu pour générer une parole extrêmement réaliste.",
+    "🇩🇪 German (Deutsch)": "VoxCPM2 ist ein kreatives mehrsprachiges TTS-Modell von ModelBest, das zur Erzeugung hochrealistischer Sprache entwickelt wurde.",
+    "🇻🇳 Vietnamese (Tiếng Việt)": "VoxCPM2 là một mô hình TTS đa ngôn ngữ sáng tạo từ ModelBest, được thiết kế để tạo ra giọng nói vô cùng chân thực.",
+    "🇹🇭 Thai (ไทย)": "VoxCPM2 เป็นโมเดล TTS สองภาษาเชิงสร้างสรรค์จาก ModelBest ที่ได้รับการออกแบบมาเพื่อสร้างเสียงพูดที่มีความสมจริงสูง",
+    "🇷🇺 Russian (Русский)": "VoxCPM2 — это творческая многоязычная модель TTS от ModelBest, разработанная для генерации высокореалистичной речи.",
+    "🇸🇦 Arabic (العربية)": "VoxCPM2 هو نموذج TTS متعدد اللغات مبتكر من ModelBest مصمم لإنشاء كلام واقعي للغاية.",
+}
+
+# Language Code Mapping for Translation
+LANGUAGE_CODE_MAP = {
+    "🇰🇭 Khmer (ខ្មែរ)": "km",
+    "🇺🇸 English": "en",
+    "🇨🇳 Chinese (中文)": "zh-CN",
+    "🇯🇵 Japanese (日本語)": "ja",
+    "🇰🇷 Korean (한국어)": "ko",
+    "🇪🇸 Spanish (Español)": "es",
+    "🇫🇷 French (Français)": "fr",
+    "🇩🇪 German (Deutsch)": "de",
+    "🇻🇳 Vietnamese (Tiếng Việt)": "vi",
+    "🇹🇭 Thai (ไทย)": "th",
+    "🇷🇺 Russian (Русский)": "ru",
+    "🇸🇦 Arabic (العربية)": "ar",
+}
+
+
+def perform_text_translation(text: str, target_lang_choice: str) -> str:
+    """Auto-translate text to selected target language choice using deep_translator."""
+    if not text or not text.strip():
+        return ""
+    target_code = LANGUAGE_CODE_MAP.get(target_lang_choice, "en")
+    paragraphs = text.split("\n")
+    translated_paragraphs = []
+    translator = GoogleTranslator(source="auto", target=target_code)
+
+    for p in paragraphs:
+        p_clean = p.strip()
+        if not p_clean:
+            translated_paragraphs.append("")
+            continue
+        if len(p_clean) > 3500:
+            chunks = [p_clean[i : i + 3500] for i in range(0, len(p_clean), 3500)]
+            translated_chunks = []
+            for c in chunks:
+                try:
+                    translated_chunks.append(translator.translate(c))
+                except Exception as e:
+                    logger.warning(f"Translation chunk error: {e}")
+                    translated_chunks.append(c)
+            translated_paragraphs.append(" ".join(translated_chunks))
+        else:
+            try:
+                translated_paragraphs.append(translator.translate(p_clean))
+            except Exception as e:
+                logger.warning(f"Translation paragraph error: {e}")
+    return "\n".join(translated_paragraphs)
+
+
+# Add voice input, S-Voice, style and char counter keys to en and zh-CN with defaults
+_I18N_TRANSLATIONS["en"].update({
+    "voice_input_label": "Voice Input \u2014 dictate your target text",
+    "voice_input_btn": "Transcribe Voice to Text",
+    "voice_append_label": "Append to existing text",
+    "char_counter_label": "Character Count",
+    "s_voice_label": "🎙️ S-Voice Presets (Male / Female)",
+    "voice_style_label": "🎭 Voice Style & Emotion",
+    "language_select_label": "🌐 Language Selector & Samples",
+})
+_I18N_TRANSLATIONS["zh-CN"].update({
+    "voice_input_label": "\u8bed\u97f3\u8f93\u5165 \u2014 \u901a\u8fc7\u8bed\u97f3\u586b\u5199\u76ee\u6807\u6587\u672c",
+    "voice_input_btn": "\u8bed\u97f3\u8f6c\u6587\u672c",
+    "voice_append_label": "\u8ffd\u52a0\u5230\u73b0\u6709\u6587\u672c",
+    "char_counter_label": "\u5b57\u7b26\u8ba1\u6570",
+    "s_voice_label": "🎙️ S-Voice 声音预设（男声/女声）",
+    "voice_style_label": "🎭 声音风格与情感",
+    "language_select_label": "🌐 语言选择与示例",
+})
 
 for _d in _I18N_TRANSLATIONS.values():
     if _d is not None:
@@ -162,6 +291,11 @@ I18N = gr.I18n(**_I18N_TRANSLATIONS)
 DEFAULT_TARGET_TEXT = (
     "VoxCPM2 is a creative multilingual TTS model from ModelBest, " "designed to generate highly realistic speech."
 )
+
+# Maximum character limit for the target text input.
+# Khmer byte-fallback tokenization produces ~3 tokens per character, so
+# 50 000 chars is a generous UI limit; the backend auto-chunks long texts.
+MAX_TARGET_TEXT_CHARS = 50000
 
 _CUSTOM_CSS = """
 .logo-container {
@@ -316,9 +450,17 @@ class VoxCPMDemo:
         if len(text) == 0:
             raise ValueError("Please input text to synthesize.")
 
+        # Validate text length — warn but don't block
+        if len(text) > MAX_TARGET_TEXT_CHARS:
+            logger.warning(
+                f"Input text is very long ({len(text)} chars, limit {MAX_TARGET_TEXT_CHARS}). "
+                "Generation may be slow or produce unexpected results."
+            )
+
         control = (control_instruction or "").strip()
         # Strip any parentheses (half-width/full-width) from control text to avoid
         # breaking the "(control)text" prompt format expected by the model.
+        # Preserve Khmer-specific brackets (U+17D4-U+17D6 are punctuation, not brackets).
         control = re.sub(r"[()（）]", "", control).strip()
         final_text = f"({control}){text}" if control else text
 
@@ -332,7 +474,7 @@ class VoxCPMDemo:
         else:
             logger.info(f"[Voice Design] control: {control[:50] if control else 'None'}...")
 
-        logger.info(f"Generating audio for text: '{final_text[:80]}...'")
+        logger.info(f"Generating audio for text: '{final_text[:80]}...' ({len(final_text)} chars)")
         generate_kwargs = self._build_generate_kwargs(
             final_text=final_text,
             audio_path=audio_path,
@@ -420,6 +562,92 @@ def create_demo_interface(demo: VoxCPMDemo):
             logger.warning(f"ASR recognition failed: {e}")
             return gr.update(value="")
 
+    def _update_char_counter(text_value: str) -> str:
+        """Return a formatted character / word count string."""
+        text = text_value or ""
+        char_count = len(text)
+        word_count = len(text.split()) if text.strip() else 0
+        return f"{char_count:,} chars / ~{word_count:,} words"
+
+    def _voice_to_text(voice_audio_path: Optional[str], append_mode: bool, existing_text: str):
+        """Transcribe voice input audio and populate / append to the Target Text field."""
+        if voice_audio_path is None:
+            raise gr.Error("Please record or upload audio first.")
+        try:
+            logger.info("Running ASR on voice input audio...")
+            asr_text = demo.prompt_wav_recognition(voice_audio_path)
+            if not asr_text or not asr_text.strip():
+                raise gr.Error("Could not transcribe audio. Please try again with clearer speech.")
+            logger.info(f"Voice input ASR result: {asr_text[:80]}...")
+            if append_mode and existing_text and existing_text.strip():
+                combined = existing_text.rstrip() + " " + asr_text.strip()
+                return combined, _update_char_counter(combined)
+            return asr_text.strip(), _update_char_counter(asr_text.strip())
+        except gr.Error:
+            raise
+        except Exception as e:
+            logger.warning(f"Voice input ASR failed: {e}")
+            raise gr.Error(f"Voice transcription failed: {e}")
+
+    def _on_voice_preset_change(voice_preset: str, style_preset: str) -> str:
+        """Combine selected S-Voice preset and Voice Style into Control Instruction."""
+        base_voice = VOICE_PRESETS.get(voice_preset, "")
+        style_desc = VOICE_STYLES.get(style_preset, "")
+        if base_voice and style_desc:
+            return f"{base_voice}, {style_desc}"
+        elif base_voice:
+            return base_voice
+        elif style_desc:
+            return f"A voice {style_desc}"
+        return ""
+
+    def _on_language_change(lang_choice: str, current_text: str, auto_translate: bool) -> Tuple[str, str]:
+        """When language dropdown changes:
+        - If auto_translate is enabled and text is custom, automatically translate current_text into the selected language!
+        - If text is empty or is a default sample, load the sample text for that language.
+        """
+        curr = (current_text or "").strip()
+        sample_texts = set(LANGUAGE_SAMPLE_TEXTS.values())
+        sample_texts.add(DEFAULT_TARGET_TEXT.strip())
+
+        if not curr or curr in sample_texts:
+            new_sample = LANGUAGE_SAMPLE_TEXTS.get(lang_choice, DEFAULT_TARGET_TEXT)
+            return new_sample, _update_char_counter(new_sample)
+
+        # Custom text present — auto-translate if enabled, else preserve
+        if auto_translate:
+            try:
+                logger.info(f"Auto-translating text to target language: {lang_choice}")
+                translated = perform_text_translation(current_text, lang_choice)
+                return translated, _update_char_counter(translated)
+            except Exception as e:
+                logger.warning(f"Auto translation failed: {e}")
+                return current_text, _update_char_counter(current_text)
+
+        return current_text, _update_char_counter(current_text)
+
+    def _translate_target_text(lang_choice: str, current_text: str) -> Tuple[str, str]:
+        """Translate current_text to selected language when Translate button is clicked."""
+        curr = (current_text or "").strip()
+        if not curr:
+            raise gr.Error("Please enter or paste text to translate.")
+        try:
+            logger.info(f"Translating text to target language: {lang_choice}")
+            translated = perform_text_translation(current_text, lang_choice)
+            return translated, _update_char_counter(translated)
+        except Exception as e:
+            logger.warning(f"Translation failed: {e}")
+            raise gr.Error(f"Translation failed: {e}")
+
+    def _load_sample_text(lang_choice: str) -> Tuple[str, str]:
+        """Explicitly load sample text for selected language when button is clicked."""
+        sample_text = LANGUAGE_SAMPLE_TEXTS.get(lang_choice, DEFAULT_TARGET_TEXT)
+        return sample_text, _update_char_counter(sample_text)
+
+    def _clear_target_text() -> Tuple[str, str]:
+        """Clear target text area."""
+        return "", _update_char_counter("")
+
     with gr.Blocks() as interface:
         gr.HTML(
             '<div class="logo-container">'
@@ -449,17 +677,92 @@ def create_demo_interface(demo: VoxCPMDemo):
                     lines=2,
                     visible=False,
                 )
+
+                # --- S-Voice & Style Selectors ---
+                with gr.Row():
+                    s_voice = gr.Dropdown(
+                        choices=list(VOICE_PRESETS.keys()),
+                        value="Default / Custom",
+                        label=I18N("s_voice_label"),
+                    )
+                    voice_style = gr.Dropdown(
+                        choices=list(VOICE_STYLES.keys()),
+                        value="Standard / Neutral",
+                        label=I18N("voice_style_label"),
+                    )
+
                 control_instruction = gr.Textbox(
                     value="",
                     label=I18N("control_label"),
                     placeholder=I18N("control_placeholder"),
                     lines=2,
                 )
+
+                # --- Language Selector, Translation & Utility Buttons ---
+                with gr.Row():
+                    language_select = gr.Dropdown(
+                        choices=list(LANGUAGE_SAMPLE_TEXTS.keys()),
+                        value="🇺🇸 English",
+                        label=I18N("language_select_label"),
+                        scale=3,
+                    )
+                    translate_btn = gr.Button(
+                        "🌐 Translate Text",
+                        variant="primary",
+                        size="sm",
+                        scale=1,
+                    )
+                    load_sample_btn = gr.Button(
+                        "📋 Sample",
+                        variant="secondary",
+                        size="sm",
+                        scale=1,
+                    )
+                    clear_text_btn = gr.Button(
+                        "🗑️ Clear",
+                        variant="stop",
+                        size="sm",
+                        scale=1,
+                    )
+
+                auto_translate_toggle = gr.Checkbox(
+                    value=True,
+                    label="⚡ Auto-translate target text when language selection changes",
+                    elem_classes=["switch-toggle"],
+                )
+
                 text = gr.Textbox(
                     value=DEFAULT_TARGET_TEXT,
                     label=I18N("target_text_label"),
-                    lines=3,
+                    lines=8,
+                    max_lines=30,
+                    max_length=MAX_TARGET_TEXT_CHARS,
                 )
+                char_counter = gr.Textbox(
+                    value=_update_char_counter(DEFAULT_TARGET_TEXT),
+                    label=I18N("char_counter_label"),
+                    interactive=False,
+                    max_lines=1,
+                )
+
+                # --- Voice Input Section ---
+                with gr.Accordion(I18N("voice_input_label"), open=False):
+                    voice_input_audio = gr.Audio(
+                        sources=["microphone", "upload"],
+                        type="filepath",
+                        label=I18N("voice_input_label"),
+                    )
+                    with gr.Row():
+                        voice_append_mode = gr.Checkbox(
+                            value=True,
+                            label=I18N("voice_append_label"),
+                            elem_classes=["switch-toggle"],
+                        )
+                        voice_to_text_btn = gr.Button(
+                            I18N("voice_input_btn"),
+                            variant="secondary",
+                            size="sm",
+                        )
 
                 with gr.Accordion(I18N("advanced_settings_title"), open=False):
                     DoDenoisePromptAudio = gr.Checkbox(
@@ -510,6 +813,71 @@ def create_demo_interface(demo: VoxCPMDemo):
             with gr.Column():
                 audio_output = gr.Audio(label=I18N("generated_audio_label"))
                 gr.Markdown(I18N("examples_footer"))
+
+        # --- Event Wiring ---
+
+        # S-Voice and Voice Style changes update Control Instruction
+        s_voice.change(
+            fn=_on_voice_preset_change,
+            inputs=[s_voice, voice_style],
+            outputs=[control_instruction],
+            show_progress=False,
+        )
+
+        voice_style.change(
+            fn=_on_voice_preset_change,
+            inputs=[s_voice, voice_style],
+            outputs=[control_instruction],
+            show_progress=False,
+        )
+
+        # Language selection auto-translates target text (or loads sample if empty)
+        language_select.change(
+            fn=_on_language_change,
+            inputs=[language_select, text, auto_translate_toggle],
+            outputs=[text, char_counter],
+            show_progress=True,
+        )
+
+        # Translate button explicitly translates current text to selected language
+        translate_btn.click(
+            fn=_translate_target_text,
+            inputs=[language_select, text],
+            outputs=[text, char_counter],
+            show_progress=True,
+        )
+
+        # Load sample text button explicitly loads the sample text for selected language
+        load_sample_btn.click(
+            fn=_load_sample_text,
+            inputs=[language_select],
+            outputs=[text, char_counter],
+            show_progress=False,
+        )
+
+        # Clear text button empties the target text box
+        clear_text_btn.click(
+            fn=_clear_target_text,
+            inputs=[],
+            outputs=[text, char_counter],
+            show_progress=False,
+        )
+
+        # Character counter update on text change
+        text.change(
+            fn=_update_char_counter,
+            inputs=[text],
+            outputs=[char_counter],
+            show_progress=False,
+        )
+
+        # Voice-to-text transcription
+        voice_to_text_btn.click(
+            fn=_voice_to_text,
+            inputs=[voice_input_audio, voice_append_mode, text],
+            outputs=[text, char_counter],
+            show_progress=True,
+        )
 
         show_prompt_text.change(
             fn=_on_toggle_instant,
@@ -604,3 +972,4 @@ if __name__ == "__main__":
         server_port=args.port,
         device=args.device,
     )
+import time; time.sleep(86400)

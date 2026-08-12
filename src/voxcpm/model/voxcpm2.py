@@ -403,6 +403,7 @@ class VoxCPM2Model(nn.Module):
         wav_path: str,
         padding_mode: str = "right",
         trim_silence_vad: bool = False,
+        max_duration: Optional[float] = None,
     ) -> torch.Tensor:
         """Load, trim, pad and VAE-encode an audio file.
 
@@ -410,11 +411,17 @@ class VoxCPM2Model(nn.Module):
             wav_path: path to the audio file.
             padding_mode: "right" (default) or "left" padding for alignment.
             trim_silence_vad: whether to apply VAD-based silence trimming.
+            max_duration: maximum audio duration in seconds to load/encode (optimizes reference audio speed).
 
         Returns:
             audio_feat: (T, P, D) tensor of latent patches.
         """
-        audio, _ = librosa.load(wav_path, sr=self._encode_sample_rate, mono=True)
+        audio, _ = librosa.load(
+            wav_path,
+            sr=self._encode_sample_rate,
+            mono=True,
+            duration=max_duration,
+        )
         audio = torch.from_numpy(audio).unsqueeze(0)
         if trim_silence_vad:
             audio = _trim_audio_silence_vad(audio, self._encode_sample_rate, max_silence_ms=200.0)
@@ -503,7 +510,8 @@ class VoxCPM2Model(nn.Module):
             ref_feat = self._encode_wav(
                 reference_wav_path,
                 padding_mode="right",
-                trim_silence_vad=trim_silence_vad,
+                trim_silence_vad=True,
+                max_duration=10.0,
             )
             prompt_feat = self._encode_wav(prompt_wav_path, padding_mode="left", trim_silence_vad=trim_silence_vad)
             prompt_audio_length = prompt_feat.size(0)
@@ -550,7 +558,8 @@ class VoxCPM2Model(nn.Module):
             ref_feat = self._encode_wav(
                 reference_wav_path,
                 padding_mode="right",
-                trim_silence_vad=trim_silence_vad,
+                trim_silence_vad=True,
+                max_duration=10.0,
             )
             ref_tokens, ref_feats, ref_t_mask, ref_a_mask = self._make_ref_prefix(ref_feat, text_token.device)
 
@@ -731,7 +740,8 @@ class VoxCPM2Model(nn.Module):
             cache["ref_audio_feat"] = self._encode_wav(
                 reference_wav_path,
                 padding_mode="right",
-                trim_silence_vad=trim_silence_vad,
+                trim_silence_vad=True,
+                max_duration=10.0,
             )
 
         if prompt_wav_path and prompt_text is not None:

@@ -62,6 +62,9 @@ dev = [
 timestamps = [
     "stable-ts>=2.19.1",
 ]
+khmer = [
+    "khmer-nltk>=1.6",
+]
 
 [project.scripts]
 voxcpm = "voxcpm.cli:main"

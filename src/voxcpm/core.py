@@ -2,9 +2,10 @@ import os
 import sys
 import re
 import json
+import random
 import tempfile
 import numpy as np
-from typing import Generator, Optional
+from typing import Generator, List, Optional
 from huggingface_hub import snapshot_download
 from .model.voxcpm import VoxCPMModel, LoRAConfig
 from .model.voxcpm2 import VoxCPM2Model
@@ -174,6 +175,39 @@ class VoxCPM:
             **kwargs,
         )
 
+    @staticmethod
+    def _plan_chunks(
+        text: str,
+        chunk_long_text: Optional[bool],
+        chunk_max_tokens: int,
+        chunk_min_tokens: int,
+    ) -> List[str]:
+        """Split ``text`` into sentence-sized chunks for pipelined synthesis.
+
+        Returns ``[text]`` unchanged when chunking is disabled or the text is a
+        single sentence, so short-text behaviour is identical to before.
+        """
+        if chunk_long_text is False:
+            return [text]
+        from .utils.text_normalize import contains_chinese, contains_khmer, split_paragraph
+
+        if contains_khmer(text):
+            lang = "km"
+        elif contains_chinese(text):
+            lang = "zh"
+        else:
+            lang = "en"
+        chunks = split_paragraph(
+            text,
+            tokenize=str.split,  # word-count proxy for non-zh/km languages
+            lang=lang,
+            token_max_n=chunk_max_tokens,
+            token_min_n=chunk_min_tokens,
+        )
+        # Auto mode (None) and explicit True both chunk; only keep the split
+        # when it actually produced more than one piece.
+        return chunks if len(chunks) > 1 else [text]
+
     def generate(self, *args, **kwargs) -> np.ndarray:
         return next_and_close(self._generate(*args, streaming=False, **kwargs))
 
@@ -189,7 +223,7 @@ class VoxCPM:
         cfg_value: float = 2.0,
         inference_timesteps: int = 10,
         min_len: int = 2,
-        max_len: int = 4096,
+        max_len: int = 8192,
         normalize: bool = False,
         denoise: bool = False,
         retry_badcase: bool = True,
@@ -197,6 +231,9 @@ class VoxCPM:
         retry_badcase_ratio_threshold: float = 6.0,
         streaming: bool = False,
         seed: Optional[int] = None,
+        chunk_long_text: Optional[bool] = None,
+        chunk_max_tokens: int = 80,
+        chunk_min_tokens: int = 60,
     ) -> Generator[np.ndarray, None, None]:
         """Synthesize speech for the given text and return a single waveform.
 
@@ -220,6 +257,17 @@ class VoxCPM:
             retry_badcase_ratio_threshold: Threshold for audio-to-text ratio.
             streaming: Whether to return a generator of audio chunks.
             seed: Optional random seed for reproducibility.
+            chunk_long_text: Whether to split long text into sentences and
+                synthesize them one after another (lower time-to-first-audio,
+                more stable long-form output). ``None`` (default) auto-enables
+                it whenever the text spans more than one sentence chunk;
+                ``True``/``False`` force it on/off. Voice stays consistent
+                across chunks: the reference prompt cache is reused and, in
+                zero-shot mode, a single seed is shared across all chunks.
+            chunk_max_tokens: Soft upper bound (chars for zh/km, words otherwise)
+                per synthesized chunk.
+            chunk_min_tokens: Lower bound below which a trailing chunk is merged
+                into the previous one.
         Returns:
             Generator of numpy.ndarray: 1D waveform array (float32) on CPU.
             Yields audio chunks for each generation step if ``streaming=True``,
@@ -285,29 +333,47 @@ class VoxCPM:
                     self.text_normalizer = TextNormalizer()
                 text = self.text_normalizer.normalize(text)
 
-            generate_result = self.tts_model._generate_with_prompt_cache(
-                target_text=text,
-                prompt_cache=fixed_prompt_cache,
-                min_len=min_len,
-                max_len=max_len,
-                inference_timesteps=inference_timesteps,
-                cfg_value=cfg_value,
-                retry_badcase=retry_badcase,
-                retry_badcase_max_times=retry_badcase_max_times,
-                retry_badcase_ratio_threshold=retry_badcase_ratio_threshold,
-                streaming=streaming,
-                seed=seed,
-            )
+            # Split long text into sentence-sized chunks so the first audio is
+            # produced from just the first sentence (low latency) and long-form
+            # generation stays stable. Short single-sentence text is unchanged.
+            chunks = self._plan_chunks(text, chunk_long_text, chunk_max_tokens, chunk_min_tokens)
+
+            # Keep the voice consistent across chunks. A reference prompt cache
+            # already anchors timbre; in zero-shot mode we additionally pin a
+            # single seed so every sentence uses the same voice.
+            effective_seed = seed
+            if len(chunks) > 1 and effective_seed is None and fixed_prompt_cache is None:
+                effective_seed = random.randint(0, 2**31 - 1)
+
+            def _run_chunk(chunk_text: str):
+                return self.tts_model._generate_with_prompt_cache(
+                    target_text=chunk_text,
+                    prompt_cache=fixed_prompt_cache,
+                    min_len=min_len,
+                    max_len=max_len,
+                    inference_timesteps=inference_timesteps,
+                    cfg_value=cfg_value,
+                    retry_badcase=retry_badcase,
+                    retry_badcase_max_times=retry_badcase_max_times,
+                    retry_badcase_ratio_threshold=retry_badcase_ratio_threshold,
+                    streaming=streaming,
+                    seed=effective_seed,
+                )
 
             if streaming:
-                try:
-                    for wav, _, _ in generate_result:
-                        yield wav.squeeze(0).cpu().numpy()
-                finally:
-                    generate_result.close()
+                for chunk_text in chunks:
+                    generate_result = _run_chunk(chunk_text)
+                    try:
+                        for wav, _, _ in generate_result:
+                            yield wav.squeeze(0).cpu().numpy()
+                    finally:
+                        generate_result.close()
             else:
-                wav, _, _ = next_and_close(generate_result)
-                yield wav.squeeze(0).cpu().numpy()
+                parts = []
+                for chunk_text in chunks:
+                    wav, _, _ = next_and_close(_run_chunk(chunk_text))
+                    parts.append(wav.squeeze(0).cpu().numpy())
+                yield parts[0] if len(parts) == 1 else np.concatenate(parts)
 
         finally:
             for tmp_path in temp_files:
