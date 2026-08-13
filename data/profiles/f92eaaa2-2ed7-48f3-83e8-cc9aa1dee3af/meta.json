@@ -1,0 +1,11 @@
+{
+  "id": "f92eaaa2-2ed7-48f3-83e8-cc9aa1dee3af",
+  "name": "Koda",
+  "description": "Koda main character",
+  "control_instruction": "A strong, bright, lively, and cute young girl's voice",
+  "voice_preset": "\ud83d\udc67 Young Girl - Bright & Lively",
+  "voice_style": "Standard / Neutral",
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "has_reference_audio": false
+}

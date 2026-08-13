@@ -1,6 +1,7 @@
 import os
 import re
 import sys
+import uuid as _uuid
 import logging
 import random
 import numpy as np
@@ -14,6 +15,10 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 import voxcpm
 from voxcpm.model.utils import resolve_runtime_device
+from voxcpm.storage import VoiceProfile, get_profile_store
+from voxcpm.script_parser import parse_script, get_characters, THEMES
+import zipfile
+from voxcpm.audio_assembler import assemble, assemble_with_timings, generate_srt, save_wav as save_wav_file
 
 logging.basicConfig(
     level=logging.INFO,
@@ -263,7 +268,7 @@ def perform_text_translation(text: str, target_lang_choice: str) -> str:
 
 # Add voice input, S-Voice, style and char counter keys to en and zh-CN with defaults
 _I18N_TRANSLATIONS["en"].update({
-    "voice_input_label": "Voice Input \u2014 dictate your target text",
+    "voice_input_label": "Voice Input — dictate your target text",
     "voice_input_btn": "Transcribe Voice to Text",
     "voice_append_label": "Append to existing text",
     "char_counter_label": "Character Count",
@@ -272,10 +277,10 @@ _I18N_TRANSLATIONS["en"].update({
     "language_select_label": "🌐 Language Selector & Samples",
 })
 _I18N_TRANSLATIONS["zh-CN"].update({
-    "voice_input_label": "\u8bed\u97f3\u8f93\u5165 \u2014 \u901a\u8fc7\u8bed\u97f3\u586b\u5199\u76ee\u6807\u6587\u672c",
-    "voice_input_btn": "\u8bed\u97f3\u8f6c\u6587\u672c",
-    "voice_append_label": "\u8ffd\u52a0\u5230\u73b0\u6709\u6587\u672c",
-    "char_counter_label": "\u5b57\u7b26\u8ba1\u6570",
+    "voice_input_label": "语音输入 — 通过语音填写目标文本",
+    "voice_input_btn": "语音转文本",
+    "voice_append_label": "追加到现有文本",
+    "char_counter_label": "字符计数",
     "s_voice_label": "🎙️ S-Voice 声音预设（男声/女声）",
     "voice_style_label": "🎭 声音风格与情感",
     "language_select_label": "🌐 语言选择与示例",
@@ -293,8 +298,6 @@ DEFAULT_TARGET_TEXT = (
 )
 
 # Maximum character limit for the target text input.
-# Khmer byte-fallback tokenization produces ~3 tokens per character, so
-# 50 000 chars is a generous UI limit; the backend auto-chunks long texts.
 MAX_TARGET_TEXT_CHARS = 50000
 
 _CUSTOM_CSS = """
@@ -450,7 +453,6 @@ class VoxCPMDemo:
         if len(text) == 0:
             raise ValueError("Please input text to synthesize.")
 
-        # Validate text length — warn but don't block
         if len(text) > MAX_TARGET_TEXT_CHARS:
             logger.warning(
                 f"Input text is very long ({len(text)} chars, limit {MAX_TARGET_TEXT_CHARS}). "
@@ -458,9 +460,6 @@ class VoxCPMDemo:
             )
 
         control = (control_instruction or "").strip()
-        # Strip any parentheses (half-width/full-width) from control text to avoid
-        # breaking the "(control)text" prompt format expected by the model.
-        # Preserve Khmer-specific brackets (U+17D4-U+17D6 are punctuation, not brackets).
         control = re.sub(r"[()（）]", "", control).strip()
         final_text = f"({control}){text}" if control else text
 
@@ -538,7 +537,6 @@ def create_demo_interface(demo: VoxCPMDemo):
         return (sr, wav_np), last_successful_seed
 
     def _on_toggle_instant(checked):
-        """Instant UI toggle — no ASR, no blocking."""
         if checked:
             return (
                 gr.update(visible=True, value="", placeholder="Recognizing reference audio..."),
@@ -550,7 +548,6 @@ def create_demo_interface(demo: VoxCPMDemo):
         )
 
     def _run_asr_if_needed(checked, audio_path):
-        """Run ASR after the UI has updated. Only when toggled ON."""
         if not checked or not audio_path:
             return gr.update()
         try:
@@ -563,14 +560,12 @@ def create_demo_interface(demo: VoxCPMDemo):
             return gr.update(value="")
 
     def _update_char_counter(text_value: str) -> str:
-        """Return a formatted character / word count string."""
         text = text_value or ""
         char_count = len(text)
         word_count = len(text.split()) if text.strip() else 0
         return f"{char_count:,} chars / ~{word_count:,} words"
 
     def _voice_to_text(voice_audio_path: Optional[str], append_mode: bool, existing_text: str):
-        """Transcribe voice input audio and populate / append to the Target Text field."""
         if voice_audio_path is None:
             raise gr.Error("Please record or upload audio first.")
         try:
@@ -590,7 +585,6 @@ def create_demo_interface(demo: VoxCPMDemo):
             raise gr.Error(f"Voice transcription failed: {e}")
 
     def _on_voice_preset_change(voice_preset: str, style_preset: str) -> str:
-        """Combine selected S-Voice preset and Voice Style into Control Instruction."""
         base_voice = VOICE_PRESETS.get(voice_preset, "")
         style_desc = VOICE_STYLES.get(style_preset, "")
         if base_voice and style_desc:
@@ -602,10 +596,6 @@ def create_demo_interface(demo: VoxCPMDemo):
         return ""
 
     def _on_language_change(lang_choice: str, current_text: str, auto_translate: bool) -> Tuple[str, str]:
-        """When language dropdown changes:
-        - If auto_translate is enabled and text is custom, automatically translate current_text into the selected language!
-        - If text is empty or is a default sample, load the sample text for that language.
-        """
         curr = (current_text or "").strip()
         sample_texts = set(LANGUAGE_SAMPLE_TEXTS.values())
         sample_texts.add(DEFAULT_TARGET_TEXT.strip())
@@ -614,7 +604,6 @@ def create_demo_interface(demo: VoxCPMDemo):
             new_sample = LANGUAGE_SAMPLE_TEXTS.get(lang_choice, DEFAULT_TARGET_TEXT)
             return new_sample, _update_char_counter(new_sample)
 
-        # Custom text present — auto-translate if enabled, else preserve
         if auto_translate:
             try:
                 logger.info(f"Auto-translating text to target language: {lang_choice}")
@@ -627,7 +616,6 @@ def create_demo_interface(demo: VoxCPMDemo):
         return current_text, _update_char_counter(current_text)
 
     def _translate_target_text(lang_choice: str, current_text: str) -> Tuple[str, str]:
-        """Translate current_text to selected language when Translate button is clicked."""
         curr = (current_text or "").strip()
         if not curr:
             raise gr.Error("Please enter or paste text to translate.")
@@ -640,284 +628,764 @@ def create_demo_interface(demo: VoxCPMDemo):
             raise gr.Error(f"Translation failed: {e}")
 
     def _load_sample_text(lang_choice: str) -> Tuple[str, str]:
-        """Explicitly load sample text for selected language when button is clicked."""
         sample_text = LANGUAGE_SAMPLE_TEXTS.get(lang_choice, DEFAULT_TARGET_TEXT)
         return sample_text, _update_char_counter(sample_text)
 
     def _clear_target_text() -> Tuple[str, str]:
-        """Clear target text area."""
         return "", _update_char_counter("")
 
-    with gr.Blocks() as interface:
+    with gr.Blocks(theme=_APP_THEME, css=_CUSTOM_CSS) as interface:
         gr.HTML(
             '<div class="logo-container">'
             '<img src="/gradio_api/file=assets/voxcpm_logo.png" alt="VoxCPM Logo">'
             "</div>"
         )
 
-        gr.Markdown(I18N("usage_instructions"))
+        with gr.Tabs():
 
-        with gr.Row():
-            with gr.Column():
-                reference_wav = gr.Audio(
-                    sources=["upload", "microphone"],
-                    type="filepath",
-                    label=I18N("reference_audio_label"),
-                )
-                show_prompt_text = gr.Checkbox(
-                    value=False,
-                    label=I18N("show_prompt_text_label"),
-                    info=I18N("show_prompt_text_info"),
-                    elem_classes=["switch-toggle"],
-                )
-                prompt_text = gr.Textbox(
-                    value="",
-                    label=I18N("prompt_text_label"),
-                    placeholder=I18N("prompt_text_placeholder"),
-                    lines=2,
-                    visible=False,
-                )
+            # ─────────────────────────────────────────────────────────────
+            # Tab 1: Generate
+            # ─────────────────────────────────────────────────────────────
+            with gr.Tab("🎙️ Generate"):
+                gr.Markdown(I18N("usage_instructions"))
 
-                # --- S-Voice & Style Selectors ---
                 with gr.Row():
-                    s_voice = gr.Dropdown(
-                        choices=list(VOICE_PRESETS.keys()),
-                        value="Default / Custom",
-                        label=I18N("s_voice_label"),
-                    )
-                    voice_style = gr.Dropdown(
-                        choices=list(VOICE_STYLES.keys()),
-                        value="Standard / Neutral",
-                        label=I18N("voice_style_label"),
-                    )
-
-                control_instruction = gr.Textbox(
-                    value="",
-                    label=I18N("control_label"),
-                    placeholder=I18N("control_placeholder"),
-                    lines=2,
-                )
-
-                # --- Language Selector, Translation & Utility Buttons ---
-                with gr.Row():
-                    language_select = gr.Dropdown(
-                        choices=list(LANGUAGE_SAMPLE_TEXTS.keys()),
-                        value="🇺🇸 English",
-                        label=I18N("language_select_label"),
-                        scale=3,
-                    )
-                    translate_btn = gr.Button(
-                        "🌐 Translate Text",
-                        variant="primary",
-                        size="sm",
-                        scale=1,
-                    )
-                    load_sample_btn = gr.Button(
-                        "📋 Sample",
-                        variant="secondary",
-                        size="sm",
-                        scale=1,
-                    )
-                    clear_text_btn = gr.Button(
-                        "🗑️ Clear",
-                        variant="stop",
-                        size="sm",
-                        scale=1,
-                    )
-
-                auto_translate_toggle = gr.Checkbox(
-                    value=True,
-                    label="⚡ Auto-translate target text when language selection changes",
-                    elem_classes=["switch-toggle"],
-                )
-
-                text = gr.Textbox(
-                    value=DEFAULT_TARGET_TEXT,
-                    label=I18N("target_text_label"),
-                    lines=8,
-                    max_lines=30,
-                    max_length=MAX_TARGET_TEXT_CHARS,
-                )
-                char_counter = gr.Textbox(
-                    value=_update_char_counter(DEFAULT_TARGET_TEXT),
-                    label=I18N("char_counter_label"),
-                    interactive=False,
-                    max_lines=1,
-                )
-
-                # --- Voice Input Section ---
-                with gr.Accordion(I18N("voice_input_label"), open=False):
-                    voice_input_audio = gr.Audio(
-                        sources=["microphone", "upload"],
-                        type="filepath",
-                        label=I18N("voice_input_label"),
-                    )
-                    with gr.Row():
-                        voice_append_mode = gr.Checkbox(
-                            value=True,
-                            label=I18N("voice_append_label"),
+                    with gr.Column():
+                        reference_wav = gr.Audio(
+                            sources=["upload", "microphone"],
+                            type="filepath",
+                            label=I18N("reference_audio_label"),
+                        )
+                        show_prompt_text = gr.Checkbox(
+                            value=False,
+                            label=I18N("show_prompt_text_label"),
+                            info=I18N("show_prompt_text_info"),
                             elem_classes=["switch-toggle"],
                         )
-                        voice_to_text_btn = gr.Button(
-                            I18N("voice_input_btn"),
-                            variant="secondary",
-                            size="sm",
+                        prompt_text = gr.Textbox(
+                            value="",
+                            label=I18N("prompt_text_label"),
+                            placeholder=I18N("prompt_text_placeholder"),
+                            lines=2,
+                            visible=False,
                         )
 
-                with gr.Accordion(I18N("advanced_settings_title"), open=False):
-                    DoDenoisePromptAudio = gr.Checkbox(
-                        value=False,
-                        label=I18N("ref_denoise_label"),
-                        elem_classes=["switch-toggle"],
-                        info=I18N("ref_denoise_info"),
-                    )
-                    DoNormalizeText = gr.Checkbox(
-                        value=False,
-                        label=I18N("normalize_label"),
-                        elem_classes=["switch-toggle"],
-                        info=I18N("normalize_info"),
-                    )
-                    cfg_value = gr.Slider(
-                        minimum=1.0,
-                        maximum=3.0,
-                        value=2.0,
-                        step=0.1,
-                        label=I18N("cfg_label"),
-                        info=I18N("cfg_info"),
-                    )
-                    dit_steps = gr.Slider(
-                        minimum=1,
-                        maximum=50,
-                        value=10,
-                        step=1,
-                        label=I18N("dit_steps_label"),
-                        info=I18N("dit_steps_info"),
-                    )
-                    with gr.Row():
-                        seed_value = gr.Number(
-                            value=random.randint(0, 2**32 - 1),
-                            precision=0,
-                            label=I18N("seed_label"),
-                            info=I18N("seed_info"),
+                        with gr.Row():
+                            s_voice = gr.Dropdown(
+                                choices=list(VOICE_PRESETS.keys()),
+                                value="Default / Custom",
+                                label=I18N("s_voice_label"),
+                            )
+                            voice_style = gr.Dropdown(
+                                choices=list(VOICE_STYLES.keys()),
+                                value="Standard / Neutral",
+                                label=I18N("voice_style_label"),
+                            )
+
+                        control_instruction = gr.Textbox(
+                            value="",
+                            label=I18N("control_label"),
+                            placeholder=I18N("control_placeholder"),
+                            lines=2,
+                        )
+
+                        with gr.Row():
+                            language_select = gr.Dropdown(
+                                choices=list(LANGUAGE_SAMPLE_TEXTS.keys()),
+                                value="🇺🇸 English",
+                                label=I18N("language_select_label"),
+                                scale=3,
+                            )
+                            translate_btn = gr.Button(
+                                "🌐 Translate Text",
+                                variant="primary",
+                                size="sm",
+                                scale=1,
+                            )
+                            load_sample_btn = gr.Button(
+                                "📋 Sample",
+                                variant="secondary",
+                                size="sm",
+                                scale=1,
+                            )
+                            clear_text_btn = gr.Button(
+                                "🗑️ Clear",
+                                variant="stop",
+                                size="sm",
+                                scale=1,
+                            )
+
+                        auto_translate_toggle = gr.Checkbox(
+                            value=True,
+                            label="⚡ Auto-translate target text when language selection changes",
+                            elem_classes=["switch-toggle"],
+                        )
+
+                        text = gr.Textbox(
+                            value=DEFAULT_TARGET_TEXT,
+                            label=I18N("target_text_label"),
+                            lines=8,
+                            max_lines=30,
+                            max_length=MAX_TARGET_TEXT_CHARS,
+                        )
+                        char_counter = gr.Textbox(
+                            value=_update_char_counter(DEFAULT_TARGET_TEXT),
+                            label=I18N("char_counter_label"),
                             interactive=False,
-                        )
-                        random_seed = gr.Checkbox(
-                            value=True,
-                            label=I18N("random_seed_label"),
-                            elem_classes=["switch-toggle"],
-                            info=I18N("random_seed_info"),
+                            max_lines=1,
                         )
 
-                run_btn = gr.Button(I18N("generate_btn"), variant="primary", size="lg")
+                        with gr.Accordion(I18N("voice_input_label"), open=False):
+                            voice_input_audio = gr.Audio(
+                                sources=["microphone", "upload"],
+                                type="filepath",
+                                label=I18N("voice_input_label"),
+                            )
+                            with gr.Row():
+                                voice_append_mode = gr.Checkbox(
+                                    value=True,
+                                    label=I18N("voice_append_label"),
+                                    elem_classes=["switch-toggle"],
+                                )
+                                voice_to_text_btn = gr.Button(
+                                    I18N("voice_input_btn"),
+                                    variant="secondary",
+                                    size="sm",
+                                )
 
-            with gr.Column():
-                audio_output = gr.Audio(label=I18N("generated_audio_label"))
-                gr.Markdown(I18N("examples_footer"))
+                        with gr.Accordion(I18N("advanced_settings_title"), open=False):
+                            DoDenoisePromptAudio = gr.Checkbox(
+                                value=False,
+                                label=I18N("ref_denoise_label"),
+                                elem_classes=["switch-toggle"],
+                                info=I18N("ref_denoise_info"),
+                            )
+                            DoNormalizeText = gr.Checkbox(
+                                value=False,
+                                label=I18N("normalize_label"),
+                                elem_classes=["switch-toggle"],
+                                info=I18N("normalize_info"),
+                            )
+                            cfg_value = gr.Slider(
+                                minimum=1.0,
+                                maximum=3.0,
+                                value=2.0,
+                                step=0.1,
+                                label=I18N("cfg_label"),
+                                info=I18N("cfg_info"),
+                            )
+                            dit_steps = gr.Slider(
+                                minimum=1,
+                                maximum=50,
+                                value=10,
+                                step=1,
+                                label=I18N("dit_steps_label"),
+                                info=I18N("dit_steps_info"),
+                            )
+                            with gr.Row():
+                                seed_value = gr.Number(
+                                    value=random.randint(0, 2**32 - 1),
+                                    precision=0,
+                                    label=I18N("seed_label"),
+                                    info=I18N("seed_info"),
+                                    interactive=False,
+                                )
+                                random_seed = gr.Checkbox(
+                                    value=True,
+                                    label=I18N("random_seed_label"),
+                                    elem_classes=["switch-toggle"],
+                                    info=I18N("random_seed_info"),
+                                )
 
-        # --- Event Wiring ---
+                        run_btn = gr.Button(I18N("generate_btn"), variant="primary", size="lg")
 
-        # S-Voice and Voice Style changes update Control Instruction
-        s_voice.change(
-            fn=_on_voice_preset_change,
-            inputs=[s_voice, voice_style],
-            outputs=[control_instruction],
-            show_progress=False,
-        )
+                    with gr.Column():
+                        audio_output = gr.Audio(label=I18N("generated_audio_label"))
+                        gr.Markdown(I18N("examples_footer"))
 
-        voice_style.change(
-            fn=_on_voice_preset_change,
-            inputs=[s_voice, voice_style],
-            outputs=[control_instruction],
-            show_progress=False,
-        )
+                # Generate Tab — Event Wiring
+                s_voice.change(
+                    fn=_on_voice_preset_change,
+                    inputs=[s_voice, voice_style],
+                    outputs=[control_instruction],
+                    show_progress=False,
+                )
+                voice_style.change(
+                    fn=_on_voice_preset_change,
+                    inputs=[s_voice, voice_style],
+                    outputs=[control_instruction],
+                    show_progress=False,
+                )
+                language_select.change(
+                    fn=_on_language_change,
+                    inputs=[language_select, text, auto_translate_toggle],
+                    outputs=[text, char_counter],
+                    show_progress=True,
+                )
+                translate_btn.click(
+                    fn=_translate_target_text,
+                    inputs=[language_select, text],
+                    outputs=[text, char_counter],
+                    show_progress=True,
+                )
+                load_sample_btn.click(
+                    fn=_load_sample_text,
+                    inputs=[language_select],
+                    outputs=[text, char_counter],
+                    show_progress=False,
+                )
+                clear_text_btn.click(
+                    fn=_clear_target_text,
+                    inputs=[],
+                    outputs=[text, char_counter],
+                    show_progress=False,
+                )
+                text.change(
+                    fn=_update_char_counter,
+                    inputs=[text],
+                    outputs=[char_counter],
+                    show_progress=False,
+                )
+                voice_to_text_btn.click(
+                    fn=_voice_to_text,
+                    inputs=[voice_input_audio, voice_append_mode, text],
+                    outputs=[text, char_counter],
+                    show_progress=True,
+                )
+                show_prompt_text.change(
+                    fn=_on_toggle_instant,
+                    inputs=[show_prompt_text],
+                    outputs=[prompt_text, control_instruction],
+                ).then(
+                    fn=_run_asr_if_needed,
+                    inputs=[show_prompt_text, reference_wav],
+                    outputs=[prompt_text],
+                )
+                random_seed.change(
+                    fn=_on_random_seed_toggle,
+                    inputs=[random_seed],
+                    outputs=[seed_value],
+                )
+                run_btn.click(
+                    fn=_prepare_seed,
+                    inputs=[random_seed, seed_value],
+                    outputs=[seed_value],
+                    show_progress=False,
+                ).then(
+                    fn=_generate,
+                    inputs=[
+                        text,
+                        control_instruction,
+                        reference_wav,
+                        show_prompt_text,
+                        prompt_text,
+                        cfg_value,
+                        DoNormalizeText,
+                        DoDenoisePromptAudio,
+                        dit_steps,
+                        seed_value,
+                    ],
+                    outputs=[audio_output, seed_value],
+                    show_progress=True,
+                    api_name="generate",
+                )
 
-        # Language selection auto-translates target text (or loads sample if empty)
-        language_select.change(
-            fn=_on_language_change,
-            inputs=[language_select, text, auto_translate_toggle],
-            outputs=[text, char_counter],
-            show_progress=True,
-        )
+            # ─────────────────────────────────────────────────────────────
+            # Tab 2: Voice Library
+            # ─────────────────────────────────────────────────────────────
+            with gr.Tab("🎭 Voice Library"):
+                gr.Markdown(
+                    "## 🎭 Voice Library\n"
+                    "Create and save reusable voice profiles for characters, narrators, and voiceovers. "
+                    "Saved profiles can be assigned in **📽️ Script Studio**."
+                )
 
-        # Translate button explicitly translates current text to selected language
-        translate_btn.click(
-            fn=_translate_target_text,
-            inputs=[language_select, text],
-            outputs=[text, char_counter],
-            show_progress=True,
-        )
+                lib_edit_state = gr.State(value=None)  # holds profile ID being edited
 
-        # Load sample text button explicitly loads the sample text for selected language
-        load_sample_btn.click(
-            fn=_load_sample_text,
-            inputs=[language_select],
-            outputs=[text, char_counter],
-            show_progress=False,
-        )
+                with gr.Row():
+                    with gr.Column(scale=1):
+                        lib_form_title = gr.Markdown("### ➕ Create New Profile")
+                        lib_name = gr.Textbox(
+                            label="Character / Voice Name",
+                            placeholder="e.g. Selena, Narrator, VO, Hero",
+                        )
+                        lib_desc = gr.Textbox(
+                            label="Description (optional)",
+                            placeholder="e.g. Warm teacher in her 30s",
+                            lines=2,
+                        )
+                        with gr.Row():
+                            lib_s_voice = gr.Dropdown(
+                                choices=list(VOICE_PRESETS.keys()),
+                                value="Default / Custom",
+                                label="🎙️ S-Voice Preset",
+                            )
+                            lib_voice_style = gr.Dropdown(
+                                choices=list(VOICE_STYLES.keys()),
+                                value="Standard / Neutral",
+                                label="🎭 Voice Style",
+                            )
+                        lib_control = gr.Textbox(
+                            label="Control Instruction",
+                            placeholder="e.g. A warm, friendly woman in her 30s, speaking gently",
+                            lines=2,
+                        )
+                        lib_ref_audio = gr.Audio(
+                            sources=["upload", "microphone"],
+                            type="filepath",
+                            label="🎤 Reference Audio (optional — for voice cloning)",
+                        )
+                        with gr.Row():
+                            lib_cfg = gr.Slider(minimum=1.0, maximum=3.0, value=2.0, step=0.1, label="CFG", scale=2)
+                            lib_steps = gr.Slider(minimum=1, maximum=20, value=10, step=1, label="Steps", scale=2)
+                        lib_test_text = gr.Textbox(
+                            value="Hello, this is my voice. How does it sound?",
+                            label="Test Text",
+                            lines=2,
+                        )
+                        with gr.Row():
+                            lib_preview_btn = gr.Button("▶ Preview Voice", variant="secondary")
+                            lib_save_btn = gr.Button("💾 Save New Profile", variant="primary")
+                        lib_new_btn = gr.Button("🆕 Clear Form / New Profile", variant="secondary", size="sm")
+                        lib_preview_audio = gr.Audio(label="Preview", interactive=False)
+                        lib_save_status = gr.Textbox(label="Status", interactive=False, max_lines=1)
 
-        # Clear text button empties the target text box
-        clear_text_btn.click(
-            fn=_clear_target_text,
-            inputs=[],
-            outputs=[text, char_counter],
-            show_progress=False,
-        )
+                    with gr.Column(scale=1):
+                        gr.Markdown("### 📚 Saved Voice Profiles")
+                        lib_profiles_display = gr.Dataframe(
+                            headers=["Name", "Description", "Has Ref Audio", "ID (first 8)"],
+                            datatype=["str", "str", "bool", "str"],
+                            label="Voice Profiles",
+                            interactive=False,
+                            wrap=True,
+                        )
+                        lib_refresh_btn = gr.Button("🔄 Refresh List", size="sm")
 
-        # Character counter update on text change
-        text.change(
-            fn=_update_char_counter,
-            inputs=[text],
-            outputs=[char_counter],
-            show_progress=False,
-        )
+                        gr.Markdown("#### ✏️ Edit Profile")
+                        gr.Markdown("Copy an ID from the table above, click Load — the form fills automatically. Edit and click **Update Profile**.")
+                        lib_edit_input = gr.Textbox(
+                            label="Profile ID to edit",
+                            placeholder="e.g. 498a8059",
+                        )
+                        lib_load_edit_btn = gr.Button("✏️ Load Profile to Edit", variant="primary", size="sm")
+                        lib_edit_load_status = gr.Textbox(label="Load Status", interactive=False, max_lines=1)
 
-        # Voice-to-text transcription
-        voice_to_text_btn.click(
-            fn=_voice_to_text,
-            inputs=[voice_input_audio, voice_append_mode, text],
-            outputs=[text, char_counter],
-            show_progress=True,
-        )
+                        gr.Markdown("#### 🗑️ Delete Profile")
+                        lib_delete_id = gr.Textbox(
+                            label="Profile name OR ID to delete",
+                            placeholder="e.g. Narrator  or  a1b2c3d4",
+                        )
+                        lib_delete_btn = gr.Button("🗑️ Delete Profile", variant="stop", size="sm")
+                        lib_delete_status = gr.Textbox(label="Delete Status", interactive=False, max_lines=1)
 
-        show_prompt_text.change(
-            fn=_on_toggle_instant,
-            inputs=[show_prompt_text],
-            outputs=[prompt_text, control_instruction],
-        ).then(
-            fn=_run_asr_if_needed,
-            inputs=[show_prompt_text, reference_wav],
-            outputs=[prompt_text],
-        )
+                # Voice Library — helpers & wiring
+                def _lib_load_profiles():
+                    store = get_profile_store()
+                    profiles = store.list_all()
+                    return [[p.name, p.description, p.has_reference_audio, p.id[:8]] for p in profiles]
 
-        random_seed.change(
-            fn=_on_random_seed_toggle,
-            inputs=[random_seed],
-            outputs=[seed_value],
-        )
+                def _lib_preset_change(preset, style):
+                    base = VOICE_PRESETS.get(preset, "")
+                    sty = VOICE_STYLES.get(style, "")
+                    if base and sty:
+                        return f"{base}, {sty}"
+                    return base or (f"A voice {sty}" if sty else "")
 
-        run_btn.click(
-            fn=_prepare_seed,
-            inputs=[random_seed, seed_value],
-            outputs=[seed_value],
-            show_progress=False,
-        ).then(
-            fn=_generate,
-            inputs=[
-                text,
-                control_instruction,
-                reference_wav,
-                show_prompt_text,
-                prompt_text,
-                cfg_value,
-                DoNormalizeText,
-                DoDenoisePromptAudio,
-                dit_steps,
-                seed_value,
-            ],
-            outputs=[audio_output, seed_value],
-            show_progress=True,
-            api_name="generate",
-        )
+                def _lib_preview(control, ref_audio, test_text, cfg, steps):
+                    if not (test_text or "").strip():
+                        raise gr.Error("Please enter test text.")
+                    sr, wav, _ = demo.generate_tts_audio(
+                        text_input=test_text,
+                        control_instruction=control,
+                        reference_wav_path_input=ref_audio,
+                        cfg_value_input=cfg,
+                        inference_timesteps=int(steps),
+                    )
+                    return (sr, wav)
+
+                def _lib_load_for_edit(pid_short):
+                    """Load an existing profile into the form for editing."""
+                    if not (pid_short or "").strip():
+                        return (gr.update(),) * 8 + (None, "❌ Enter a Profile ID first.")
+                    store = get_profile_store()
+                    for p in store.list_all():
+                        if p.id[:8] == pid_short.strip() or p.id == pid_short.strip():
+                            ref_audio_path = store.audio_path(p.id)
+                            return (
+                                p.name,
+                                p.description,
+                                p.control_instruction,
+                                p.voice_preset,
+                                p.voice_style,
+                                p.cfg_value,
+                                p.inference_timesteps,
+                                ref_audio_path,
+                                p.id,   # set edit state
+                                f"✅ Loaded: {p.name} [{p.id[:8]}] — edit the fields and click Update Profile",
+                            )
+                    return (gr.update(),) * 8 + (None, f"❌ Profile ID not found: {pid_short.strip()}")
+
+                def _lib_clear_form():
+                    """Reset form to blank New Profile mode."""
+                    return (
+                        "",       # name
+                        "",       # desc
+                        "",       # control
+                        "Default / Custom",   # preset
+                        "Standard / Neutral", # style
+                        2.0,      # cfg
+                        10,       # steps
+                        None,     # ref audio
+                        None,     # edit state → None means create mode
+                        "",       # save status
+                        gr.update(value="💾 Save New Profile"),
+                        "### ➕ Create New Profile",
+                    )
+
+                def _lib_save(name, desc, control, ref_audio, preset, style, cfg, steps, edit_id):
+                    if not (name or "").strip():
+                        return "❌ Please enter a character name.", _lib_load_profiles(), edit_id, gr.update()
+                    store = get_profile_store()
+
+                    if edit_id:
+                        # Update existing profile
+                        existing = store.load(edit_id)
+                        if existing:
+                            existing.name = name.strip()
+                            existing.description = (desc or "").strip()
+                            existing.control_instruction = (control or "").strip()
+                            existing.voice_preset = preset
+                            existing.voice_style = style
+                            existing.cfg_value = float(cfg)
+                            existing.inference_timesteps = int(steps)
+                            # Only update audio if a new file was provided and differs from stored
+                            stored_audio = store.audio_path(existing.id)
+                            new_audio = ref_audio if (ref_audio and ref_audio != stored_audio) else None
+                            store.save(existing, audio_src=new_audio)
+                            return (
+                                f"✅ Updated: {existing.name} [{existing.id[:8]}]",
+                                _lib_load_profiles(),
+                                edit_id,
+                                gr.update(value="💾 Update Profile"),
+                            )
+                        return "❌ Profile not found — it may have been deleted.", _lib_load_profiles(), None, gr.update(value="💾 Save New Profile")
+
+                    # Create new profile
+                    profile = VoiceProfile.create(
+                        name=name.strip(),
+                        description=(desc or "").strip(),
+                        control_instruction=(control or "").strip(),
+                        voice_preset=preset,
+                        voice_style=style,
+                        cfg_value=float(cfg),
+                        inference_timesteps=int(steps),
+                    )
+                    store.save(profile, audio_src=ref_audio)
+                    return f"✅ Saved: {profile.name} [{profile.id[:8]}]", _lib_load_profiles(), None, gr.update()
+
+                def _lib_delete(pid_short):
+                    query = (pid_short or "").strip()
+                    if not query:
+                        return "❌ Enter a profile name or ID first."
+                    store = get_profile_store()
+                    for p in store.list_all():
+                        # match by full ID, first-8 ID, or exact name (case-insensitive)
+                        if (p.id == query or p.id[:8] == query
+                                or p.name.lower() == query.lower()):
+                            store.delete(p.id)
+                            return f"✅ Deleted: {p.name} [{p.id[:8]}]"
+                    return f"❌ Not found — try the exact name or ID: '{query}'"
+
+                lib_s_voice.change(
+                    fn=_lib_preset_change,
+                    inputs=[lib_s_voice, lib_voice_style],
+                    outputs=[lib_control],
+                )
+                lib_voice_style.change(
+                    fn=_lib_preset_change,
+                    inputs=[lib_s_voice, lib_voice_style],
+                    outputs=[lib_control],
+                )
+                lib_preview_btn.click(
+                    fn=_lib_preview,
+                    inputs=[lib_control, lib_ref_audio, lib_test_text, lib_cfg, lib_steps],
+                    outputs=[lib_preview_audio],
+                    show_progress=True,
+                )
+                lib_save_btn.click(
+                    fn=_lib_save,
+                    inputs=[lib_name, lib_desc, lib_control, lib_ref_audio, lib_s_voice, lib_voice_style, lib_cfg, lib_steps, lib_edit_state],
+                    outputs=[lib_save_status, lib_profiles_display, lib_edit_state, lib_save_btn],
+                    show_progress=True,
+                )
+                lib_load_edit_btn.click(
+                    fn=_lib_load_for_edit,
+                    inputs=[lib_edit_input],
+                    outputs=[
+                        lib_name, lib_desc, lib_control,
+                        lib_s_voice, lib_voice_style, lib_cfg, lib_steps,
+                        lib_ref_audio,
+                        lib_edit_state,
+                        lib_edit_load_status,
+                    ],
+                ).then(
+                    fn=lambda eid: (
+                        gr.update(value="💾 Update Profile") if eid else gr.update(value="💾 Save New Profile"),
+                        "### ✏️ Editing Profile" if eid else "### ➕ Create New Profile",
+                    ),
+                    inputs=[lib_edit_state],
+                    outputs=[lib_save_btn, lib_form_title],
+                )
+                lib_new_btn.click(
+                    fn=_lib_clear_form,
+                    outputs=[
+                        lib_name, lib_desc, lib_control,
+                        lib_s_voice, lib_voice_style, lib_cfg, lib_steps,
+                        lib_ref_audio,
+                        lib_edit_state,
+                        lib_save_status,
+                        lib_save_btn,
+                        lib_form_title,
+                    ],
+                )
+                lib_refresh_btn.click(fn=_lib_load_profiles, outputs=[lib_profiles_display])
+                lib_delete_btn.click(
+                    fn=_lib_delete,
+                    inputs=[lib_delete_id],
+                    outputs=[lib_delete_status],
+                ).then(fn=_lib_load_profiles, outputs=[lib_profiles_display])
+                interface.load(fn=_lib_load_profiles, outputs=[lib_profiles_display])
+
+            # ─────────────────────────────────────────────────────────────
+            # Tab 3: Script Studio
+            # ─────────────────────────────────────────────────────────────
+            with gr.Tab("📽️ Script Studio"):
+                gr.Markdown(
+                    "## 📽️ Script Studio — Multi-Character Voice Generation\n\n"
+                    "Write your script with `[CharacterName]` tags. Each character is assigned a voice "
+                    "from your **Voice Library**. Untagged lines are treated as *Narrator*.\n\n"
+                    "**Script format:**\n"
+                    "```\n"
+                    "# Scene 1: The Kitchen\n"
+                    "[Narrator] Selena smiled warmly, placing her backpack on the desk.\n"
+                    "[Selena] That is what counting is all about, Koda.\n"
+                    "[Koda] Ready!\n"
+                    "[VO] Brought to you by VoxCPM.\n"
+                    "```"
+                )
+
+                with gr.Row():
+                    with gr.Column(scale=1):
+                        studio_theme = gr.Dropdown(
+                            choices=THEMES,
+                            value="default",
+                            label="🎬 Story Theme — controls silence gaps between lines",
+                            info="drama=longer pauses · action=fast paced · commercial=tight · children=gentle",
+                        )
+                        studio_script = gr.Textbox(
+                            label="📝 Script",
+                            placeholder=(
+                                "# Scene 1: Introduction\n"
+                                "[Narrator] The story begins on a quiet morning.\n"
+                                "[Character A] Good morning! How are you today?\n"
+                                "[Character B] I am wonderful, thank you!\n"
+                                "[VO] This product changes everything."
+                            ),
+                            lines=15,
+                            max_lines=200,
+                        )
+                        studio_parse_btn = gr.Button("🔍 Parse Script — Detect Characters", variant="secondary")
+                        studio_parse_status = gr.Textbox(
+                            label="Detected Characters", interactive=False, max_lines=3
+                        )
+
+                    with gr.Column(scale=1):
+                        gr.Markdown(
+                            "### 🎭 Assign Voices to Characters\n"
+                            "*Click **Parse Script** first, then pick a saved voice profile for each character.*"
+                        )
+
+                        # 8 character assignment slots
+                        _NUM_SLOTS = 8
+                        char_labels = []
+                        char_profiles = []
+                        for i in range(_NUM_SLOTS):
+                            with gr.Row():
+                                _lbl = gr.Textbox(
+                                    label=f"Character {i + 1}",
+                                    interactive=False,
+                                    scale=1,
+                                    placeholder="(auto-filled after parse)",
+                                )
+                                _prof = gr.Dropdown(
+                                    choices=["(No voice — use default)"],
+                                    value="(No voice — use default)",
+                                    label="Voice Profile",
+                                    scale=2,
+                                )
+                            char_labels.append(_lbl)
+                            char_profiles.append(_prof)
+
+                        studio_generate_btn = gr.Button(
+                            "🎬 Generate Full Script Audio", variant="primary", size="lg"
+                        )
+                        studio_progress = gr.Textbox(
+                            label="Generation Log", interactive=False, lines=6
+                        )
+                        studio_output = gr.Audio(label="🔊 Assembled Audio", interactive=False)
+                        studio_download_info = gr.Textbox(
+                            label="Saved to", interactive=False, max_lines=1
+                        )
+                        with gr.Row():
+                            studio_zip_file = gr.File(
+                                label="⬇️ Download ZIP (all clips + assembled WAV + SRT)",
+                                interactive=False,
+                                visible=False,
+                            )
+                            studio_srt_file = gr.File(
+                                label="📄 Download SRT Subtitles",
+                                interactive=False,
+                                visible=False,
+                            )
+
+                # Script Studio — helpers & wiring
+                def _studio_parse(script_text, theme):
+                    if not (script_text or "").strip():
+                        status = "❌ Please enter a script first."
+                        return [""] * _NUM_SLOTS + [gr.update(choices=["(No voice — use default)"], value="(No voice — use default)")] * _NUM_SLOTS + [status]
+
+                    lines = parse_script(script_text, theme=theme)
+                    chars = get_characters(lines)
+                    store = get_profile_store()
+                    profile_choices = ["(No voice — use default)"] + store.display_names()
+
+                    labels = [""] * _NUM_SLOTS
+                    for i, c in enumerate(chars[:_NUM_SLOTS]):
+                        labels[i] = c
+
+                    status = f"✅ Found {len(chars)} character(s): {', '.join(chars[:_NUM_SLOTS])}"
+                    if len(chars) > _NUM_SLOTS:
+                        status += f" (+{len(chars) - _NUM_SLOTS} more — only first {_NUM_SLOTS} shown)"
+
+                    label_updates = list(labels)
+                    profile_updates = [
+                        gr.update(choices=profile_choices, value="(No voice — use default)")
+                        for _ in range(_NUM_SLOTS)
+                    ]
+                    return label_updates + profile_updates + [status]
+
+                def _studio_generate(script_text, theme, *slot_values, progress=gr.Progress()):
+                    if not (script_text or "").strip():
+                        raise gr.Error("Please enter a script.")
+
+                    labels = list(slot_values[:_NUM_SLOTS])
+                    profiles_selected = list(slot_values[_NUM_SLOTS:_NUM_SLOTS * 2])
+
+                    store = get_profile_store()
+                    char_profile_map = {}
+                    for label, prof_display in zip(labels, profiles_selected):
+                        if label and prof_display and prof_display != "(No voice — use default)":
+                            profile = store.find_by_display(prof_display)
+                            if profile:
+                                char_profile_map[label] = profile
+
+                    lines = parse_script(script_text, theme=theme)
+                    if not lines:
+                        raise gr.Error("No dialogue lines found in script.")
+
+                    out_dir = Path("data/outputs")
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    run_id = str(_uuid.uuid4())[:8]
+                    clips_dir = out_dir / f"clips_{run_id}"
+                    clips_dir.mkdir(exist_ok=True)
+
+                    clips = []
+                    clip_paths = []
+                    log_lines = []
+                    sr = 22050
+
+                    for i, line in enumerate(lines):
+                        progress(i / len(lines), desc=f"[{line.character}] line {i + 1}/{len(lines)}")
+                        profile = char_profile_map.get(line.character)
+                        ctrl = profile.control_instruction if profile else ""
+                        ref_audio = store.audio_path(profile.id) if (profile and profile.has_reference_audio) else None
+                        try:
+                            sr, wav, seed = demo.generate_tts_audio(
+                                text_input=line.text,
+                                control_instruction=ctrl,
+                                reference_wav_path_input=ref_audio,
+                                cfg_value_input=profile.cfg_value if profile else 2.0,
+                                inference_timesteps=int(profile.inference_timesteps if profile else 10),
+                            )
+                            # save individual clip
+                            safe_char = re.sub(r"[^\w]", "_", line.character)
+                            clip_path = clips_dir / f"{i + 1:03d}_{safe_char}.wav"
+                            save_wav_file(wav, sr, str(clip_path))
+                            clip_paths.append((clip_path, line.character, line.text))
+                            clips.append((wav, line.gap_after))
+                            log_lines.append(f"✅ [{line.character}] {line.text[:55]}...")
+                        except Exception as e:
+                            log_lines.append(f"❌ [{line.character}] Error: {e}")
+                            clips.append((np.zeros(int(0.5 * sr), dtype=np.float32), line.gap_after))
+                            clip_paths.append((None, line.character, line.text))
+
+                    progress(1.0, desc="Assembling · building ZIP · generating SRT...")
+
+                    # assemble with timings for SRT
+                    assembled, timings = assemble_with_timings(clips, sr)
+                    assembled_path = out_dir / f"assembled_{run_id}.wav"
+                    save_wav_file(assembled, sr, str(assembled_path))
+
+                    # generate SRT — only for lines that succeeded (have a clip path)
+                    srt_chars, srt_texts, srt_times = [], [], []
+                    timing_idx = 0
+                    for (cp, char, text), timing in zip(clip_paths, timings):
+                        if cp is not None:
+                            srt_chars.append(char)
+                            srt_texts.append(text)
+                            srt_times.append(timing)
+                    srt_content = generate_srt(srt_chars, srt_texts, srt_times)
+                    srt_path = out_dir / f"subtitles_{run_id}.srt"
+                    srt_path.write_text(srt_content, encoding="utf-8")
+
+                    # build ZIP
+                    zip_path = out_dir / f"script_{run_id}.zip"
+                    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+                        zf.write(assembled_path, "assembled.wav")
+                        zf.write(srt_path, "subtitles.srt")
+                        for cp, char, _ in clip_paths:
+                            if cp and cp.exists():
+                                zf.write(cp, f"clips/{cp.name}")
+
+                    duration = len(assembled) / sr
+                    log_text = "\n".join(log_lines[-20:])
+                    log_text += f"\n\n⏱️ {duration:.1f}s total · {len(lines)} lines · ZIP + SRT ready"
+
+                    return (
+                        log_text,
+                        (sr, assembled),
+                        str(assembled_path),
+                        gr.update(value=str(zip_path), visible=True),
+                        gr.update(value=str(srt_path), visible=True),
+                    )
+
+                # Wire parse
+                parse_outputs = char_labels + char_profiles + [studio_parse_status]
+                studio_parse_btn.click(
+                    fn=_studio_parse,
+                    inputs=[studio_script, studio_theme],
+                    outputs=parse_outputs,
+                    show_progress=True,
+                )
+
+                # Wire generate
+                generate_inputs = [studio_script, studio_theme] + char_labels + char_profiles
+                studio_generate_btn.click(
+                    fn=_studio_generate,
+                    inputs=generate_inputs,
+                    outputs=[studio_progress, studio_output, studio_download_info, studio_zip_file, studio_srt_file],
+                    show_progress=True,
+                )
 
     return interface
 
@@ -936,8 +1404,6 @@ def run_demo(
         server_port=server_port,
         show_error=show_error,
         i18n=I18N,
-        theme=_APP_THEME,
-        css=_CUSTOM_CSS,
     )
 
 

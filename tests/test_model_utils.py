@@ -11,7 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 UTILS_PATH = ROOT / "src" / "voxcpm" / "model" / "utils.py"
 
 transformers_stub = types.ModuleType("transformers")
-transformers_stub.PreTrainedTokenizer = object
+# Stub out every symbol voxcpm's model code tries to import from transformers
+for _sym in [
+    "PreTrainedTokenizer", "LlamaTokenizerFast", "AutoTokenizer",
+    "AutoModelForCausalLM", "AutoConfig", "GenerationConfig",
+    "PreTrainedModel", "BitsAndBytesConfig",
+]:
+    setattr(transformers_stub, _sym, object)
 sys.modules.setdefault("transformers", transformers_stub)
 
 spec = importlib.util.spec_from_file_location("voxcpm.model.utils", UTILS_PATH)

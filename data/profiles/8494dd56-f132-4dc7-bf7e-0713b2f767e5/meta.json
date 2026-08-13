@@ -1,0 +1,11 @@
+{
+  "id": "8494dd56-f132-4dc7-bf7e-0713b2f767e5",
+  "name": "Narrator",
+  "description": "The narrator is the VO for the whole story",
+  "control_instruction": "A calm, gentle, and soft male voice, narrating expressively like a storyteller",
+  "voice_preset": "\ud83d\udc68 Man - Calm & Gentle",
+  "voice_style": "Storyteller / Dramatic",
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "has_reference_audio": false
+}

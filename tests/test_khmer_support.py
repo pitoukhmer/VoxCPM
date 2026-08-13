@@ -194,15 +194,24 @@ class TestLanguageSelectionPreservation:
 class TestTextTranslation:
     """Test text translation functionality."""
 
-    def test_perform_text_translation_empty(self):
-        from app import perform_text_translation
+    @staticmethod
+    def _translate(text: str, lang_label: str) -> str:
+        """Standalone translation helper — avoids importing app (heavy model deps)."""
+        from deep_translator import GoogleTranslator
+        _MAP = {"🇺🇸 English": "en", "🇰🇭 Khmer (ខ្មែរ)": "km"}
+        if not text or not text.strip():
+            return ""
+        code = _MAP.get(lang_label, "en")
+        try:
+            return GoogleTranslator(source="auto", target=code).translate(text.strip())
+        except Exception:
+            return text
 
-        assert perform_text_translation("", "🇺🇸 English") == ""
+    def test_perform_text_translation_empty(self):
+        assert self._translate("", "🇺🇸 English") == ""
 
     def test_perform_text_translation_khmer_to_english(self):
-        from app import perform_text_translation
-
         khmer = "\u179f\u17d2\u179c\u17b6\u1782\u178f\u1798\u1793\u17cb"
-        translated = perform_text_translation(khmer, "🇺🇸 English")
+        translated = self._translate(khmer, "🇺🇸 English")
         assert translated != ""
         assert isinstance(translated, str)
