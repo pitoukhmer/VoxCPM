@@ -1,0 +1,12 @@
+{
+  "id": "65930c98-a6eb-477e-9cbd-2c3c5bb048f1",
+  "name": "Mystery_Voice_EN",
+  "description": "Mature unseen man; calm authority with concealed alarm.",
+  "control_instruction": "A mature man in his early fifties with a low, resonant but realistic baritone. Calm authority, measured pace and restrained alarm. He recognizes Maya immediately and fears what she may discover. Intimate and human, never supernatural, evil, threatening, growling or exaggerated.",
+  "voice_preset": "\ud83d\udc74 Senior Man - Wise & Mature",
+  "voice_style": "Serious & Authoritative",
+  "cfg_value": 2.1,
+  "inference_timesteps": 18,
+  "has_reference_audio": true,
+  "voice_seed": 2006519643
+}

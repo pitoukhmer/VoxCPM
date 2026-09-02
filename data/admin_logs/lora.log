@@ -1,0 +1,50 @@
+[10:11:18] 🚀 Launching LoRA Fine-Tuning WebUI...
+[10:11:18]    Command: /Users/mac/VoxCPM/.venv/bin/python lora_ft_webui.py
+[10:11:18]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[10:11:18] ✅ Process started with PID 21699
+* Running on local URL:  http://0.0.0.0:7860
+* To create a public link, set `share=True` in `launch()`.
+[10:15:52] 🚀 Launching LoRA Fine-Tuning WebUI...
+[10:15:52]    Command: /Users/mac/VoxCPM/.venv/bin/python lora_ft_webui.py --port 7861
+[10:15:52]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[10:15:52] ✅ Process started with PID 22163
+* Running on local URL:  http://0.0.0.0:7861
+* To create a public link, set `share=True` in `launch()`.
+[22:58:24] ⏹ Stopping process PID 22163...
+[22:58:24] 🛑 Service is stopped.
+[09:50:55] 🚀 Launching LoRA Fine-Tuning WebUI...
+[09:50:55]    Command: /Users/mac/VoxCPM/.venv/bin/python lora_ft_webui.py --port 7861
+[09:50:55]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:50:55] ✅ Process started with PID 26958
+* Running on local URL:  http://0.0.0.0:7861
+* To create a public link, set `share=True` in `launch()`.
+[09:15:52] 🚀 Launching LoRA Fine-Tuning WebUI...
+[09:15:52]    Command: /Users/mac/VoxCPM/.venv/bin/python lora_ft_webui.py --port 7861
+[09:15:52]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:15:52] ✅ Process started with PID 11782
+* Running on local URL:  http://0.0.0.0:7861
+* To create a public link, set `share=True` in `launch()`.
+[08:13:05] ⏹ Stopping process PID 11782...
+[08:13:05] 🛑 Service is stopped.
+[09:30:32] 🚀 Launching LoRA Fine-Tuning WebUI...
+[09:30:32]    Command: /Users/mac/VoxCPM/.venv/bin/python lora_ft_webui.py --port 7861
+[09:30:32]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:30:32] ✅ Process started with PID 95558
+* Running on local URL:  http://0.0.0.0:7861
+* To create a public link, set `share=True` in `launch()`.
+[13:59:12] ⏹ Stopping process PID 95558...
+[13:59:12] 🛑 Service is stopped.
+[14:06:04] 🚀 Launching LoRA Fine-Tuning WebUI...
+[14:06:04]    Command: /Users/mac/VoxCPM/.venv/bin/python lora_ft_webui.py --port 7861
+[14:06:04]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[14:06:04] ✅ Process started with PID 30137
+* Running on local URL:  http://0.0.0.0:7861
+* To create a public link, set `share=True` in `launch()`.
+[14:21:53] ⏹ Stopping process PID 30137...
+[14:21:54] 🛑 Service is stopped.
+[15:39:21] 🚀 Launching LoRA Fine-Tuning WebUI...
+[15:39:21]    Command: /Users/mac/VoxCPM/.venv/bin/python lora_ft_webui.py --port 7861
+[15:39:21]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[15:39:21] ✅ Process started with PID 23097
+* Running on local URL:  http://0.0.0.0:7861
+* To create a public link, set `share=True` in `launch()`.

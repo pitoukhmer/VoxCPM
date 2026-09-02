@@ -1,0 +1,12 @@
+{
+  "id": "182535e1-339f-4cf3-b6f6-586c647dad39",
+  "name": "Maya_Narrator_EN",
+  "description": "Maya\u2019s intimate first-person romance-mystery narration.",
+  "control_instruction": "First-person cinematic romance-mystery narration by the same woman as Maya. Intimate and close to the listener, with quiet urgency, emotional restraint and precise diction. Capture attention immediately, emphasize key words naturally, and finish sentences with unresolved tension. Never sound like a commercial announcer.",
+  "voice_preset": "\ud83d\udc69 Woman - Warm & Friendly",
+  "voice_style": "Storyteller / Dramatic",
+  "cfg_value": 2.0,
+  "inference_timesteps": 16,
+  "has_reference_audio": true,
+  "voice_seed": 137497861
+}

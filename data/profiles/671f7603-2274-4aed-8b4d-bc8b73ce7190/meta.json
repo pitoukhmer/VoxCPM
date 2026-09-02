@@ -1,0 +1,12 @@
+{
+  "id": "671f7603-2274-4aed-8b4d-bc8b73ce7190",
+  "name": "Pitou_kh",
+  "description": "Voice Clone for Pitou to use in every official video, audio, and social posting",
+  "control_instruction": "A calm, gentle male voice",
+  "voice_preset": "\ud83d\udc68 Man - Calm & Gentle",
+  "voice_style": "Standard / Neutral",
+  "cfg_value": 2.5,
+  "inference_timesteps": 16,
+  "has_reference_audio": true,
+  "voice_seed": 778925106
+}

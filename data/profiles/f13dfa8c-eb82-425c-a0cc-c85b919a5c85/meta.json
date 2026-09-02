@@ -1,0 +1,12 @@
+{
+  "id": "f13dfa8c-eb82-425c-a0cc-c85b919a5c85",
+  "name": "Narrator -kh",
+  "description": "",
+  "control_instruction": "",
+  "voice_preset": "Default / Custom",
+  "voice_style": "Standard / Neutral",
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "has_reference_audio": true,
+  "voice_seed": 1058877579
+}

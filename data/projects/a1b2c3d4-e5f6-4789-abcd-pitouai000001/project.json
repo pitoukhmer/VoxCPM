@@ -1,0 +1,13 @@
+{
+  "id": "a1b2c3d4-e5f6-4789-abcd-pitouai000001",
+  "name": "Pitou AI",
+  "description": "Social media VO, product demo narration, and promotional content for Pitou AI — AI automation tools for small businesses in Cambodia. English and Khmer content for TikTok, Instagram, YouTube, and Facebook.",
+  "theme": "commercial",
+  "cast": {
+    "Pitou": "671f7603-2274-4aed-8b4d-bc8b73ce7190",
+    "Clara": "4eefd47a-2cf7-423c-bffd-5ccb58f8fa1d",
+    "Narrator": "c6f51a94-5787-4139-9710-a8b134a5933e",
+    "HH_ScrollStopper": "afcc9506-179a-4c07-ae6a-bd3fdad7064c"
+  },
+  "created_at": "2026-08-30"
+}

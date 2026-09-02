@@ -1,0 +1,585 @@
+"""VoxCPM Admin Interface & Process Manager (FastAPI + Modern Dashboard)
+
+Runs an administrative control hub on port 8809 (or custom port).
+Enables one-click starting, stopping, restarting, log viewing, and health monitoring
+of VoxCPM backend and frontend services (server.py, app.py, lora_ft_webui.py).
+
+Usage:
+  python admin_server.py
+  python admin_server.py --port 8809
+  ./start_admin.sh
+"""
+
+import os
+import sys
+import time
+import socket
+import signal
+import platform
+import logging
+import argparse
+import subprocess
+from pathlib import Path
+from typing import Dict, Optional, List, Any
+
+import uvicorn
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+try:
+    import psutil
+except ImportError:
+    psutil = None
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+logger = logging.getLogger("VoxCPM-Admin")
+
+WORKSPACE_DIR = Path(__file__).resolve().parent
+LOGS_DIR = WORKSPACE_DIR / "data" / "admin_logs"
+LOGS_DIR.mkdir(parents=True, exist_ok=True)
+TEMPLATE_PATH = WORKSPACE_DIR / "templates" / "admin_dashboard.html"
+
+PYTHON_EXE = (
+    str(WORKSPACE_DIR / ".venv" / "bin" / "python")
+    if (WORKSPACE_DIR / ".venv" / "bin" / "python").exists()
+    else sys.executable
+)
+
+def kill_process_on_port(port: int):
+    """Ensure no stale process holds the target port before launching."""
+    try:
+        if sys.platform != "win32":
+            res = subprocess.run(["lsof", "-ti", f":{port}"], capture_output=True, text=True)
+            pids = res.stdout.strip().split()
+            for pid_str in pids:
+                try:
+                    p = int(pid_str)
+                    if p != os.getpid():
+                        os.kill(p, signal.SIGKILL)
+                        logger.info(f"Cleaned up stale process {p} on port {port}")
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
+
+def get_system_hardware_info() -> Dict[str, Any]:
+    device = "cpu"
+    device_name = "CPU Standard"
+
+    if sys.platform == "darwin":
+        if platform.machine() in ("arm64", "aarch64") or platform.processor() == "arm":
+            device = "mps"
+            device_name = "Apple Silicon (MPS Accelerator)"
+    else:
+        try:
+            res = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True, text=True, timeout=1)
+            if res.returncode == 0 and res.stdout.strip():
+                device = "cuda"
+                device_name = f"NVIDIA GPU ({res.stdout.strip().splitlines()[0]})"
+        except Exception:
+            pass
+
+    sys_cpu = 0.0
+    mem_used = 0.0
+    mem_total = 0.0
+    mem_pct = 0.0
+
+    if psutil:
+        try:
+            mem = psutil.virtual_memory()
+            mem_used = round(mem.used / (1024**3), 2)
+            mem_total = round(mem.total / (1024**3), 2)
+            mem_pct = mem.percent
+        except Exception:
+            pass
+
+    return {
+        "python_executable": PYTHON_EXE,
+        "workspace_dir": str(WORKSPACE_DIR),
+        "detected_device": device,
+        "device_name": device_name,
+        "system_cpu_percent": sys_cpu,
+        "system_memory_used_gb": mem_used,
+        "system_memory_total_gb": mem_total,
+        "system_memory_percent": mem_pct,
+    }
+
+
+class ManagedService:
+    def __init__(
+        self,
+        service_id: str,
+        name: str,
+        description: str,
+        script_path: str,
+        default_port: int,
+        default_device: str = "auto",
+        default_model: str = "openbmb/VoxCPM2",
+        url_path: str = "/",
+        docs_path: Optional[str] = None,
+    ):
+        self.service_id = service_id
+        self.name = name
+        self.description = description
+        self.script_path = script_path
+        self.default_port = default_port
+        self.port = default_port
+        self.device = default_device
+        self.model_id = default_model
+        self.url_path = url_path
+        self.docs_path = docs_path
+
+        self.process: Optional[subprocess.Popen] = None
+        self.pid: Optional[int] = None
+        self.start_time: Optional[float] = None
+        self.log_file_path = LOGS_DIR / f"{service_id}.log"
+        self.log_file_handle = None
+
+    def is_alive(self) -> bool:
+        if self.pid is None:
+            return False
+        try:
+            os.kill(self.pid, 0)
+            if self.process and self.process.poll() is not None:
+                self.pid = None
+                return False
+            return True
+        except (ProcessLookupError, OSError):
+            self.pid = None
+            return False
+
+    def is_port_ready(self) -> bool:
+        if not self.is_alive():
+            return False
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.settimeout(0.1)
+                return s.connect_ex(("127.0.0.1", self.port)) == 0
+        except Exception:
+            return False
+
+    def append_log_line(self, line: str):
+        try:
+            ts = time.strftime("%H:%M:%S")
+            with open(self.log_file_path, "a", encoding="utf-8") as f:
+                f.write(f"[{ts}] {line}\n")
+        except Exception:
+            pass
+
+    def get_logs(self, limit: int = 250) -> List[str]:
+        if not self.log_file_path.exists():
+            return []
+        try:
+            with open(self.log_file_path, "r", encoding="utf-8", errors="replace") as f:
+                lines = f.readlines()
+                return [line.rstrip("\r\n") for line in lines[-limit:]]
+        except Exception as e:
+            return [f"Error reading log file: {e}"]
+
+    def clear_logs(self):
+        try:
+            with open(self.log_file_path, "w", encoding="utf-8") as f:
+                f.write("")
+        except Exception:
+            pass
+
+    def get_status_dict(self) -> Dict[str, Any]:
+        alive = self.is_alive()
+        port_ready = self.is_port_ready() if alive else False
+        
+        if alive:
+            status = "RUNNING" if port_ready else "STARTING"
+        else:
+            status = "STOPPED"
+
+        uptime = int(time.time() - self.start_time) if (alive and self.start_time) else 0
+
+        cpu_pct, mem_mb = 0.0, 0.0
+        if psutil and self.pid and alive:
+            try:
+                p = psutil.Process(self.pid)
+                mem_mb = round(p.memory_info().rss / (1024 * 1024), 1)
+            except Exception:
+                pass
+
+        return {
+            "id": self.service_id,
+            "name": self.name,
+            "description": self.description,
+            "status": status,
+            "pid": self.pid if alive else None,
+            "port": self.port,
+            "device": self.device,
+            "model_id": self.model_id,
+            "uptime_seconds": uptime,
+            "url": f"http://localhost:{self.port}{self.url_path}",
+            "docs_url": f"http://localhost:{self.port}{self.docs_path}" if self.docs_path else None,
+            "port_ready": port_ready,
+            "cpu_percent": cpu_pct,
+            "memory_mb": mem_mb,
+        }
+
+    def start(self, port: Optional[int] = None, device: Optional[str] = None, model_id: Optional[str] = None):
+        if self.is_alive():
+            raise RuntimeError(f"Service '{self.name}' is already running with PID {self.pid}")
+
+        if port:
+            self.port = port
+        if device:
+            self.device = device
+        if model_id:
+            self.model_id = model_id
+
+        # Clean up any stale process occupying this port
+        kill_process_on_port(self.port)
+        time.sleep(0.15)
+
+        cmd = [PYTHON_EXE, self.script_path, "--port", str(self.port)]
+        if self.service_id in ("server", "app"):
+            cmd.extend(["--device", self.device, "--model-id", self.model_id])
+        
+        env = os.environ.copy()
+        env["PYTHONUNBUFFERED"] = "1"
+        env["GRADIO_SERVER_PORT"] = str(self.port)
+
+        self.append_log_line(f"🚀 Launching {self.name}...")
+        self.append_log_line(f"   Command: {' '.join(cmd)}")
+        self.append_log_line("   Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.")
+
+        try:
+            if self.log_file_handle and not self.log_file_handle.closed:
+                self.log_file_handle.close()
+
+            self.log_file_handle = open(self.log_file_path, "a", buffering=1, encoding="utf-8")
+
+            self.process = subprocess.Popen(
+                cmd,
+                cwd=str(WORKSPACE_DIR),
+                stdout=self.log_file_handle,
+                stderr=subprocess.STDOUT,
+                env=env,
+                preexec_fn=os.setsid if hasattr(os, "setsid") else None,
+            )
+            self.pid = self.process.pid
+            self.start_time = time.time()
+            self.append_log_line(f"✅ Process started with PID {self.pid}")
+
+        except Exception as e:
+            self.append_log_line(f"❌ Failed to spawn process: {e}")
+            self.process = None
+            self.pid = None
+            raise
+
+    def stop(self, timeout: float = 3.0):
+        if not self.is_alive():
+            self.pid = None
+            return
+
+        self.append_log_line(f"⏹ Stopping process PID {self.pid}...")
+        
+        try:
+            if hasattr(os, "killpg") and self.pid:
+                try:
+                    os.killpg(os.getpgid(self.pid), signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+            elif self.process:
+                self.process.terminate()
+
+            for _ in range(int(timeout * 10)):
+                if not self.is_alive():
+                    break
+                time.sleep(0.1)
+
+            if self.is_alive():
+                self.append_log_line(f"⚠️ Force killing PID {self.pid}...")
+                if hasattr(os, "killpg") and self.pid:
+                    try:
+                        os.killpg(os.getpgid(self.pid), signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                elif self.process:
+                    self.process.kill()
+        except Exception as e:
+            self.append_log_line(f"❌ Stop error: {e}")
+        finally:
+            self.process = None
+            self.pid = None
+            if self.log_file_handle and not self.log_file_handle.closed:
+                try:
+                    self.log_file_handle.close()
+                except Exception:
+                    pass
+            kill_process_on_port(self.port)
+            self.append_log_line("🛑 Service is stopped.")
+
+    def restart(self, port: Optional[int] = None, device: Optional[str] = None, model_id: Optional[str] = None):
+        self.stop()
+        time.sleep(0.3)
+        self.start(port=port, device=device, model_id=model_id)
+
+
+class ServiceManager:
+    def __init__(self):
+        self.services: Dict[str, ManagedService] = {
+            "server": ManagedService(
+                service_id="server",
+                name="VoxCPM Full Server (Backend & UI)",
+                description="Unified FastAPI REST API + Gradio Web UI on port 8000.",
+                script_path="server.py",
+                default_port=8000,
+                default_device="auto",
+                default_model="openbmb/VoxCPM2",
+                url_path="/",
+                docs_path="/docs",
+            ),
+            "app": ManagedService(
+                service_id="app",
+                name="VoxCPM Standalone Gradio WebUI",
+                description="Original Gradio interface with voice clone, design & project studio.",
+                script_path="app.py",
+                default_port=8808,
+                default_device="auto",
+                default_model="openbmb/VoxCPM2",
+                url_path="/",
+            ),
+            "lora": ManagedService(
+                service_id="lora",
+                name="LoRA Fine-Tuning WebUI",
+                description="Voice adaptation & custom LoRA model training studio.",
+                script_path="lora_ft_webui.py",
+                default_port=7861,
+                default_device="auto",
+                url_path="/",
+            ),
+        }
+
+    def get_service(self, service_id: str) -> ManagedService:
+        if service_id not in self.services:
+            raise HTTPException(status_code=404, detail=f"Service '{service_id}' not found")
+        return self.services[service_id]
+
+    def stop_all(self):
+        for s in self.services.values():
+            if s.is_alive():
+                s.stop()
+
+
+manager = ServiceManager()
+
+def _cleanup_handler(*args):
+    logger.info("Admin manager shutting down, stopping child services...")
+    manager.stop_all()
+    sys.exit(0)
+
+signal.signal(signal.SIGINT, _cleanup_handler)
+signal.signal(signal.SIGTERM, _cleanup_handler)
+
+
+# ---------------------------------------------------------------------------
+# FastAPI Endpoints
+# ---------------------------------------------------------------------------
+
+app = FastAPI(title="VoxCPM Admin Control Hub", version="2.6.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+class ServiceActionRequest(BaseModel):
+    port: Optional[int] = None
+    device: Optional[str] = None
+    model_id: Optional[str] = None
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok", "service": "VoxCPM Admin Manager", "port": 8809}
+
+
+@app.get("/api/status")
+async def get_all_status():
+    services_list = [s.get_status_dict() for s in manager.services.values()]
+    hw_info = get_system_hardware_info()
+    return {
+        "services": services_list,
+        "system": hw_info,
+        "admin_port": 8809,
+    }
+
+
+def _do_start(service_id: str, port: Optional[int] = None, device: Optional[str] = None, model_id: Optional[str] = None):
+    service = manager.get_service(service_id)
+    service.start(port=port, device=device, model_id=model_id)
+    return {"success": True, "message": f"Service '{service.name}' started", "service": service.get_status_dict()}
+
+def _do_stop(service_id: str):
+    service = manager.get_service(service_id)
+    service.stop()
+    return {"success": True, "message": f"Service '{service.name}' stopped", "service": service.get_status_dict()}
+
+def _do_restart(service_id: str, port: Optional[int] = None, device: Optional[str] = None, model_id: Optional[str] = None):
+    service = manager.get_service(service_id)
+    service.restart(port=port, device=device, model_id=model_id)
+    return {"success": True, "message": f"Service '{service.name}' restarted", "service": service.get_status_dict()}
+
+
+@app.get("/api/services/{service_id}/start")
+async def api_get_start(service_id: str, port: Optional[int] = None, device: Optional[str] = None, model_id: Optional[str] = None):
+    try:
+        return _do_start(service_id, port, device, model_id)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/services/{service_id}/start")
+async def api_post_start(service_id: str, req: Optional[ServiceActionRequest] = None):
+    p = req.port if req else None
+    d = req.device if req else None
+    m = req.model_id if req else None
+    try:
+        return _do_start(service_id, p, d, m)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/services/{service_id}/stop")
+@app.post("/api/services/{service_id}/stop")
+async def api_stop(service_id: str):
+    try:
+        return _do_stop(service_id)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/services/{service_id}/restart")
+async def api_get_restart(service_id: str, port: Optional[int] = None, device: Optional[str] = None, model_id: Optional[str] = None):
+    try:
+        return _do_restart(service_id, port, device, model_id)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/services/{service_id}/restart")
+async def api_post_restart(service_id: str, req: Optional[ServiceActionRequest] = None):
+    p = req.port if req else None
+    d = req.device if req else None
+    m = req.model_id if req else None
+    try:
+        return _do_restart(service_id, p, d, m)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/services/{service_id}/logs")
+async def api_get_logs(service_id: str, limit: int = 300):
+    service = manager.get_service(service_id)
+    return {"id": service_id, "logs": service.get_logs(limit=limit)}
+
+
+@app.get("/api/services/{service_id}/logs/clear")
+@app.post("/api/services/{service_id}/logs/clear")
+async def api_clear_logs(service_id: str):
+    service = manager.get_service(service_id)
+    service.clear_logs()
+    return {"success": True}
+
+
+@app.get("/api/start-all")
+@app.post("/api/start-all")
+async def api_start_all():
+    results = {}
+    for sid, s in manager.services.items():
+        if not s.is_alive():
+            try:
+                s.start()
+                results[sid] = "started"
+            except Exception as e:
+                results[sid] = f"error: {e}"
+        else:
+            results[sid] = "already_running"
+    return {"success": True, "results": results}
+
+
+@app.get("/api/stop-all")
+@app.post("/api/stop-all")
+async def api_stop_all():
+    manager.stop_all()
+    return {"success": True, "message": "All services stopped."}
+
+
+# Convenience quick trigger endpoints
+@app.get("/start")
+async def quick_start_main():
+    server_svc = manager.get_service("server")
+    if not server_svc.is_alive():
+        try:
+            server_svc.start()
+        except Exception as e:
+            logger.warning(f"Error starting main server: {e}")
+    return RedirectResponse(url="/?action=started&service=server", status_code=303)
+
+
+@app.get("/stop")
+async def quick_stop_main():
+    server_svc = manager.get_service("server")
+    server_svc.stop()
+    return RedirectResponse(url="/?action=stopped&service=server", status_code=303)
+
+
+@app.get("/restart")
+async def quick_restart_main():
+    server_svc = manager.get_service("server")
+    server_svc.restart()
+    return RedirectResponse(url="/?action=restarted&service=server", status_code=303)
+
+
+@app.get("/", response_class=FileResponse)
+async def admin_dashboard():
+    if TEMPLATE_PATH.exists():
+        return FileResponse(TEMPLATE_PATH, media_type="text/html")
+    return HTMLResponse("<h1>Dashboard template not found</h1>")
+
+
+# ---------------------------------------------------------------------------
+# Main Entry Point
+# ---------------------------------------------------------------------------
+
+def main():
+    parser = argparse.ArgumentParser(description="VoxCPM Admin Control Hub")
+    parser.add_argument("--host", default="0.0.0.0", help="Host address to bind")
+    parser.add_argument("--port", type=int, default=8809, help="Admin interface port (default: 8809)")
+    parser.add_argument("--auto-start", action="store_true", help="Auto-start default core VoxCPM server on boot")
+    args = parser.parse_args()
+
+    print(f"\n=======================================================")
+    print(f"⚡ VoxCPM Admin Control Hub starting on http://{args.host}:{args.port}")
+    print(f"👉 Open Admin Dashboard:  http://localhost:{args.port}/")
+    print(f"👉 Quick Start Endpoint:  http://localhost:{args.port}/start")
+    print(f"👉 Status API:            http://localhost:{args.port}/api/status")
+    if args.auto_start:
+        print(f"🚀 Auto-start enabled: launching core VoxCPM server...")
+    print(f"=======================================================\n")
+
+    if args.auto_start:
+        try:
+            server_svc = manager.get_service("server")
+            if not server_svc.is_alive():
+                server_svc.start()
+        except Exception as e:
+            logger.warning(f"Failed to auto-start core server: {e}")
+
+    uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
+
+
+if __name__ == "__main__":
+    main()
+

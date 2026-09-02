@@ -1,0 +1,12 @@
+{
+  "id": "cf02eb2a-c194-413a-9f2f-2d7a444eaa84",
+  "name": "Maya_Actor_EN",
+  "description": "Lead actress, late twenties; intelligent, dignified and emotionally restrained.",
+  "control_instruction": "A woman in her late twenties with a warm, intimate mid-range voice and neutral international English. Intelligent, dignified and emotionally restrained, with natural breaths and clear diction. She hides pain behind composure. Human and conversational, never theatrical, seductive, childish or overly breathy.",
+  "voice_preset": "\ud83d\udc69 Woman - Warm & Friendly",
+  "voice_style": "Standard / Neutral",
+  "cfg_value": 2.0,
+  "inference_timesteps": 16,
+  "has_reference_audio": true,
+  "voice_seed": 1720904550
+}

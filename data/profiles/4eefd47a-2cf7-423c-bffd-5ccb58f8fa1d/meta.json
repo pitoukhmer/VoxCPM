@@ -1,0 +1,12 @@
+{
+  "id": "4eefd47a-2cf7-423c-bffd-5ccb58f8fa1d",
+  "name": "Clara_EN",
+  "description": "Poised woman, early thirties; precise, guarded and urgently protective.",
+  "control_instruction": "A poised woman in her early thirties with a cool, natural mezzo voice and neutral international English. Precise diction, controlled pace and guarded urgency. Emotion remains underneath the words rather than becoming dramatic. Intelligent and protective, not cold, seductive, cruel or villainous.",
+  "voice_preset": "\ud83d\udc69 Woman - Professional & Corporate",
+  "voice_style": "Standard / Neutral",
+  "cfg_value": 2.0,
+  "inference_timesteps": 16,
+  "has_reference_audio": true,
+  "voice_seed": 1314972853
+}

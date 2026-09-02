@@ -1,0 +1,12 @@
+{
+  "id": "106c0bc0-6f97-4231-a696-b658de46e3be",
+  "name": "Selana -kh",
+  "description": "",
+  "control_instruction": "A bright, lively, and cute young girl's 6 years old voice, speaking energetically and with excitement",
+  "voice_preset": "\ud83d\udc67 Young Girl - Bright & Lively",
+  "voice_style": "Energetic & Excited",
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "has_reference_audio": true,
+  "voice_seed": 25136798
+}

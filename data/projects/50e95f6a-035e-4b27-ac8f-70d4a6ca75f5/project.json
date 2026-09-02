@@ -1,0 +1,10 @@
+{
+  "id": "50e95f6a-035e-4b27-ac8f-70d4a6ca75f5",
+  "name": "PitouFoods",
+  "description": "To generate all VO for videos content to post to all Pitoufoods social media.",
+  "theme": "commercial",
+  "cast": {
+    "Narrator": "671f7603-2274-4aed-8b4d-bc8b73ce7190"
+  },
+  "created_at": "2026-08-19"
+}

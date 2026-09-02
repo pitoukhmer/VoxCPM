@@ -1322,6 +1322,12 @@ with gr.Blocks(title="VoxCPM LoRA WebUI", theme=gr.themes.Soft(), css=custom_css
     )
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="VoxCPM LoRA WebUI")
+    parser.add_argument("--port", type=int, default=int(os.environ.get("GRADIO_SERVER_PORT", 7861)), help="Server port")
+    parser.add_argument("--host", default="0.0.0.0", help="Host address")
+    args = parser.parse_args()
+
     # Ensure lora directory exists
     os.makedirs("lora", exist_ok=True)
-    app.queue().launch(server_name="0.0.0.0", server_port=7860)
+    app.queue().launch(server_name=args.host, server_port=args.port)

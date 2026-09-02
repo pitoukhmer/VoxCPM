@@ -1,0 +1,12 @@
+{
+  "id": "2015bded-8d63-4ed1-9656-fb144feb6956",
+  "name": "Selena",
+  "description": "",
+  "control_instruction": "lively, cute young girl's voice, speaking quickly and dynamically",
+  "voice_preset": "\ud83d\udc67 Young Girl - Bright & Lively",
+  "voice_style": "Fast-Paced & Dynamic",
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "has_reference_audio": true,
+  "voice_seed": 2110297754
+}

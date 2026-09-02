@@ -1,0 +1,12 @@
+{
+  "id": "afcc9506-179a-4c07-ae6a-bd3fdad7064c",
+  "name": "HH_ScrollStopper_VO_EN",
+  "description": "Premium cinematic hook voice for trailers, recaps and social openings.",
+  "control_instruction": "A premium cinematic scroll-stopper voice for vertical romance and mystery drama. Confident magnetic woman in her thirties, neutral international English, intimate urgency, crisp diction and immediate energy in the first second. Punch the emotional keywords, then pull back into suspense. Fast but fully understandable, with natural breaths. Never shouty, salesy, robotic, cheerful or like a television advertisement.",
+  "voice_preset": "\ud83d\udc69 Woman - Professional & Corporate",
+  "voice_style": "Fast-Paced & Dynamic",
+  "cfg_value": 2.1,
+  "inference_timesteps": 16,
+  "has_reference_audio": true,
+  "voice_seed": 1727870424
+}

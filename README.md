@@ -270,6 +270,22 @@ python app.py --device auto
 
 Supported values are `auto`, `cpu`, `mps`, `cuda`, and `cuda:N`. On Apple Silicon Macs, `auto` uses MPS when available.
 
+### ⚡ Admin Control Hub (FastAPI Service Manager on Port 8809)
+
+Manage, start, stop, and monitor all VoxCPM backend & frontend services with one click from a unified dashboard:
+
+```bash
+python admin_server.py --port 8809
+# or run the helper script:
+./start_admin.sh
+```
+
+- **Dashboard UI**: [http://localhost:8809/](http://localhost:8809/)
+- **One-Click Start**: [http://localhost:8809/start](http://localhost:8809/start) (activates Backend + UI on port 8000)
+- **Status API**: [http://localhost:8809/api/status](http://localhost:8809/api/status)
+
+Includes real-time log streaming, hardware acceleration detection (MPS/CUDA/CPU), port configuration, and process health telemetry.
+
 ### 🚢 Production Deployment (Nano-vLLM)
 
 For high-throughput serving, use **[Nano-vLLM-VoxCPM](https://github.com/a710128/nanovllm-voxcpm)** — a dedicated inference engine built on Nano-vLLM with concurrent request support and an async API.

@@ -1,0 +1,12 @@
+{
+  "id": "e0754009-b1f8-419a-90fa-c1aa4def3656",
+  "name": "Daniel_EN",
+  "description": "Male lead, early thirties; protective, conflicted and quietly exhausted.",
+  "control_instruction": "A man in his early thirties with a natural low-mid baritone and neutral international English. Gentle, intelligent and protective, but carrying guilt and exhaustion. Speak with measured restraint and subtle hesitation, as if every sentence hides something important. Never aggressive, villainous, booming or melodramatic.",
+  "voice_preset": "\ud83d\udc68 Man - Calm & Gentle",
+  "voice_style": "Calm & Relaxed",
+  "cfg_value": 1.9,
+  "inference_timesteps": 16,
+  "has_reference_audio": true,
+  "voice_seed": 1849988338
+}

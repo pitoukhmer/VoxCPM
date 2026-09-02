@@ -1,0 +1,1365 @@
+[09:57:20] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[09:57:20]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[09:57:20]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:57:20] ✅ Process started with PID 20067
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [20067]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[09:57:40] ⏹ Stopping process PID 20067...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [20067]
+[09:57:40] 🛑 Service is stopped.
+[09:58:16] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[09:58:16]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[09:58:16]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:58:16] ✅ Process started with PID 20178
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [20178]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52153 - "GET /health HTTP/1.1" 200 OK
+[10:11:14] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[10:11:14]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[10:11:14]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[10:11:14] ✅ Process started with PID 21682
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [21682]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 48] error while attempting to bind on address ('0.0.0.0', 8000): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+[10:15:51] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[10:15:51]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[10:15:51]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[10:15:51] ✅ Process started with PID 22159
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [22159]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[19:51:05] ⏹ Stopping process PID 22159...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [22159]
+[19:51:05] 🛑 Service is stopped.
+[19:51:06] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[19:51:06]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[19:51:06]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[19:51:06] ✅ Process started with PID 43660
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [43660]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54256 - "GET /sw.js HTTP/1.1" 404 Not Found
+[22:58:23] ⏹ Stopping process PID 43660...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [43660]
+[22:58:23] 🛑 Service is stopped.
+[09:50:55] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[09:50:55]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[09:50:55]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:50:55] ✅ Process started with PID 26949
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [26949]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55661 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55663 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55701 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55703 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55752 - "GET /openapi.json HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1107, in openapi
+    schema = self.openapi()
+             ^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1084, in openapi
+    self.openapi_schema = get_openapi(
+                          ^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 562, in get_openapi
+    result = get_openapi_path(
+             ^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 281, in get_openapi_path
+    assert current_response_class, "A response class is needed to generate OpenAPI"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A response class is needed to generate OpenAPI
+INFO:     127.0.0.1:55754 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55775 - "GET /openapi.json HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1107, in openapi
+    schema = self.openapi()
+             ^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1084, in openapi
+    self.openapi_schema = get_openapi(
+                          ^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 562, in get_openapi
+    result = get_openapi_path(
+             ^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 281, in get_openapi_path
+    assert current_response_class, "A response class is needed to generate OpenAPI"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A response class is needed to generate OpenAPI
+INFO:     127.0.0.1:55777 - "GET /api/openapi.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55783 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55785 - "GET /openapi.json HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1107, in openapi
+    schema = self.openapi()
+             ^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1084, in openapi
+    self.openapi_schema = get_openapi(
+                          ^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 562, in get_openapi
+    result = get_openapi_path(
+             ^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 281, in get_openapi_path
+    assert current_response_class, "A response class is needed to generate OpenAPI"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A response class is needed to generate OpenAPI
+INFO:     127.0.0.1:55790 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55792 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55794 - "GET /api/voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55798 - "GET /v1/voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55800 - "GET /tts HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55802 - "GET /api/tts HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55804 - "GET /synthesize HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55806 - "GET /api/synthesize HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55808 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55810 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55812 - "GET /models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55824 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55826 - "GET /openapi.json HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1107, in openapi
+    schema = self.openapi()
+             ^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1084, in openapi
+    self.openapi_schema = get_openapi(
+                          ^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 562, in get_openapi
+    result = get_openapi_path(
+             ^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 281, in get_openapi_path
+    assert current_response_class, "A response class is needed to generate OpenAPI"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A response class is needed to generate OpenAPI
+INFO:     127.0.0.1:62809 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62811 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62831 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63593 - "GET /auth/me HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63592 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63595 - "GET /manifest.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63592 - "GET /icons/icon-192.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63592 - "GET /sw.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63623 - "GET /sw.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63961 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64076 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64082 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64087 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64092 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64108 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64115 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64129 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64133 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64139 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64144 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64164 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64170 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64175 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64185 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64197 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64201 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64207 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64213 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64247 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64254 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64261 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64268 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64282 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64288 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64293 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64299 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64307 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64311 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64321 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64328 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64358 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64367 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64373 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64382 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64397 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64400 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64407 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64412 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64431 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64434 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64439 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64447 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64540 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64547 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64559 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64576 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64579 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64660 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64664 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64668 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64675 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64710 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64741 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64746 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65029 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65036 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65072 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65109 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65117 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65129 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65140 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65155 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65199 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65202 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65237 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65240 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65249 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65252 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65257 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65262 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65357 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65378 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65469 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65474 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65481 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65487 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65492 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65496 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65506 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65510 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65516 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65520 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49155 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49161 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49167 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49181 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49188 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49194 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49200 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49220 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49227 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49232 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49238 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49251 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49256 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49261 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49265 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49283 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49295 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49301 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49307 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49313 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49318 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49325 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49333 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49338 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49348 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49356 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49374 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49380 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49397 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49400 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49412 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49416 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49512 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49517 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49526 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49530 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49534 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49540 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49553 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49556 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49567 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49572 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49584 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49592 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49598 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49603 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49624 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49628 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49636 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49643 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49654 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50610 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50628 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50634 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50727 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50734 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50747 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50757 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50766 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50771 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50789 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50793 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50799 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50804 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50813 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50816 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50827 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50834 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50837 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50843 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50864 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50872 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50874 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50880 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50885 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50894 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50897 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50904 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50908 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50923 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50929 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50935 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50942 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50960 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50968 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50980 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50984 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50987 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50992 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50996 - "GET /api/profiles HTTP/1.1" 200 OK
+Python(35916) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 11690.53it/s]
+voxcpm_model_path: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915, zipenhancer_model_path: iic/speech_zipenhancer_ans_multiloss_16k_base, enable_denoiser: True
+Loading AudioVAE from pytorch: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915/audiovae.pth
+[voxcpm2] adjusted dtype bfloat16 -> float32 for device mps
+Running on device: mps, dtype: float32
+Loading model from safetensors: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915/model.safetensors
+Loaded VoxCPM2Model
+Python(35981) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(35982) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Downloading Model from https://www.modelscope.cn to directory: /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-23 18:02:12,006 - modelscope - INFO - initiate model from /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-23 18:02:12,006 - modelscope - INFO - initiate model from location /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base.
+2026-08-23 18:02:12,007 - modelscope - INFO - initialize model from /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-23 18:02:12,115 - modelscope - WARNING - No preprocessor field found in cfg.
+2026-08-23 18:02:12,115 - modelscope - WARNING - No val key and type key found in preprocessor domain of configuration.json file.
+2026-08-23 18:02:12,115 - modelscope - WARNING - Cannot find available config to build preprocessor at mode inference, current config: {'model_dir': '/Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base'}. trying to build by task and model information.
+2026-08-23 18:02:12,115 - modelscope - INFO - No preprocessor key ('speech_zipenhancer_ans_multiloss_16k_base', 'acoustic-noise-suppression') found in PREPROCESSOR_MAP, skip building preprocessor. If the pipeline runs normally, please ignore this log.
+2026-08-23 18:02:12,115 - modelscope - INFO - cuda is not available, using cpu instead.
+  0%|          | 0/136 [00:00<?, ?it/s]  1%|          | 1/136 [00:03<06:55,  3.08s/it]  1%|▏         | 2/136 [00:03<03:05,  1.39s/it]  2%|▏         | 3/136 [00:03<01:51,  1.19it/s]  3%|▎         | 4/136 [00:03<01:16,  1.73it/s]  4%|▎         | 5/136 [00:03<00:57,  2.29it/s]  4%|▍         | 6/136 [00:04<00:45,  2.86it/s]  5%|▌         | 7/136 [00:04<00:38,  3.39it/s]  6%|▌         | 8/136 [00:04<00:33,  3.85it/s]  7%|▋         | 9/136 [00:04<00:29,  4.25it/s]  7%|▋         | 10/136 [00:04<00:27,  4.52it/s]  8%|▊         | 11/136 [00:04<00:26,  4.75it/s]  9%|▉         | 12/136 [00:05<00:25,  4.93it/s] 10%|▉         | 13/136 [00:05<00:24,  5.07it/s] 10%|█         | 14/136 [00:05<00:23,  5.16it/s] 11%|█         | 15/136 [00:05<00:23,  5.24it/s] 12%|█▏        | 16/136 [00:05<00:22,  5.33it/s] 12%|█▎        | 17/136 [00:06<00:22,  5.36it/s] 13%|█▎        | 18/136 [00:06<00:21,  5.39it/s] 14%|█▍        | 19/136 [00:06<00:21,  5.40it/s] 15%|█▍        | 20/136 [00:06<00:21,  5.40it/s] 15%|█▌        | 21/136 [00:06<00:21,  5.40it/s] 16%|█▌        | 22/136 [00:06<00:21,  5.37it/s] 17%|█▋        | 23/136 [00:07<00:21,  5.37it/s] 18%|█▊        | 24/136 [00:07<00:21,  5.29it/s] 18%|█▊        | 24/136 [00:07<00:34,  3.22it/s]
+INFO:     127.0.0.1:50999 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51032 - "GET /api/download/67b2d359-ec2d-4cb8-bb5c-65f09e8618ac.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51183 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51501 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51505 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51516 - "GET /health HTTP/1.1" 200 OK
+  0%|          | 0/544 [00:00<?, ?it/s]  0%|          | 1/544 [00:01<10:37,  1.17s/it]  0%|          | 2/544 [00:01<05:27,  1.66it/s]  1%|          | 3/544 [00:01<03:47,  2.38it/s]  1%|          | 4/544 [00:01<02:59,  3.01it/s]  1%|          | 5/544 [00:01<02:35,  3.47it/s]  1%|          | 6/544 [00:02<02:19,  3.86it/s]  1%|▏         | 7/544 [00:02<02:09,  4.15it/s]  1%|▏         | 8/544 [00:02<02:03,  4.35it/s]  2%|▏         | 9/544 [00:02<01:58,  4.50it/s]  2%|▏         | 10/544 [00:03<01:55,  4.64it/s]  2%|▏         | 11/544 [00:03<01:52,  4.74it/s]  2%|▏         | 12/544 [00:03<01:50,  4.80it/s]  2%|▏         | 13/544 [00:03<01:50,  4.82it/s]  3%|▎         | 14/544 [00:03<01:49,  4.86it/s]  3%|▎         | 15/544 [00:04<01:48,  4.89it/s]  3%|▎         | 16/544 [00:04<01:47,  4.91it/s]  3%|▎         | 17/544 [00:04<01:46,  4.97it/s]  3%|▎         | 18/544 [00:04<01:45,  5.00it/s]  3%|▎         | 19/544 [00:04<01:43,  5.08it/s]  4%|▎         | 20/544 [00:04<01:41,  5.15it/s]  4%|▍         | 21/544 [00:05<01:39,  5.23it/s]  4%|▍         | 22/544 [00:05<01:39,  5.25it/s]  4%|▍         | 23/544 [00:05<01:37,  5.32it/s]  4%|▍         | 24/544 [00:05<01:36,  5.36it/s]  5%|▍         | 25/544 [00:05<01:36,  5.36it/s]  5%|▍         | 26/544 [00:06<01:35,  5.40it/s]  5%|▍         | 27/544 [00:06<01:35,  5.41it/s]  5%|▌         | 28/544 [00:06<01:35,  5.40it/s]  5%|▌         | 29/544 [00:06<01:35,  5.37it/s]  6%|▌         | 30/544 [00:06<01:36,  5.35it/s]  6%|▌         | 31/544 [00:07<01:35,  5.36it/s]  6%|▌         | 32/544 [00:07<01:36,  5.31it/s]  6%|▌         | 33/544 [00:07<01:37,  5.25it/s]  6%|▋         | 34/544 [00:07<01:37,  5.25it/s]  6%|▋         | 35/544 [00:07<01:36,  5.27it/s]  7%|▋         | 36/544 [00:07<01:35,  5.30it/s]  7%|▋         | 37/544 [00:08<01:35,  5.29it/s]  7%|▋         | 38/544 [00:08<01:35,  5.31it/s]  7%|▋         | 39/544 [00:08<01:35,  5.30it/s]  7%|▋         | 40/544 [00:08<01:36,  5.24it/s]  8%|▊         | 41/544 [00:08<01:35,  5.26it/s]  8%|▊         | 42/544 [00:09<01:35,  5.24it/s]  8%|▊         | 43/544 [00:09<01:35,  5.24it/s]  8%|▊         | 44/544 [00:09<01:35,  5.26it/s]  8%|▊         | 45/544 [00:09<01:34,  5.27it/s]  8%|▊         | 46/544 [00:09<01:33,  5.30it/s]  9%|▊         | 47/544 [00:10<01:33,  5.33it/s]  9%|▉         | 48/544 [00:10<01:33,  5.32it/s]  9%|▉         | 49/544 [00:10<01:32,  5.34it/s]  9%|▉         | 50/544 [00:10<01:31,  5.38it/s]  9%|▉         | 51/544 [00:10<01:31,  5.40it/s] 10%|▉         | 52/544 [00:10<01:31,  5.40it/s] 10%|▉         | 53/544 [00:11<01:30,  5.42it/s] 10%|▉         | 54/544 [00:11<01:30,  5.43it/s] 10%|█         | 55/544 [00:11<01:29,  5.44it/s] 10%|█         | 56/544 [00:11<01:29,  5.46it/s] 10%|█         | 57/544 [00:11<01:29,  5.47it/s] 11%|█         | 58/544 [00:12<01:28,  5.48it/s] 11%|█         | 59/544 [00:12<01:28,  5.47it/s] 11%|█         | 60/544 [00:12<01:28,  5.45it/s] 11%|█         | 61/544 [00:12<01:28,  5.44it/s] 11%|█▏        | 62/544 [00:12<01:28,  5.43it/s] 12%|█▏        | 63/544 [00:13<01:28,  5.43it/s] 12%|█▏        | 64/544 [00:13<01:28,  5.41it/s] 12%|█▏        | 65/544 [00:13<01:28,  5.44it/s] 12%|█▏        | 66/544 [00:13<01:28,  5.43it/s] 12%|█▏        | 67/544 [00:13<01:28,  5.39it/s] 12%|█▎        | 68/544 [00:13<01:28,  5.40it/s] 13%|█▎        | 69/544 [00:14<01:27,  5.43it/s] 13%|█▎        | 70/544 [00:14<01:27,  5.45it/s] 13%|█▎        | 71/544 [00:14<01:26,  5.46it/s] 13%|█▎        | 72/544 [00:14<01:26,  5.46it/s] 13%|█▎        | 73/544 [00:14<01:26,  5.46it/s] 14%|█▎        | 74/544 [00:15<01:25,  5.48it/s] 14%|█▍        | 75/544 [00:15<01:25,  5.47it/s] 14%|█▍        | 76/544 [00:15<01:25,  5.48it/s] 14%|█▍        | 77/544 [00:15<01:25,  5.48it/s] 14%|█▍        | 78/544 [00:15<01:24,  5.49it/s] 15%|█▍        | 79/544 [00:15<01:24,  5.49it/s] 15%|█▍        | 80/544 [00:16<01:24,  5.47it/s] 15%|█▍        | 81/544 [00:16<01:24,  5.46it/s] 15%|█▌        | 82/544 [00:16<01:24,  5.47it/s] 15%|█▌        | 83/544 [00:16<01:24,  5.47it/s] 15%|█▌        | 84/544 [00:16<01:24,  5.47it/s] 16%|█▌        | 85/544 [00:17<01:23,  5.49it/s] 16%|█▌        | 86/544 [00:17<01:23,  5.48it/s] 16%|█▌        | 87/544 [00:17<01:23,  5.47it/s] 16%|█▌        | 88/544 [00:17<01:23,  5.47it/s] 16%|█▋        | 89/544 [00:17<01:22,  5.48it/s] 17%|█▋        | 90/544 [00:17<01:23,  5.45it/s] 17%|█▋        | 91/544 [00:18<01:23,  5.43it/s] 17%|█▋        | 92/544 [00:18<01:23,  5.43it/s] 17%|█▋        | 93/544 [00:18<01:22,  5.45it/s] 17%|█▋        | 94/544 [00:18<01:22,  5.45it/s] 17%|█▋        | 95/544 [00:18<01:22,  5.45it/s] 18%|█▊        | 96/544 [00:19<01:22,  5.46it/s] 18%|█▊        | 97/544 [00:19<01:22,  5.43it/s] 18%|█▊        | 98/544 [00:19<01:21,  5.44it/s] 18%|█▊        | 99/544 [00:19<01:21,  5.45it/s] 18%|█▊        | 100/544 [00:19<01:21,  5.42it/s] 19%|█▊        | 101/544 [00:19<01:21,  5.42it/s] 19%|█▉        | 102/544 [00:20<01:21,  5.41it/s] 19%|█▉        | 103/544 [00:20<01:21,  5.39it/s] 19%|█▉        | 104/544 [00:20<01:21,  5.42it/s] 19%|█▉        | 105/544 [00:20<01:21,  5.40it/s] 19%|█▉        | 106/544 [00:20<01:21,  5.38it/s] 20%|█▉        | 107/544 [00:21<01:21,  5.36it/s] 20%|█▉        | 108/544 [00:21<01:21,  5.36it/s] 20%|██        | 109/544 [00:21<01:20,  5.39it/s] 20%|██        | 110/544 [00:21<01:20,  5.42it/s] 20%|██        | 111/544 [00:21<01:19,  5.44it/s] 21%|██        | 112/544 [00:22<01:19,  5.44it/s] 21%|██        | 113/544 [00:22<01:19,  5.44it/s] 21%|██        | 114/544 [00:22<01:19,  5.44it/s] 21%|██        | 115/544 [00:22<01:18,  5.44it/s] 21%|██▏       | 116/544 [00:22<01:18,  5.46it/s] 22%|██▏       | 117/544 [00:22<01:18,  5.47it/s] 22%|██▏       | 118/544 [00:23<01:18,  5.46it/s] 22%|██▏       | 119/544 [00:23<01:17,  5.46it/s] 22%|██▏       | 120/544 [00:23<01:17,  5.46it/s] 22%|██▏       | 121/544 [00:23<01:17,  5.47it/s] 22%|██▏       | 122/544 [00:23<01:17,  5.47it/s] 23%|██▎       | 123/544 [00:24<01:16,  5.47it/s] 23%|██▎       | 124/544 [00:24<01:16,  5.47it/s] 23%|██▎       | 125/544 [00:24<01:16,  5.47it/s] 23%|██▎       | 126/544 [00:24<01:16,  5.48it/s] 23%|██▎       | 127/544 [00:24<01:16,  5.47it/s] 24%|██▎       | 128/544 [00:24<01:15,  5.48it/s] 24%|██▎       | 129/544 [00:25<01:15,  5.49it/s] 24%|██▍       | 130/544 [00:25<01:16,  5.44it/s] 24%|██▍       | 131/544 [00:25<01:15,  5.44it/s] 24%|██▍       | 132/544 [00:25<01:15,  5.45it/s] 24%|██▍       | 133/544 [00:25<01:15,  5.41it/s] 25%|██▍       | 134/544 [00:26<01:15,  5.40it/s] 25%|██▍       | 135/544 [00:26<01:15,  5.41it/s] 25%|██▌       | 136/544 [00:26<01:15,  5.40it/s] 25%|██▌       | 137/544 [00:26<01:16,  5.34it/s] 25%|██▌       | 138/544 [00:26<01:15,  5.37it/s] 26%|██▌       | 139/544 [00:26<01:15,  5.38it/s] 26%|██▌       | 140/544 [00:27<01:15,  5.32it/s] 26%|██▌       | 141/544 [00:27<01:16,  5.28it/s] 26%|██▌       | 142/544 [00:27<01:15,  5.30it/s] 26%|██▋       | 143/544 [00:27<01:15,  5.30it/s] 26%|██▋       | 144/544 [00:27<01:15,  5.32it/s] 27%|██▋       | 145/544 [00:28<01:14,  5.34it/s] 27%|██▋       | 146/544 [00:28<01:14,  5.33it/s] 27%|██▋       | 146/544 [00:28<01:17,  5.14it/s]
+  0%|          | 0/592 [00:00<?, ?it/s]  0%|          | 1/592 [00:00<02:05,  4.72it/s]  0%|          | 2/592 [00:00<02:01,  4.87it/s]  1%|          | 3/592 [00:00<02:01,  4.84it/s]  1%|          | 4/592 [00:00<02:00,  4.90it/s]  1%|          | 5/592 [00:01<01:58,  4.93it/s]  1%|          | 6/592 [00:01<01:57,  5.00it/s]  1%|          | 7/592 [00:01<01:56,  5.03it/s]  1%|▏         | 8/592 [00:01<01:56,  5.03it/s]  2%|▏         | 9/592 [00:01<01:55,  5.04it/s]  2%|▏         | 10/592 [00:02<01:55,  5.04it/s]  2%|▏         | 11/592 [00:02<01:55,  5.05it/s]  2%|▏         | 12/592 [00:02<01:54,  5.04it/s]  2%|▏         | 13/592 [00:02<01:55,  5.03it/s]  2%|▏         | 14/592 [00:02<01:54,  5.05it/s]  3%|▎         | 15/592 [00:02<01:54,  5.06it/s]  3%|▎         | 16/592 [00:03<01:53,  5.06it/s]  3%|▎         | 17/592 [00:03<01:53,  5.05it/s]  3%|▎         | 18/592 [00:03<01:53,  5.05it/s]  3%|▎         | 19/592 [00:03<01:53,  5.05it/s]  3%|▎         | 20/592 [00:03<01:53,  5.05it/s]  4%|▎         | 21/592 [00:04<01:52,  5.07it/s]  4%|▎         | 22/592 [00:04<01:52,  5.09it/s]  4%|▍         | 23/592 [00:04<01:52,  5.07it/s]  4%|▍         | 24/592 [00:04<01:52,  5.05it/s]  4%|▍         | 25/592 [00:04<01:52,  5.05it/s]  4%|▍         | 26/592 [00:05<01:52,  5.04it/s]  5%|▍         | 27/592 [00:05<01:51,  5.05it/s]  5%|▍         | 28/592 [00:05<01:51,  5.06it/s]  5%|▍         | 29/592 [00:05<01:50,  5.08it/s]  5%|▌         | 30/592 [00:05<01:50,  5.09it/s]  5%|▌         | 31/592 [00:06<01:50,  5.09it/s]  5%|▌         | 32/592 [00:06<01:50,  5.07it/s]  6%|▌         | 33/592 [00:06<01:50,  5.05it/s]  6%|▌         | 34/592 [00:06<01:50,  5.07it/s]  6%|▌         | 35/592 [00:06<01:49,  5.09it/s]  6%|▌         | 36/592 [00:07<01:49,  5.07it/s]  6%|▋         | 37/592 [00:07<01:47,  5.14it/s]  6%|▋         | 38/592 [00:07<01:46,  5.22it/s]  7%|▋         | 39/592 [00:07<01:45,  5.25it/s]  7%|▋         | 40/592 [00:07<01:44,  5.30it/s]  7%|▋         | 41/592 [00:08<01:43,  5.34it/s]  7%|▋         | 42/592 [00:08<01:42,  5.37it/s]  7%|▋         | 43/592 [00:08<01:42,  5.37it/s]  7%|▋         | 44/592 [00:08<01:42,  5.35it/s]  8%|▊         | 45/592 [00:08<01:41,  5.37it/s]  8%|▊         | 46/592 [00:08<01:40,  5.42it/s]  8%|▊         | 47/592 [00:09<01:40,  5.42it/s]  8%|▊         | 48/592 [00:09<01:40,  5.42it/s]  8%|▊         | 49/592 [00:09<01:40,  5.38it/s]  8%|▊         | 50/592 [00:09<01:42,  5.27it/s]  9%|▊         | 51/592 [00:09<01:41,  5.32it/s]  9%|▉         | 52/592 [00:10<01:40,  5.36it/s]  9%|▉         | 53/592 [00:10<01:40,  5.39it/s]  9%|▉         | 54/592 [00:10<01:40,  5.38it/s]  9%|▉         | 55/592 [00:10<01:39,  5.39it/s]  9%|▉         | 56/592 [00:10<01:39,  5.41it/s] 10%|▉         | 57/592 [00:11<01:38,  5.42it/s] 10%|▉         | 58/592 [00:11<01:38,  5.42it/s] 10%|▉         | 59/592 [00:11<01:38,  5.42it/s] 10%|█         | 60/592 [00:11<01:37,  5.43it/s] 10%|█         | 61/592 [00:11<01:37,  5.43it/s] 10%|█         | 62/592 [00:11<01:37,  5.43it/s] 11%|█         | 63/592 [00:12<01:37,  5.42it/s] 11%|█         | 64/592 [00:12<01:37,  5.44it/s] 11%|█         | 65/592 [00:12<01:36,  5.44it/s] 11%|█         | 66/592 [00:12<01:36,  5.44it/s] 11%|█▏        | 67/592 [00:12<01:36,  5.44it/s] 11%|█▏        | 68/592 [00:13<01:35,  5.47it/s] 12%|█▏        | 69/592 [00:13<01:35,  5.48it/s] 12%|█▏        | 70/592 [00:13<01:35,  5.48it/s] 12%|█▏        | 71/592 [00:13<01:35,  5.47it/s] 12%|█▏        | 72/592 [00:13<01:34,  5.48it/s] 12%|█▏        | 73/592 [00:13<01:34,  5.46it/s] 12%|█▎        | 74/592 [00:14<01:34,  5.45it/s] 13%|█▎        | 75/592 [00:14<01:34,  5.46it/s] 13%|█▎        | 76/592 [00:14<01:34,  5.46it/s] 13%|█▎        | 77/592 [00:14<01:34,  5.46it/s] 13%|█▎        | 78/592 [00:14<01:34,  5.46it/s] 13%|█▎        | 79/592 [00:15<01:34,  5.45it/s] 14%|█▎        | 80/592 [00:15<01:33,  5.45it/s] 14%|█▎        | 81/592 [00:15<01:33,  5.45it/s] 14%|█▍        | 82/592 [00:15<01:33,  5.45it/s] 14%|█▍        | 83/592 [00:15<01:33,  5.44it/s] 14%|█▍        | 84/592 [00:15<01:33,  5.44it/s] 14%|█▍        | 85/592 [00:16<01:33,  5.44it/s] 15%|█▍        | 86/592 [00:16<01:32,  5.45it/s] 15%|█▍        | 87/592 [00:16<01:32,  5.45it/s] 15%|█▍        | 88/592 [00:16<01:32,  5.44it/s] 15%|█▌        | 89/592 [00:16<01:32,  5.44it/s] 15%|█▌        | 90/592 [00:17<01:32,  5.45it/s] 15%|█▌        | 91/592 [00:17<01:31,  5.45it/s] 16%|█▌        | 92/592 [00:17<01:31,  5.44it/s] 16%|█▌        | 93/592 [00:17<01:31,  5.43it/s] 16%|█▌        | 94/592 [00:17<01:31,  5.43it/s] 16%|█▌        | 95/592 [00:18<01:31,  5.44it/s] 16%|█▌        | 96/592 [00:18<01:31,  5.44it/s] 16%|█▋        | 97/592 [00:18<01:30,  5.46it/s] 17%|█▋        | 98/592 [00:18<01:30,  5.46it/s] 17%|█▋        | 99/592 [00:18<01:30,  5.45it/s] 17%|█▋        | 100/592 [00:18<01:30,  5.46it/s] 17%|█▋        | 101/592 [00:19<01:30,  5.45it/s] 17%|█▋        | 102/592 [00:19<01:29,  5.46it/s] 17%|█▋        | 103/592 [00:19<01:29,  5.45it/s] 18%|█▊        | 104/592 [00:19<01:29,  5.44it/s] 18%|█▊        | 105/592 [00:19<01:29,  5.43it/s] 18%|█▊        | 106/592 [00:20<01:29,  5.44it/s] 18%|█▊        | 107/592 [00:20<01:28,  5.48it/s] 18%|█▊        | 108/592 [00:20<01:28,  5.48it/s] 18%|█▊        | 109/592 [00:20<01:28,  5.44it/s] 19%|█▊        | 110/592 [00:20<01:28,  5.43it/s] 19%|█▉        | 111/592 [00:20<01:28,  5.45it/s] 19%|█▉        | 112/592 [00:21<01:28,  5.45it/s] 19%|█▉        | 113/592 [00:21<01:27,  5.45it/s] 19%|█▉        | 114/592 [00:21<01:27,  5.45it/s] 19%|█▉        | 115/592 [00:21<01:27,  5.44it/s] 20%|█▉        | 116/592 [00:21<01:27,  5.44it/s] 20%|█▉        | 117/592 [00:22<01:27,  5.45it/s] 20%|█▉        | 118/592 [00:22<01:27,  5.44it/s] 20%|██        | 119/592 [00:22<01:26,  5.44it/s] 20%|██        | 120/592 [00:22<01:26,  5.43it/s] 20%|██        | 121/592 [00:22<01:26,  5.44it/s] 21%|██        | 122/592 [00:22<01:26,  5.44it/s] 21%|██        | 123/592 [00:23<01:26,  5.45it/s] 21%|██        | 124/592 [00:23<01:26,  5.43it/s] 21%|██        | 125/592 [00:23<01:25,  5.43it/s] 21%|██▏       | 126/592 [00:23<01:25,  5.42it/s] 21%|██▏       | 127/592 [00:23<01:25,  5.44it/s] 22%|██▏       | 128/592 [00:24<01:25,  5.44it/s] 22%|██▏       | 129/592 [00:24<01:25,  5.44it/s] 22%|██▏       | 130/592 [00:24<01:24,  5.44it/s] 22%|██▏       | 131/592 [00:24<01:24,  5.45it/s] 22%|██▏       | 132/592 [00:24<01:24,  5.45it/s] 22%|██▏       | 133/592 [00:24<01:24,  5.46it/s] 23%|██▎       | 134/592 [00:25<01:24,  5.45it/s] 23%|██▎       | 135/592 [00:25<01:23,  5.47it/s] 23%|██▎       | 136/592 [00:25<01:23,  5.46it/s] 23%|██▎       | 137/592 [00:25<01:23,  5.45it/s] 23%|██▎       | 138/592 [00:25<01:23,  5.45it/s] 23%|██▎       | 139/592 [00:26<01:23,  5.45it/s] 24%|██▎       | 140/592 [00:26<01:23,  5.43it/s] 24%|██▍       | 141/592 [00:26<01:23,  5.42it/s] 24%|██▍       | 142/592 [00:26<01:22,  5.42it/s] 24%|██▍       | 143/592 [00:26<01:22,  5.43it/s] 24%|██▍       | 144/592 [00:27<01:22,  5.43it/s] 24%|██▍       | 145/592 [00:27<01:22,  5.43it/s] 25%|██▍       | 146/592 [00:27<01:21,  5.44it/s] 25%|██▍       | 147/592 [00:27<01:21,  5.44it/s] 25%|██▌       | 148/592 [00:27<01:21,  5.43it/s] 25%|██▌       | 149/592 [00:27<01:21,  5.43it/s] 25%|██▌       | 150/592 [00:28<01:21,  5.43it/s] 26%|██▌       | 151/592 [00:28<01:20,  5.45it/s] 26%|██▌       | 152/592 [00:28<01:20,  5.44it/s] 26%|██▌       | 153/592 [00:28<01:20,  5.45it/s] 26%|██▌       | 154/592 [00:28<01:20,  5.45it/s] 26%|██▌       | 155/592 [00:29<01:20,  5.45it/s] 26%|██▋       | 156/592 [00:29<01:20,  5.45it/s] 27%|██▋       | 157/592 [00:29<01:19,  5.46it/s] 27%|██▋       | 158/592 [00:29<01:19,  5.46it/s] 27%|██▋       | 159/592 [00:29<01:19,  5.45it/s] 27%|██▋       | 160/592 [00:29<01:19,  5.47it/s] 27%|██▋       | 161/592 [00:30<01:18,  5.46it/s] 27%|██▋       | 161/592 [00:30<01:20,  5.33it/s]
+  0%|          | 0/382 [00:00<?, ?it/s]  0%|          | 1/382 [00:00<02:00,  3.17it/s]  1%|          | 2/382 [00:00<01:30,  4.18it/s]  1%|          | 3/382 [00:00<01:21,  4.67it/s]  1%|          | 4/382 [00:00<01:16,  4.95it/s]  1%|▏         | 5/382 [00:01<01:13,  5.13it/s]  2%|▏         | 6/382 [00:01<01:11,  5.26it/s]  2%|▏         | 7/382 [00:01<01:10,  5.33it/s]  2%|▏         | 8/382 [00:01<01:09,  5.37it/s]  2%|▏         | 9/382 [00:01<01:08,  5.41it/s]  3%|▎         | 10/382 [00:01<01:08,  5.44it/s]  3%|▎         | 11/382 [00:02<01:08,  5.45it/s]  3%|▎         | 12/382 [00:02<01:07,  5.44it/s]  3%|▎         | 13/382 [00:02<01:07,  5.43it/s]  4%|▎         | 14/382 [00:02<01:07,  5.43it/s]  4%|▍         | 15/382 [00:02<01:07,  5.43it/s]  4%|▍         | 16/382 [00:03<01:07,  5.43it/s]  4%|▍         | 17/382 [00:03<01:07,  5.43it/s]  5%|▍         | 18/382 [00:03<01:06,  5.45it/s]  5%|▍         | 19/382 [00:03<01:06,  5.45it/s]  5%|▌         | 20/382 [00:03<01:06,  5.46it/s]  5%|▌         | 21/382 [00:03<01:06,  5.45it/s]  6%|▌         | 22/382 [00:04<01:06,  5.44it/s]  6%|▌         | 23/382 [00:04<01:06,  5.43it/s]  6%|▋         | 24/382 [00:04<01:05,  5.43it/s]  7%|▋         | 25/382 [00:04<01:05,  5.42it/s]  7%|▋         | 26/382 [00:04<01:05,  5.43it/s]  7%|▋         | 27/382 [00:05<01:05,  5.43it/s]  7%|▋         | 28/382 [00:05<01:05,  5.43it/s]  8%|▊         | 29/382 [00:05<01:05,  5.43it/s]  8%|▊         | 30/382 [00:05<01:04,  5.42it/s]  8%|▊         | 31/382 [00:05<01:04,  5.43it/s]  8%|▊         | 32/382 [00:06<01:04,  5.43it/s]  9%|▊         | 33/382 [00:06<01:04,  5.44it/s]  9%|▉         | 34/382 [00:06<01:04,  5.44it/s]  9%|▉         | 35/382 [00:06<01:03,  5.45it/s]  9%|▉         | 36/382 [00:06<01:03,  5.44it/s] 10%|▉         | 37/382 [00:06<01:03,  5.44it/s] 10%|▉         | 38/382 [00:07<01:03,  5.43it/s] 10%|█         | 39/382 [00:07<01:02,  5.45it/s] 10%|█         | 40/382 [00:07<01:02,  5.47it/s] 11%|█         | 41/382 [00:07<01:02,  5.46it/s] 11%|█         | 42/382 [00:07<01:02,  5.45it/s] 11%|█▏        | 43/382 [00:08<01:02,  5.44it/s] 12%|█▏        | 44/382 [00:08<01:02,  5.43it/s] 12%|█▏        | 45/382 [00:08<01:01,  5.45it/s] 12%|█▏        | 46/382 [00:08<01:01,  5.45it/s] 12%|█▏        | 47/382 [00:08<01:01,  5.46it/s] 13%|█▎        | 48/382 [00:08<01:01,  5.43it/s] 13%|█▎        | 49/382 [00:09<01:01,  5.42it/s] 13%|█▎        | 50/382 [00:09<01:00,  5.45it/s] 13%|█▎        | 51/382 [00:09<01:00,  5.43it/s] 14%|█▎        | 52/382 [00:09<01:00,  5.42it/s] 14%|█▍        | 53/382 [00:09<01:00,  5.42it/s] 14%|█▍        | 54/382 [00:10<01:00,  5.42it/s] 14%|█▍        | 55/382 [00:10<01:00,  5.43it/s] 15%|█▍        | 56/382 [00:10<01:00,  5.42it/s] 15%|█▍        | 57/382 [00:10<00:59,  5.42it/s] 15%|█▌        | 58/382 [00:10<00:59,  5.42it/s] 15%|█▌        | 59/382 [00:10<00:59,  5.45it/s] 16%|█▌        | 60/382 [00:11<00:59,  5.45it/s] 16%|█▌        | 61/382 [00:11<00:59,  5.44it/s] 16%|█▌        | 62/382 [00:11<00:58,  5.46it/s] 16%|█▋        | 63/382 [00:11<00:58,  5.44it/s] 17%|█▋        | 64/382 [00:11<00:58,  5.44it/s] 17%|█▋        | 65/382 [00:12<00:58,  5.43it/s] 17%|█▋        | 66/382 [00:12<00:58,  5.42it/s] 18%|█▊        | 67/382 [00:12<00:57,  5.44it/s] 18%|█▊        | 68/382 [00:12<00:57,  5.43it/s] 18%|█▊        | 69/382 [00:12<00:57,  5.44it/s] 18%|█▊        | 70/382 [00:12<00:57,  5.41it/s] 19%|█▊        | 71/382 [00:13<00:57,  5.40it/s] 19%|█▉        | 72/382 [00:13<00:57,  5.40it/s] 19%|█▉        | 73/382 [00:13<00:57,  5.42it/s] 19%|█▉        | 74/382 [00:13<00:56,  5.43it/s] 20%|█▉        | 75/382 [00:13<00:56,  5.43it/s] 20%|█▉        | 76/382 [00:14<00:57,  5.37it/s] 20%|██        | 77/382 [00:14<00:56,  5.37it/s] 20%|██        | 78/382 [00:14<00:56,  5.38it/s] 21%|██        | 79/382 [00:14<00:56,  5.39it/s] 21%|██        | 80/382 [00:14<00:55,  5.41it/s] 21%|██        | 81/382 [00:15<00:55,  5.42it/s] 21%|██▏       | 82/382 [00:15<00:55,  5.43it/s] 22%|██▏       | 83/382 [00:15<00:55,  5.42it/s] 22%|██▏       | 84/382 [00:15<00:54,  5.43it/s] 22%|██▏       | 85/382 [00:15<00:54,  5.43it/s] 23%|██▎       | 86/382 [00:15<00:54,  5.44it/s] 23%|██▎       | 87/382 [00:16<00:54,  5.44it/s] 23%|██▎       | 88/382 [00:16<00:54,  5.44it/s] 23%|██▎       | 89/382 [00:16<00:53,  5.45it/s] 24%|██▎       | 90/382 [00:16<00:53,  5.44it/s] 24%|██▍       | 91/382 [00:16<00:53,  5.44it/s] 24%|██▍       | 92/382 [00:17<00:53,  5.43it/s] 24%|██▍       | 93/382 [00:17<00:53,  5.42it/s] 25%|██▍       | 94/382 [00:17<00:53,  5.43it/s] 25%|██▍       | 95/382 [00:17<00:52,  5.43it/s] 25%|██▌       | 96/382 [00:17<00:52,  5.43it/s] 25%|██▌       | 97/382 [00:17<00:52,  5.43it/s] 26%|██▌       | 98/382 [00:18<00:52,  5.43it/s] 26%|██▌       | 99/382 [00:18<00:52,  5.42it/s] 26%|██▌       | 100/382 [00:18<00:51,  5.43it/s] 26%|██▋       | 101/382 [00:18<00:51,  5.43it/s] 27%|██▋       | 102/382 [00:18<00:51,  5.42it/s] 27%|██▋       | 103/382 [00:19<00:51,  5.42it/s] 27%|██▋       | 104/382 [00:19<00:51,  5.43it/s] 27%|██▋       | 105/382 [00:19<00:50,  5.44it/s] 28%|██▊       | 106/382 [00:19<00:50,  5.44it/s] 28%|██▊       | 107/382 [00:19<00:50,  5.44it/s] 28%|██▊       | 108/382 [00:20<00:50,  5.44it/s] 29%|██▊       | 109/382 [00:20<00:50,  5.44it/s] 29%|██▉       | 110/382 [00:20<00:50,  5.43it/s] 29%|██▉       | 111/382 [00:20<00:49,  5.43it/s] 29%|██▉       | 112/382 [00:20<00:49,  5.42it/s] 30%|██▉       | 113/382 [00:20<00:49,  5.42it/s] 30%|██▉       | 114/382 [00:21<00:49,  5.42it/s] 30%|███       | 115/382 [00:21<00:49,  5.44it/s] 30%|███       | 116/382 [00:21<00:48,  5.44it/s] 31%|███       | 117/382 [00:21<00:48,  5.44it/s] 31%|███       | 118/382 [00:21<00:48,  5.45it/s] 31%|███       | 119/382 [00:22<00:48,  5.45it/s] 31%|███▏      | 120/382 [00:22<00:48,  5.43it/s] 32%|███▏      | 121/382 [00:22<00:48,  5.43it/s] 32%|███▏      | 122/382 [00:22<00:47,  5.43it/s] 32%|███▏      | 123/382 [00:22<00:47,  5.43it/s] 32%|███▏      | 124/382 [00:22<00:47,  5.43it/s] 33%|███▎      | 125/382 [00:23<00:53,  4.81it/s] 33%|███▎      | 126/382 [00:23<00:51,  4.98it/s] 33%|███▎      | 127/382 [00:23<00:49,  5.11it/s] 34%|███▎      | 128/382 [00:23<00:48,  5.20it/s] 34%|███▍      | 129/382 [00:23<00:48,  5.27it/s] 34%|███▍      | 130/382 [00:24<00:47,  5.31it/s] 34%|███▍      | 131/382 [00:24<00:46,  5.35it/s] 35%|███▍      | 132/382 [00:24<00:46,  5.39it/s] 35%|███▍      | 133/382 [00:24<00:46,  5.39it/s] 35%|███▌      | 134/382 [00:24<00:45,  5.41it/s] 35%|███▌      | 134/382 [00:24<00:46,  5.37it/s]
+INFO:     127.0.0.1:51638 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51747 - "GET /api/download/c730b565-8858-4c5a-bb4c-fa786f351b43.wav HTTP/1.1" 200 OK
+  0%|          | 0/568 [00:00<?, ?it/s]  0%|          | 1/568 [00:01<13:00,  1.38s/it]  0%|          | 2/568 [00:01<08:34,  1.10it/s]  1%|          | 3/568 [00:02<06:20,  1.49it/s]  1%|          | 4/568 [00:02<05:09,  1.82it/s]  1%|          | 5/568 [00:03<04:44,  1.98it/s]  1%|          | 6/568 [00:03<04:16,  2.19it/s]  1%|          | 7/568 [00:03<04:05,  2.29it/s]  1%|▏         | 8/568 [00:04<03:58,  2.35it/s]  2%|▏         | 9/568 [00:04<03:43,  2.50it/s]  2%|▏         | 10/568 [00:05<03:42,  2.51it/s]  2%|▏         | 11/568 [00:05<03:51,  2.40it/s]  2%|▏         | 12/568 [00:05<03:49,  2.42it/s]  2%|▏         | 13/568 [00:06<04:10,  2.22it/s]  2%|▏         | 14/568 [00:06<03:52,  2.39it/s]  3%|▎         | 15/568 [00:07<03:48,  2.42it/s]  3%|▎         | 16/568 [00:07<03:36,  2.55it/s]  3%|▎         | 17/568 [00:07<03:29,  2.62it/s]  3%|▎         | 18/568 [00:08<03:36,  2.53it/s]  3%|▎         | 19/568 [00:08<03:27,  2.65it/s]  4%|▎         | 20/568 [00:09<03:24,  2.68it/s]  4%|▎         | 21/568 [00:09<03:29,  2.61it/s]  4%|▍         | 22/568 [00:09<03:24,  2.67it/s]  4%|▍         | 23/568 [00:10<03:24,  2.67it/s]  4%|▍         | 24/568 [00:10<03:21,  2.70it/s]  4%|▍         | 25/568 [00:10<03:13,  2.81it/s]  5%|▍         | 26/568 [00:11<03:25,  2.63it/s]  5%|▍         | 27/568 [00:11<03:17,  2.73it/s]  5%|▍         | 28/568 [00:11<03:10,  2.83it/s]  5%|▌         | 29/568 [00:12<03:18,  2.72it/s]  5%|▌         | 30/568 [00:12<03:14,  2.77it/s]  5%|▌         | 31/568 [00:13<03:16,  2.74it/s]  6%|▌         | 32/568 [00:13<03:23,  2.63it/s]  6%|▌         | 33/568 [00:13<03:14,  2.75it/s]  6%|▌         | 34/568 [00:14<03:24,  2.61it/s]  6%|▌         | 35/568 [00:14<03:18,  2.68it/s]  6%|▋         | 36/568 [00:14<03:09,  2.81it/s]  7%|▋         | 37/568 [00:15<03:04,  2.88it/s]  7%|▋         | 38/568 [00:15<03:09,  2.80it/s]  7%|▋         | 39/568 [00:16<03:51,  2.28it/s]  7%|▋         | 40/568 [00:16<03:28,  2.53it/s]  7%|▋         | 41/568 [00:16<03:09,  2.78it/s]  7%|▋         | 42/568 [00:17<03:04,  2.85it/s]  8%|▊         | 43/568 [00:17<03:00,  2.90it/s]  8%|▊         | 44/568 [00:17<02:55,  2.99it/s]  8%|▊         | 45/568 [00:18<03:05,  2.82it/s]  8%|▊         | 46/568 [00:18<03:06,  2.80it/s]  8%|▊         | 47/568 [00:18<03:11,  2.72it/s]  8%|▊         | 48/568 [00:19<03:19,  2.61it/s]  9%|▊         | 49/568 [00:19<03:14,  2.67it/s]  9%|▉         | 50/568 [00:19<03:03,  2.83it/s]  9%|▉         | 51/568 [00:20<02:56,  2.94it/s]  9%|▉         | 52/568 [00:20<02:52,  2.99it/s]  9%|▉         | 53/568 [00:21<03:10,  2.70it/s] 10%|▉         | 54/568 [00:21<03:22,  2.53it/s] 10%|▉         | 55/568 [00:21<03:08,  2.72it/s] 10%|▉         | 56/568 [00:22<02:59,  2.85it/s] 10%|█         | 57/568 [00:22<02:57,  2.88it/s] 10%|█         | 58/568 [00:22<02:58,  2.86it/s] 10%|█         | 59/568 [00:23<02:50,  2.99it/s] 11%|█         | 60/568 [00:23<02:45,  3.07it/s] 11%|█         | 61/568 [00:23<02:47,  3.03it/s] 11%|█         | 62/568 [00:24<02:45,  3.06it/s] 11%|█         | 63/568 [00:24<02:42,  3.11it/s] 11%|█▏        | 64/568 [00:24<02:39,  3.15it/s] 11%|█▏        | 65/568 [00:25<02:44,  3.06it/s] 12%|█▏        | 66/568 [00:25<03:02,  2.74it/s] 12%|█▏        | 67/568 [00:25<03:12,  2.60it/s] 12%|█▏        | 68/568 [00:26<03:27,  2.41it/s] 12%|█▏        | 69/568 [00:26<03:06,  2.68it/s] 12%|█▏        | 70/568 [00:27<02:54,  2.86it/s] 12%|█▎        | 71/568 [00:27<03:03,  2.70it/s] 13%|█▎        | 72/568 [00:27<02:52,  2.87it/s] 13%|█▎        | 73/568 [00:28<02:45,  2.98it/s] 13%|█▎        | 74/568 [00:28<02:55,  2.82it/s] 13%|█▎        | 75/568 [00:28<02:49,  2.91it/s] 13%|█▎        | 76/568 [00:29<02:41,  3.04it/s] 14%|█▎        | 77/568 [00:29<02:40,  3.05it/s] 14%|█▎        | 78/568 [00:29<02:41,  3.03it/s] 14%|█▍        | 79/568 [00:30<02:40,  3.04it/s] 14%|█▍        | 80/568 [00:30<02:39,  3.07it/s] 14%|█▍        | 81/568 [00:30<02:39,  3.05it/s] 14%|█▍        | 82/568 [00:30<02:37,  3.09it/s] 15%|█▍        | 83/568 [00:31<02:33,  3.15it/s] 15%|█▍        | 84/568 [00:31<02:48,  2.87it/s] 15%|█▍        | 85/568 [00:32<02:50,  2.83it/s] 15%|█▌        | 86/568 [00:32<02:46,  2.89it/s] 15%|█▌        | 87/568 [00:32<02:44,  2.92it/s] 15%|█▌        | 88/568 [00:33<02:51,  2.80it/s] 16%|█▌        | 89/568 [00:33<02:46,  2.88it/s] 16%|█▌        | 90/568 [00:33<02:40,  2.98it/s] 16%|█▌        | 91/568 [00:34<02:39,  2.99it/s] 16%|█▌        | 92/568 [00:34<02:39,  2.99it/s] 16%|█▋        | 93/568 [00:34<02:35,  3.05it/s] 17%|█▋        | 94/568 [00:35<02:33,  3.09it/s] 17%|█▋        | 95/568 [00:35<02:32,  3.11it/s] 17%|█▋        | 96/568 [00:35<02:32,  3.09it/s] 17%|█▋        | 97/568 [00:36<03:04,  2.55it/s] 17%|█▋        | 98/568 [00:36<02:46,  2.83it/s] 17%|█▋        | 99/568 [00:36<02:31,  3.10it/s] 18%|█▊        | 100/568 [00:37<02:28,  3.16it/s] 18%|█▊        | 101/568 [00:37<02:32,  3.07it/s] 18%|█▊        | 102/568 [00:37<02:29,  3.11it/s] 18%|█▊        | 103/568 [00:38<02:34,  3.00it/s] 18%|█▊        | 104/568 [00:38<02:54,  2.67it/s] 18%|█▊        | 105/568 [00:38<02:49,  2.74it/s] 19%|█▊        | 106/568 [00:39<02:39,  2.89it/s] 19%|█▉        | 107/568 [00:39<02:38,  2.91it/s] 19%|█▉        | 108/568 [00:39<02:35,  2.96it/s] 19%|█▉        | 109/568 [00:40<02:28,  3.09it/s] 19%|█▉        | 110/568 [00:40<02:24,  3.17it/s] 20%|█▉        | 111/568 [00:40<02:21,  3.23it/s] 20%|█▉        | 112/568 [00:41<02:20,  3.25it/s] 20%|█▉        | 113/568 [00:41<02:19,  3.26it/s] 20%|██        | 114/568 [00:41<02:21,  3.20it/s] 20%|██        | 115/568 [00:42<02:23,  3.15it/s] 20%|██        | 116/568 [00:42<02:26,  3.08it/s] 21%|██        | 117/568 [00:42<02:23,  3.14it/s] 21%|██        | 118/568 [00:42<02:20,  3.21it/s] 21%|██        | 119/568 [00:43<02:22,  3.14it/s] 21%|██        | 120/568 [00:43<02:19,  3.21it/s] 21%|██▏       | 121/568 [00:43<02:15,  3.30it/s] 21%|██▏       | 122/568 [00:44<02:14,  3.33it/s] 22%|██▏       | 123/568 [00:44<02:12,  3.36it/s] 22%|██▏       | 124/568 [00:44<02:13,  3.32it/s] 22%|██▏       | 125/568 [00:45<02:47,  2.64it/s] 22%|██▏       | 126/568 [00:46<03:40,  2.00it/s] 22%|██▏       | 127/568 [00:46<03:12,  2.30it/s] 23%|██▎       | 128/568 [00:46<02:47,  2.62it/s] 23%|██▎       | 129/568 [00:46<02:33,  2.86it/s] 23%|██▎       | 130/568 [00:47<02:27,  2.97it/s] 23%|██▎       | 131/568 [00:47<02:25,  2.99it/s] 23%|██▎       | 132/568 [00:47<02:23,  3.05it/s] 23%|██▎       | 133/568 [00:48<02:19,  3.11it/s] 24%|██▎       | 134/568 [00:48<02:18,  3.14it/s] 24%|██▍       | 135/568 [00:48<02:16,  3.18it/s] 24%|██▍       | 136/568 [00:49<02:15,  3.19it/s] 24%|██▍       | 137/568 [00:49<02:16,  3.16it/s] 24%|██▍       | 138/568 [00:49<02:16,  3.15it/s] 24%|██▍       | 139/568 [00:50<02:29,  2.87it/s] 25%|██▍       | 140/568 [00:50<02:38,  2.71it/s] 25%|██▍       | 141/568 [00:50<02:28,  2.87it/s] 25%|██▌       | 142/568 [00:51<02:22,  3.00it/s] 25%|██▌       | 143/568 [00:51<02:23,  2.97it/s] 25%|██▌       | 144/568 [00:51<02:17,  3.08it/s] 26%|██▌       | 145/568 [00:52<02:13,  3.17it/s] 26%|██▌       | 146/568 [00:52<02:12,  3.18it/s] 26%|██▌       | 147/568 [00:52<02:08,  3.27it/s] 26%|██▌       | 148/568 [00:53<02:14,  3.13it/s] 26%|██▌       | 149/568 [00:53<02:19,  3.01it/s] 26%|██▋       | 150/568 [00:53<02:12,  3.14it/s] 27%|██▋       | 151/568 [00:53<02:06,  3.31it/s] 27%|██▋       | 152/568 [00:54<02:02,  3.39it/s] 27%|██▋       | 153/568 [00:54<02:00,  3.43it/s] 27%|██▋       | 154/568 [00:54<02:00,  3.44it/s] 27%|██▋       | 155/568 [00:55<02:01,  3.40it/s] 27%|██▋       | 156/568 [00:55<02:02,  3.38it/s] 28%|██▊       | 157/568 [00:55<02:25,  2.83it/s] 28%|██▊       | 158/568 [00:56<02:27,  2.78it/s] 28%|██▊       | 159/568 [00:56<02:13,  3.07it/s] 28%|██▊       | 160/568 [00:56<02:03,  3.31it/s] 28%|██▊       | 161/568 [00:57<02:00,  3.37it/s] 29%|██▊       | 162/568 [00:57<02:00,  3.37it/s] 29%|██▊       | 163/568 [00:57<01:58,  3.41it/s] 29%|██▊       | 163/568 [00:57<02:23,  2.82it/s]
+  0%|          | 0/472 [00:00<?, ?it/s]  0%|          | 1/472 [00:00<02:33,  3.06it/s]  0%|          | 2/472 [00:00<02:14,  3.50it/s]  1%|          | 3/472 [00:00<02:16,  3.44it/s]  1%|          | 4/472 [00:01<02:17,  3.41it/s]  1%|          | 5/472 [00:01<02:13,  3.49it/s]  1%|▏         | 6/472 [00:01<02:09,  3.58it/s]  1%|▏         | 7/472 [00:01<02:08,  3.62it/s]  2%|▏         | 8/472 [00:02<02:07,  3.64it/s]  2%|▏         | 9/472 [00:02<02:06,  3.65it/s]  2%|▏         | 10/472 [00:02<02:07,  3.61it/s]  2%|▏         | 11/472 [00:03<02:06,  3.65it/s]  3%|▎         | 12/472 [00:03<02:04,  3.70it/s]  3%|▎         | 13/472 [00:03<02:03,  3.71it/s]  3%|▎         | 14/472 [00:03<02:04,  3.69it/s]  3%|▎         | 15/472 [00:04<02:03,  3.70it/s]  3%|▎         | 16/472 [00:04<02:03,  3.71it/s]  4%|▎         | 17/472 [00:04<02:02,  3.71it/s]  4%|▍         | 18/472 [00:04<02:01,  3.72it/s]  4%|▍         | 19/472 [00:05<02:01,  3.73it/s]  4%|▍         | 20/472 [00:05<02:01,  3.72it/s]  4%|▍         | 21/472 [00:05<02:01,  3.73it/s]  5%|▍         | 22/472 [00:06<02:10,  3.46it/s]  5%|▍         | 23/472 [00:06<02:29,  3.01it/s]  5%|▌         | 24/472 [00:06<02:18,  3.23it/s]  5%|▌         | 25/472 [00:07<02:11,  3.40it/s]  6%|▌         | 26/472 [00:07<02:07,  3.50it/s]  6%|▌         | 27/472 [00:07<02:05,  3.55it/s]  6%|▌         | 28/472 [00:07<02:10,  3.41it/s]  6%|▌         | 29/472 [00:08<02:09,  3.42it/s]  6%|▋         | 30/472 [00:08<02:10,  3.39it/s]  7%|▋         | 31/472 [00:08<02:08,  3.43it/s]  7%|▋         | 32/472 [00:09<02:05,  3.51it/s]  7%|▋         | 33/472 [00:09<02:03,  3.56it/s]  7%|▋         | 34/472 [00:09<02:11,  3.34it/s]  7%|▋         | 35/472 [00:09<02:12,  3.31it/s]  8%|▊         | 36/472 [00:10<02:06,  3.46it/s]  8%|▊         | 37/472 [00:10<02:03,  3.53it/s]  8%|▊         | 38/472 [00:10<02:02,  3.56it/s]  8%|▊         | 39/472 [00:11<02:00,  3.59it/s]  8%|▊         | 40/472 [00:11<02:03,  3.49it/s]  9%|▊         | 41/472 [00:11<02:01,  3.55it/s]  9%|▉         | 42/472 [00:11<01:59,  3.60it/s]  9%|▉         | 43/472 [00:12<01:57,  3.64it/s]  9%|▉         | 44/472 [00:12<01:57,  3.63it/s] 10%|▉         | 45/472 [00:12<02:20,  3.05it/s] 10%|▉         | 46/472 [00:13<02:26,  2.91it/s] 10%|▉         | 47/472 [00:13<02:20,  3.03it/s] 10%|█         | 48/472 [00:13<02:22,  2.97it/s] 10%|█         | 49/472 [00:14<02:13,  3.16it/s] 11%|█         | 50/472 [00:14<02:04,  3.38it/s] 11%|█         | 51/472 [00:14<01:59,  3.52it/s] 11%|█         | 52/472 [00:14<01:58,  3.54it/s] 11%|█         | 53/472 [00:15<01:56,  3.58it/s] 11%|█▏        | 54/472 [00:15<01:55,  3.63it/s] 12%|█▏        | 55/472 [00:15<01:58,  3.51it/s] 12%|█▏        | 56/472 [00:16<02:09,  3.20it/s] 12%|█▏        | 57/472 [00:16<02:08,  3.22it/s] 12%|█▏        | 58/472 [00:16<01:59,  3.45it/s] 12%|█▎        | 59/472 [00:16<01:55,  3.58it/s] 13%|█▎        | 60/472 [00:17<01:55,  3.57it/s] 13%|█▎        | 61/472 [00:17<01:55,  3.57it/s] 13%|█▎        | 62/472 [00:17<01:58,  3.47it/s] 13%|█▎        | 63/472 [00:18<01:57,  3.48it/s] 14%|█▎        | 64/472 [00:18<01:55,  3.53it/s] 14%|█▍        | 65/472 [00:18<01:53,  3.60it/s] 14%|█▍        | 66/472 [00:18<01:50,  3.66it/s] 14%|█▍        | 67/472 [00:19<01:48,  3.72it/s] 14%|█▍        | 68/472 [00:19<01:49,  3.68it/s] 15%|█▍        | 69/472 [00:19<01:49,  3.69it/s] 15%|█▍        | 70/472 [00:20<01:47,  3.75it/s] 15%|█▌        | 71/472 [00:20<01:45,  3.79it/s] 15%|█▌        | 72/472 [00:20<01:44,  3.84it/s] 15%|█▌        | 73/472 [00:20<01:44,  3.81it/s] 16%|█▌        | 74/472 [00:21<01:45,  3.76it/s] 16%|█▌        | 75/472 [00:21<01:45,  3.75it/s] 16%|█▌        | 76/472 [00:21<01:44,  3.78it/s] 16%|█▋        | 77/472 [00:21<01:46,  3.70it/s] 17%|█▋        | 78/472 [00:22<01:46,  3.68it/s] 17%|█▋        | 79/472 [00:22<01:44,  3.75it/s] 17%|█▋        | 80/472 [00:22<01:43,  3.80it/s] 17%|█▋        | 81/472 [00:22<01:44,  3.75it/s] 17%|█▋        | 82/472 [00:23<01:45,  3.71it/s] 18%|█▊        | 83/472 [00:23<01:43,  3.75it/s] 18%|█▊        | 84/472 [00:23<01:42,  3.79it/s] 18%|█▊        | 85/472 [00:23<01:41,  3.80it/s] 18%|█▊        | 86/472 [00:24<01:41,  3.81it/s] 18%|█▊        | 87/472 [00:24<01:40,  3.83it/s] 19%|█▊        | 88/472 [00:24<01:40,  3.83it/s] 19%|█▉        | 89/472 [00:25<01:40,  3.81it/s] 19%|█▉        | 90/472 [00:25<01:40,  3.79it/s] 19%|█▉        | 91/472 [00:25<01:40,  3.80it/s] 19%|█▉        | 92/472 [00:25<01:43,  3.68it/s] 20%|█▉        | 93/472 [00:26<01:56,  3.26it/s] 20%|█▉        | 94/472 [00:26<01:55,  3.28it/s] 20%|██        | 95/472 [00:26<01:49,  3.45it/s] 20%|██        | 96/472 [00:27<01:48,  3.48it/s] 21%|██        | 97/472 [00:27<01:47,  3.49it/s] 21%|██        | 98/472 [00:27<01:42,  3.64it/s] 21%|██        | 99/472 [00:27<01:40,  3.70it/s] 21%|██        | 100/472 [00:28<01:42,  3.62it/s] 21%|██▏       | 101/472 [00:28<01:44,  3.55it/s] 22%|██▏       | 102/472 [00:28<01:40,  3.66it/s] 22%|██▏       | 103/472 [00:28<01:37,  3.79it/s] 22%|██▏       | 104/472 [00:29<01:37,  3.77it/s] 22%|██▏       | 105/472 [00:29<01:38,  3.72it/s] 22%|██▏       | 106/472 [00:29<01:40,  3.62it/s] 23%|██▎       | 107/472 [00:30<01:40,  3.63it/s] 23%|██▎       | 108/472 [00:30<01:38,  3.71it/s] 23%|██▎       | 109/472 [00:30<01:36,  3.76it/s] 23%|██▎       | 110/472 [00:30<01:37,  3.71it/s] 24%|██▎       | 111/472 [00:31<01:38,  3.68it/s] 24%|██▎       | 112/472 [00:31<01:37,  3.71it/s] 24%|██▍       | 113/472 [00:31<01:35,  3.77it/s] 24%|██▍       | 114/472 [00:31<01:34,  3.78it/s] 24%|██▍       | 115/472 [00:32<01:38,  3.64it/s] 25%|██▍       | 116/472 [00:32<01:37,  3.66it/s] 25%|██▍       | 117/472 [00:32<01:34,  3.74it/s] 25%|██▌       | 118/472 [00:32<01:33,  3.78it/s] 25%|██▌       | 119/472 [00:33<01:33,  3.76it/s] 25%|██▌       | 120/472 [00:33<01:33,  3.75it/s] 26%|██▌       | 121/472 [00:33<01:33,  3.74it/s] 26%|██▌       | 122/472 [00:34<01:35,  3.67it/s] 26%|██▌       | 123/472 [00:34<01:33,  3.72it/s] 26%|██▋       | 124/472 [00:34<01:30,  3.83it/s] 26%|██▋       | 125/472 [00:34<01:30,  3.82it/s] 27%|██▋       | 126/472 [00:35<01:38,  3.52it/s] 27%|██▋       | 127/472 [00:35<01:41,  3.40it/s] 27%|██▋       | 128/472 [00:35<01:37,  3.52it/s] 27%|██▋       | 129/472 [00:36<01:37,  3.51it/s] 28%|██▊       | 130/472 [00:36<01:51,  3.07it/s] 28%|██▊       | 131/472 [00:36<01:44,  3.27it/s] 28%|██▊       | 132/472 [00:36<01:38,  3.46it/s] 28%|██▊       | 133/472 [00:37<01:36,  3.51it/s] 28%|██▊       | 134/472 [00:37<01:37,  3.46it/s] 29%|██▊       | 135/472 [00:37<01:40,  3.36it/s] 29%|██▉       | 136/472 [00:38<01:40,  3.35it/s] 29%|██▉       | 137/472 [00:38<01:38,  3.41it/s] 29%|██▉       | 138/472 [00:38<01:35,  3.49it/s] 29%|██▉       | 139/472 [00:38<01:33,  3.57it/s] 30%|██▉       | 140/472 [00:39<01:31,  3.62it/s] 30%|██▉       | 140/472 [00:39<01:33,  3.55it/s]
+INFO:     127.0.0.1:51806 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51851 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51857 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51869 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51874 - "GET /api/download/82090432-fe81-435e-89f2-cde662b73ebe.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51877 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51882 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51889 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51894 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51900 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51906 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51923 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51928 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51932 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51938 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51946 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51950 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51956 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51961 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52055 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52062 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52066 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52072 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52084 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52088 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52093 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52097 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52105 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52116 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52120 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52126 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52141 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52146 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52151 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52157 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52167 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52171 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52182 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52187 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52194 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52200 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52211 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52219 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52223 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52230 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52235 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52243 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52247 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52252 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52262 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52281 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52286 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52290 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52299 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52312 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52316 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52324 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52331 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52339 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52344 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52357 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52361 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52376 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52380 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52386 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52391 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52400 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52402 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52409 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52413 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52429 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52434 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52443 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52446 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52459 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52466 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52470 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52480 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52482 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52488 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52493 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52502 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52506 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52512 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52515 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52523 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52544 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52551 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52556 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52574 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52578 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52584 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52588 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52599 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52603 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52611 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52615 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52624 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52626 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52633 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52640 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52652 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52660 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52666 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52669 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52679 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52683 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52688 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52694 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52710 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52715 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52720 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52727 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52736 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52739 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52745 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52749 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52757 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52760 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52766 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52770 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52782 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52795 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52801 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52808 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52812 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52828 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52845 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52853 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52860 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52869 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52877 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52883 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52887 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52893 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52899 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52904 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52913 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52922 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52926 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52930 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52936 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52943 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52947 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52952 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52959 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52975 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52981 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52989 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52996 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53002 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53008 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53012 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53018 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53025 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53030 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53033 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53039 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53047 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53052 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53057 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53061 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53069 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53076 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53080 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53086 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53112 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53116 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53121 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53127 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53419 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53428 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53432 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53438 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53455 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53460 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53467 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53471 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53480 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53482 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53490 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53497 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53505 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53509 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53515 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53518 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53527 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53529 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53537 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53541 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53550 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53552 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53562 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53568 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53588 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53593 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53599 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53606 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53619 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53625 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53631 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53639 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53641 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53648 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53662 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53666 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53673 - "GET /health HTTP/1.1" 200 OK
+  0%|          | 0/718 [00:00<?, ?it/s]  0%|          | 1/718 [00:01<13:16,  1.11s/it]  0%|          | 2/718 [00:01<06:49,  1.75it/s]  0%|          | 3/718 [00:01<04:44,  2.51it/s]  1%|          | 4/718 [00:01<03:43,  3.20it/s]  1%|          | 5/718 [00:01<03:10,  3.74it/s]  1%|          | 6/718 [00:02<02:50,  4.17it/s]  1%|          | 7/718 [00:02<02:38,  4.50it/s]  1%|          | 8/718 [00:02<02:29,  4.75it/s]  1%|▏         | 9/718 [00:02<02:23,  4.94it/s]  1%|▏         | 10/718 [00:02<02:19,  5.07it/s]  2%|▏         | 11/718 [00:02<02:16,  5.17it/s]  2%|▏         | 12/718 [00:03<02:15,  5.21it/s]  2%|▏         | 13/718 [00:03<02:15,  5.20it/s]  2%|▏         | 14/718 [00:03<02:14,  5.25it/s]  2%|▏         | 15/718 [00:03<02:13,  5.28it/s]  2%|▏         | 16/718 [00:03<02:12,  5.30it/s]  2%|▏         | 17/718 [00:04<02:11,  5.31it/s]  3%|▎         | 18/718 [00:04<02:11,  5.32it/s]  3%|▎         | 19/718 [00:04<02:11,  5.33it/s]  3%|▎         | 20/718 [00:04<02:11,  5.33it/s]  3%|▎         | 21/718 [00:04<02:37,  4.42it/s]  3%|▎         | 22/718 [00:05<02:28,  4.68it/s]  3%|▎         | 23/718 [00:05<02:22,  4.88it/s]  3%|▎         | 24/718 [00:05<02:17,  5.05it/s]  3%|▎         | 25/718 [00:05<02:13,  5.17it/s]  4%|▎         | 26/718 [00:05<02:23,  4.84it/s]  4%|▍         | 27/718 [00:06<02:17,  5.01it/s]  4%|▍         | 28/718 [00:06<02:14,  5.12it/s]  4%|▍         | 29/718 [00:06<02:12,  5.21it/s]  4%|▍         | 30/718 [00:06<02:09,  5.30it/s]  4%|▍         | 31/718 [00:06<02:08,  5.36it/s]  4%|▍         | 32/718 [00:07<02:06,  5.41it/s]  5%|▍         | 33/718 [00:07<02:06,  5.42it/s]  5%|▍         | 34/718 [00:07<02:05,  5.44it/s]  5%|▍         | 35/718 [00:07<02:05,  5.46it/s]  5%|▌         | 36/718 [00:07<02:04,  5.47it/s]  5%|▌         | 37/718 [00:07<02:04,  5.47it/s]  5%|▌         | 38/718 [00:08<02:04,  5.48it/s]  5%|▌         | 39/718 [00:08<02:04,  5.46it/s]  6%|▌         | 40/718 [00:08<02:05,  5.42it/s]  6%|▌         | 41/718 [00:08<02:05,  5.39it/s]  6%|▌         | 42/718 [00:08<02:05,  5.38it/s]  6%|▌         | 43/718 [00:09<02:04,  5.41it/s]  6%|▌         | 44/718 [00:09<02:04,  5.40it/s]  6%|▋         | 45/718 [00:09<02:04,  5.40it/s]  6%|▋         | 46/718 [00:09<02:04,  5.42it/s]  7%|▋         | 47/718 [00:09<02:03,  5.42it/s]  7%|▋         | 48/718 [00:09<02:03,  5.43it/s]  7%|▋         | 49/718 [00:10<02:03,  5.41it/s]  7%|▋         | 50/718 [00:10<02:03,  5.41it/s]  7%|▋         | 51/718 [00:10<02:03,  5.42it/s]  7%|▋         | 52/718 [00:10<02:03,  5.41it/s]  7%|▋         | 53/718 [00:10<02:03,  5.40it/s]  8%|▊         | 54/718 [00:11<02:02,  5.41it/s]  8%|▊         | 55/718 [00:11<02:02,  5.41it/s]  8%|▊         | 56/718 [00:11<02:02,  5.43it/s]  8%|▊         | 57/718 [00:11<02:01,  5.44it/s]  8%|▊         | 58/718 [00:11<02:01,  5.44it/s]  8%|▊         | 59/718 [00:12<02:00,  5.46it/s]  8%|▊         | 60/718 [00:12<02:01,  5.42it/s]  8%|▊         | 61/718 [00:12<02:01,  5.42it/s]  9%|▊         | 62/718 [00:12<02:00,  5.44it/s]  9%|▉         | 63/718 [00:12<02:00,  5.45it/s]  9%|▉         | 64/718 [00:12<01:59,  5.48it/s]  9%|▉         | 65/718 [00:13<01:59,  5.46it/s]  9%|▉         | 66/718 [00:13<01:59,  5.45it/s]  9%|▉         | 67/718 [00:13<01:59,  5.45it/s]  9%|▉         | 68/718 [00:13<01:58,  5.46it/s] 10%|▉         | 69/718 [00:13<01:59,  5.45it/s] 10%|▉         | 70/718 [00:14<01:58,  5.46it/s] 10%|▉         | 71/718 [00:14<01:59,  5.43it/s] 10%|█         | 72/718 [00:14<01:58,  5.44it/s] 10%|█         | 73/718 [00:14<01:58,  5.45it/s] 10%|█         | 74/718 [00:14<01:58,  5.46it/s] 10%|█         | 75/718 [00:14<01:57,  5.46it/s] 11%|█         | 76/718 [00:15<01:57,  5.45it/s] 11%|█         | 77/718 [00:15<01:58,  5.43it/s] 11%|█         | 78/718 [00:15<01:57,  5.44it/s] 11%|█         | 79/718 [00:15<01:57,  5.45it/s] 11%|█         | 80/718 [00:15<01:57,  5.45it/s] 11%|█▏        | 81/718 [00:16<01:57,  5.42it/s] 11%|█▏        | 82/718 [00:16<01:58,  5.36it/s] 12%|█▏        | 83/718 [00:16<01:57,  5.40it/s] 12%|█▏        | 84/718 [00:16<01:57,  5.42it/s] 12%|█▏        | 85/718 [00:16<01:56,  5.44it/s] 12%|█▏        | 86/718 [00:16<01:55,  5.45it/s] 12%|█▏        | 87/718 [00:17<01:55,  5.45it/s] 12%|█▏        | 88/718 [00:17<01:56,  5.43it/s] 12%|█▏        | 89/718 [00:17<01:56,  5.41it/s] 13%|█▎        | 90/718 [00:17<01:55,  5.43it/s] 13%|█▎        | 91/718 [00:17<01:55,  5.44it/s] 13%|█▎        | 92/718 [00:18<01:54,  5.45it/s] 13%|█▎        | 93/718 [00:18<01:55,  5.42it/s] 13%|█▎        | 94/718 [00:18<01:56,  5.34it/s] 13%|█▎        | 95/718 [00:18<01:56,  5.33it/s] 13%|█▎        | 96/718 [00:18<01:57,  5.31it/s] 14%|█▎        | 97/718 [00:19<01:56,  5.31it/s] 14%|█▎        | 98/718 [00:19<01:56,  5.33it/s] 14%|█▍        | 99/718 [00:19<01:55,  5.37it/s] 14%|█▍        | 100/718 [00:19<01:54,  5.39it/s] 14%|█▍        | 101/718 [00:19<01:53,  5.42it/s] 14%|█▍        | 102/718 [00:19<01:52,  5.45it/s] 14%|█▍        | 103/718 [00:20<01:52,  5.45it/s] 14%|█▍        | 104/718 [00:20<01:52,  5.44it/s] 15%|█▍        | 105/718 [00:20<01:52,  5.44it/s] 15%|█▍        | 106/718 [00:20<01:52,  5.42it/s] 15%|█▍        | 107/718 [00:20<01:53,  5.39it/s] 15%|█▌        | 108/718 [00:21<01:54,  5.32it/s] 15%|█▌        | 109/718 [00:21<01:54,  5.32it/s] 15%|█▌        | 110/718 [00:21<01:53,  5.35it/s] 15%|█▌        | 111/718 [00:21<01:53,  5.36it/s] 16%|█▌        | 112/718 [00:21<01:53,  5.34it/s] 16%|█▌        | 113/718 [00:22<01:53,  5.32it/s] 16%|█▌        | 114/718 [00:22<01:52,  5.36it/s] 16%|█▌        | 115/718 [00:22<01:52,  5.36it/s] 16%|█▌        | 116/718 [00:22<01:51,  5.39it/s] 16%|█▋        | 117/718 [00:22<01:51,  5.37it/s] 16%|█▋        | 118/718 [00:22<01:51,  5.36it/s] 17%|█▋        | 119/718 [00:23<01:51,  5.35it/s] 17%|█▋        | 120/718 [00:23<01:54,  5.21it/s] 17%|█▋        | 121/718 [00:23<01:54,  5.22it/s] 17%|█▋        | 122/718 [00:23<01:53,  5.26it/s] 17%|█▋        | 123/718 [00:23<01:53,  5.26it/s] 17%|█▋        | 124/718 [00:24<01:51,  5.32it/s] 17%|█▋        | 125/718 [00:24<01:50,  5.35it/s] 18%|█▊        | 126/718 [00:24<01:49,  5.40it/s] 18%|█▊        | 127/718 [00:24<01:50,  5.37it/s] 18%|█▊        | 128/718 [00:24<01:50,  5.33it/s] 18%|█▊        | 129/718 [00:25<01:51,  5.29it/s] 18%|█▊        | 130/718 [00:25<01:50,  5.34it/s] 18%|█▊        | 131/718 [00:25<01:50,  5.30it/s] 18%|█▊        | 132/718 [00:25<01:51,  5.26it/s] 19%|█▊        | 133/718 [00:25<01:51,  5.25it/s] 19%|█▊        | 134/718 [00:25<01:51,  5.22it/s] 19%|█▉        | 135/718 [00:26<01:51,  5.25it/s] 19%|█▉        | 136/718 [00:26<01:50,  5.27it/s] 19%|█▉        | 137/718 [00:26<01:49,  5.32it/s] 19%|█▉        | 138/718 [00:26<01:48,  5.36it/s] 19%|█▉        | 139/718 [00:26<01:49,  5.26it/s] 19%|█▉        | 140/718 [00:27<01:49,  5.27it/s] 20%|█▉        | 141/718 [00:27<01:49,  5.28it/s] 20%|█▉        | 142/718 [00:27<01:48,  5.30it/s] 20%|█▉        | 143/718 [00:27<01:48,  5.32it/s] 20%|██        | 144/718 [00:27<01:47,  5.33it/s] 20%|██        | 145/718 [00:28<01:46,  5.37it/s] 20%|██        | 146/718 [00:28<01:46,  5.36it/s] 20%|██        | 147/718 [00:28<01:47,  5.33it/s] 21%|██        | 148/718 [00:28<01:47,  5.29it/s] 21%|██        | 149/718 [00:28<01:47,  5.28it/s] 21%|██        | 150/718 [00:28<01:48,  5.25it/s] 21%|██        | 151/718 [00:29<01:52,  5.05it/s] 21%|██        | 152/718 [00:29<01:50,  5.14it/s] 21%|██▏       | 153/718 [00:29<01:48,  5.21it/s] 21%|██▏       | 154/718 [00:29<01:47,  5.23it/s] 22%|██▏       | 155/718 [00:29<01:46,  5.28it/s] 22%|██▏       | 156/718 [00:30<01:45,  5.34it/s] 22%|██▏       | 157/718 [00:30<01:44,  5.35it/s] 22%|██▏       | 158/718 [00:30<01:45,  5.33it/s] 22%|██▏       | 159/718 [00:30<01:44,  5.36it/s] 22%|██▏       | 160/718 [00:30<01:43,  5.39it/s] 22%|██▏       | 161/718 [00:31<01:43,  5.40it/s] 23%|██▎       | 162/718 [00:31<01:43,  5.39it/s] 23%|██▎       | 163/718 [00:31<01:44,  5.33it/s] 23%|██▎       | 164/718 [00:31<01:44,  5.31it/s] 23%|██▎       | 165/718 [00:31<01:44,  5.31it/s] 23%|██▎       | 166/718 [00:32<01:44,  5.30it/s] 23%|██▎       | 167/718 [00:32<01:44,  5.30it/s] 23%|██▎       | 168/718 [00:32<01:44,  5.28it/s] 24%|██▎       | 169/718 [00:32<01:43,  5.29it/s] 24%|██▎       | 170/718 [00:32<01:42,  5.33it/s] 24%|██▍       | 171/718 [00:32<01:41,  5.37it/s] 24%|██▍       | 172/718 [00:33<01:41,  5.40it/s] 24%|██▍       | 173/718 [00:33<01:41,  5.40it/s] 24%|██▍       | 174/718 [00:33<01:40,  5.41it/s] 24%|██▍       | 175/718 [00:33<01:40,  5.42it/s] 25%|██▍       | 176/718 [00:33<01:39,  5.43it/s] 25%|██▍       | 177/718 [00:34<01:39,  5.45it/s] 25%|██▍       | 178/718 [00:34<01:38,  5.46it/s] 25%|██▍       | 179/718 [00:34<01:39,  5.41it/s] 25%|██▌       | 180/718 [00:34<01:40,  5.37it/s] 25%|██▌       | 180/718 [00:34<01:43,  5.19it/s]
+INFO:     127.0.0.1:54044 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54154 - "GET /api/download/414ebf2c-1ebb-434b-805b-8b2852133918.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54557 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54563 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56300 - "GET /api/profiles HTTP/1.1" 200 OK
+  0%|          | 0/622 [00:00<?, ?it/s]  0%|          | 1/622 [00:42<7:19:12, 42.44s/it]  0%|          | 2/622 [00:43<3:09:26, 18.33s/it]  0%|          | 3/622 [00:44<1:47:05, 10.38s/it]  1%|          | 4/622 [00:45<1:08:22,  6.64s/it]  1%|          | 5/622 [00:46<46:51,  4.56s/it]    1%|          | 6/622 [00:47<34:21,  3.35s/it]  1%|          | 7/622 [00:48<25:43,  2.51s/it]  1%|▏         | 8/622 [00:49<20:58,  2.05s/it]  1%|▏         | 9/622 [00:50<17:02,  1.67s/it]  2%|▏         | 10/622 [00:51<14:45,  1.45s/it]  2%|▏         | 11/622 [00:52<13:00,  1.28s/it]  2%|▏         | 12/622 [00:52<11:47,  1.16s/it]  2%|▏         | 13/622 [00:53<11:14,  1.11s/it]  2%|▏         | 14/622 [00:54<10:54,  1.08s/it]  2%|▏         | 15/622 [00:55<10:14,  1.01s/it]  3%|▎         | 16/622 [00:56<09:49,  1.03it/s]  3%|▎         | 17/622 [00:57<09:37,  1.05it/s]  3%|▎         | 18/622 [00:58<09:25,  1.07it/s]  3%|▎         | 19/622 [00:59<09:20,  1.08it/s]  3%|▎         | 20/622 [01:00<09:10,  1.09it/s]  3%|▎         | 21/622 [01:01<09:24,  1.06it/s]  4%|▎         | 22/622 [01:02<09:23,  1.07it/s]  4%|▎         | 23/622 [01:03<09:19,  1.07it/s]  4%|▍         | 24/622 [01:04<09:04,  1.10it/s]  4%|▍         | 25/622 [01:04<09:07,  1.09it/s]  4%|▍         | 26/622 [01:05<09:12,  1.08it/s]  4%|▍         | 27/622 [01:06<09:08,  1.08it/s]  5%|▍         | 28/622 [01:07<09:14,  1.07it/s]  5%|▍         | 29/622 [01:08<09:03,  1.09it/s]  5%|▍         | 30/622 [01:09<08:47,  1.12it/s]  5%|▍         | 31/622 [01:10<08:54,  1.11it/s]  5%|▌         | 32/622 [01:11<08:44,  1.13it/s]  5%|▌         | 33/622 [01:12<08:43,  1.13it/s]  5%|▌         | 34/622 [01:13<08:44,  1.12it/s]  6%|▌         | 35/622 [01:13<08:33,  1.14it/s]  6%|▌         | 36/622 [01:14<08:37,  1.13it/s]  6%|▌         | 37/622 [01:15<08:34,  1.14it/s]  6%|▌         | 38/622 [01:16<08:36,  1.13it/s]  6%|▋         | 39/622 [01:17<08:28,  1.15it/s]  6%|▋         | 40/622 [01:18<08:21,  1.16it/s]  7%|▋         | 41/622 [01:19<08:26,  1.15it/s]  7%|▋         | 42/622 [01:20<08:25,  1.15it/s]  7%|▋         | 43/622 [01:20<08:28,  1.14it/s]  7%|▋         | 44/622 [01:21<08:43,  1.10it/s]  7%|▋         | 45/622 [01:22<08:53,  1.08it/s]  7%|▋         | 46/622 [01:23<08:53,  1.08it/s]  8%|▊         | 47/622 [01:24<08:28,  1.13it/s]  8%|▊         | 48/622 [01:25<08:31,  1.12it/s]  8%|▊         | 49/622 [01:26<08:25,  1.13it/s]  8%|▊         | 50/622 [01:27<08:14,  1.16it/s]  8%|▊         | 51/622 [01:27<08:06,  1.17it/s]  8%|▊         | 52/622 [01:28<08:23,  1.13it/s]  9%|▊         | 53/622 [01:29<08:18,  1.14it/s]  9%|▊         | 54/622 [01:30<08:21,  1.13it/s]  9%|▉         | 55/622 [01:31<08:06,  1.17it/s]  9%|▉         | 56/622 [01:32<08:36,  1.10it/s]  9%|▉         | 57/622 [01:33<08:32,  1.10it/s]  9%|▉         | 58/622 [01:34<08:37,  1.09it/s]  9%|▉         | 59/622 [01:35<08:44,  1.07it/s] 10%|▉         | 60/622 [01:36<08:27,  1.11it/s] 10%|▉         | 61/622 [01:37<08:19,  1.12it/s] 10%|▉         | 62/622 [01:37<08:00,  1.17it/s] 10%|█         | 63/622 [01:38<08:02,  1.16it/s] 10%|█         | 64/622 [01:39<08:10,  1.14it/s] 10%|█         | 65/622 [01:40<08:12,  1.13it/s] 11%|█         | 66/622 [01:41<08:05,  1.14it/s] 11%|█         | 67/622 [01:42<08:20,  1.11it/s] 11%|█         | 68/622 [01:43<08:05,  1.14it/s] 11%|█         | 69/622 [01:44<08:27,  1.09it/s] 11%|█▏        | 70/622 [01:45<08:40,  1.06it/s] 11%|█▏        | 71/622 [01:46<08:36,  1.07it/s] 12%|█▏        | 72/622 [01:46<08:09,  1.12it/s] 12%|█▏        | 73/622 [01:47<07:58,  1.15it/s] 12%|█▏        | 74/622 [01:48<08:08,  1.12it/s] 12%|█▏        | 75/622 [01:49<08:12,  1.11it/s] 12%|█▏        | 76/622 [01:50<08:20,  1.09it/s] 12%|█▏        | 77/622 [01:51<08:23,  1.08it/s] 13%|█▎        | 78/622 [01:52<08:13,  1.10it/s] 13%|█▎        | 79/622 [01:53<08:02,  1.13it/s] 13%|█▎        | 80/622 [01:54<08:20,  1.08it/s] 13%|█▎        | 81/622 [01:55<08:18,  1.09it/s] 13%|█▎        | 82/622 [01:56<08:24,  1.07it/s] 13%|█▎        | 83/622 [01:56<08:22,  1.07it/s] 14%|█▎        | 84/622 [01:57<08:07,  1.10it/s] 14%|█▎        | 85/622 [01:58<08:05,  1.11it/s] 14%|█▍        | 86/622 [01:59<07:57,  1.12it/s] 14%|█▍        | 87/622 [02:00<07:54,  1.13it/s] 14%|█▍        | 88/622 [02:01<07:55,  1.12it/s] 14%|█▍        | 89/622 [02:02<07:59,  1.11it/s] 14%|█▍        | 90/622 [02:03<08:07,  1.09it/s] 15%|█▍        | 91/622 [02:04<08:15,  1.07it/s] 15%|█▍        | 92/622 [02:05<08:08,  1.08it/s] 15%|█▍        | 93/622 [02:06<08:13,  1.07it/s] 15%|█▌        | 94/622 [02:07<08:17,  1.06it/s] 15%|█▌        | 95/622 [02:07<08:11,  1.07it/s] 15%|█▌        | 96/622 [02:08<08:05,  1.08it/s] 16%|█▌        | 97/622 [02:09<07:52,  1.11it/s] 16%|█▌        | 98/622 [02:10<07:36,  1.15it/s] 16%|█▌        | 99/622 [02:11<07:22,  1.18it/s] 16%|█▌        | 100/622 [02:12<07:28,  1.16it/s] 16%|█▌        | 101/622 [02:13<07:39,  1.13it/s] 16%|█▋        | 102/622 [02:13<07:39,  1.13it/s] 17%|█▋        | 103/622 [02:14<07:39,  1.13it/s] 17%|█▋        | 104/622 [02:15<07:42,  1.12it/s] 17%|█▋        | 105/622 [02:16<07:42,  1.12it/s] 17%|█▋        | 106/622 [02:17<07:38,  1.12it/s] 17%|█▋        | 107/622 [02:18<07:48,  1.10it/s] 17%|█▋        | 108/622 [02:19<07:43,  1.11it/s] 18%|█▊        | 109/622 [02:20<07:40,  1.11it/s] 18%|█▊        | 110/622 [02:21<07:53,  1.08it/s] 18%|█▊        | 111/622 [02:22<07:54,  1.08it/s] 18%|█▊        | 112/622 [02:23<07:58,  1.07it/s] 18%|█▊        | 113/622 [02:24<07:56,  1.07it/s] 18%|█▊        | 114/622 [02:24<07:45,  1.09it/s] 18%|█▊        | 115/622 [02:25<07:56,  1.06it/s] 19%|█▊        | 116/622 [02:26<07:56,  1.06it/s] 19%|█▉        | 117/622 [02:27<07:45,  1.09it/s] 19%|█▉        | 118/622 [02:28<07:42,  1.09it/s] 19%|█▉        | 119/622 [02:29<07:33,  1.11it/s] 19%|█▉        | 120/622 [02:30<08:04,  1.04it/s] 19%|█▉        | 121/622 [02:31<08:19,  1.00it/s] 20%|█▉        | 122/622 [02:32<08:18,  1.00it/s] 20%|█▉        | 123/622 [02:33<08:02,  1.03it/s] 20%|█▉        | 124/622 [02:34<08:09,  1.02it/s] 20%|██        | 125/622 [02:35<07:59,  1.04it/s] 20%|██        | 126/622 [02:36<07:43,  1.07it/s] 20%|██        | 127/622 [02:37<07:23,  1.12it/s] 21%|██        | 128/622 [02:38<07:13,  1.14it/s] 21%|██        | 129/622 [02:38<07:14,  1.13it/s] 21%|██        | 130/622 [02:39<07:20,  1.12it/s] 21%|██        | 131/622 [02:40<07:16,  1.12it/s] 21%|██        | 132/622 [02:41<07:30,  1.09it/s] 21%|██▏       | 133/622 [02:42<07:29,  1.09it/s] 22%|██▏       | 134/622 [02:42<05:52,  1.39it/s] 22%|██▏       | 135/622 [02:43<04:39,  1.74it/s] 22%|██▏       | 136/622 [02:43<03:49,  2.12it/s] 22%|██▏       | 137/622 [02:43<03:16,  2.47it/s] 22%|██▏       | 138/622 [02:43<02:55,  2.76it/s] 22%|██▏       | 139/622 [02:44<02:42,  2.97it/s] 23%|██▎       | 140/622 [02:44<02:27,  3.26it/s] 23%|██▎       | 141/622 [02:44<02:28,  3.24it/s] 23%|██▎       | 142/622 [02:45<02:32,  3.15it/s] 23%|██▎       | 143/622 [02:45<02:15,  3.54it/s] 23%|██▎       | 144/622 [02:45<02:02,  3.90it/s] 23%|██▎       | 145/622 [02:45<01:54,  4.18it/s] 23%|██▎       | 146/622 [02:45<01:47,  4.43it/s] 24%|██▎       | 147/622 [02:46<01:49,  4.36it/s] 24%|██▍       | 148/622 [02:47<05:16,  1.50it/s] 24%|██▍       | 149/622 [02:48<05:47,  1.36it/s] 24%|██▍       | 150/622 [02:48<04:29,  1.75it/s] 24%|██▍       | 151/622 [02:49<03:34,  2.20it/s] 24%|██▍       | 152/622 [02:49<02:56,  2.66it/s] 25%|██▍       | 153/622 [02:49<02:32,  3.08it/s] 25%|██▍       | 154/622 [02:49<02:15,  3.45it/s] 25%|██▍       | 155/622 [02:49<02:04,  3.76it/s] 25%|██▌       | 156/622 [02:50<01:55,  4.02it/s] 25%|██▌       | 157/622 [02:50<01:50,  4.21it/s] 25%|██▌       | 158/622 [02:50<01:47,  4.30it/s] 26%|██▌       | 159/622 [02:50<01:46,  4.36it/s] 26%|██▌       | 160/622 [02:50<01:43,  4.45it/s] 26%|██▌       | 161/622 [02:51<01:42,  4.50it/s] 26%|██▌       | 162/622 [02:51<01:41,  4.55it/s] 26%|██▌       | 163/622 [02:51<01:40,  4.56it/s] 26%|██▌       | 163/622 [02:51<08:03,  1.05s/it]
+  0%|          | 0/436 [00:00<?, ?it/s]  0%|          | 1/436 [00:05<40:19,  5.56s/it]  0%|          | 2/436 [00:06<20:52,  2.89s/it]  1%|          | 3/436 [00:07<14:46,  2.05s/it]  1%|          | 4/436 [00:08<12:09,  1.69s/it]  1%|          | 5/436 [00:09<10:22,  1.45s/it]  1%|▏         | 6/436 [00:10<09:19,  1.30s/it]  2%|▏         | 7/436 [00:11<08:46,  1.23s/it]  2%|▏         | 8/436 [00:12<08:22,  1.17s/it]  2%|▏         | 9/436 [00:14<08:18,  1.17s/it]  2%|▏         | 10/436 [00:15<08:25,  1.19s/it]  3%|▎         | 11/436 [00:16<07:48,  1.10s/it]  3%|▎         | 12/436 [00:17<07:35,  1.07s/it]  3%|▎         | 13/436 [00:18<07:59,  1.13s/it]  3%|▎         | 14/436 [00:19<07:49,  1.11s/it]  3%|▎         | 15/436 [00:20<07:58,  1.14s/it]  4%|▎         | 16/436 [00:21<07:46,  1.11s/it]  4%|▍         | 17/436 [00:22<07:54,  1.13s/it]  4%|▍         | 18/436 [00:24<08:12,  1.18s/it]  4%|▍         | 19/436 [00:25<07:50,  1.13s/it]  5%|▍         | 20/436 [00:26<08:12,  1.18s/it]  5%|▍         | 21/436 [00:28<08:57,  1.29s/it]  5%|▌         | 22/436 [00:29<09:13,  1.34s/it]  5%|▌         | 23/436 [00:30<08:58,  1.30s/it]  6%|▌         | 24/436 [00:32<08:43,  1.27s/it]  6%|▌         | 25/436 [00:33<08:22,  1.22s/it]  6%|▌         | 26/436 [00:34<08:24,  1.23s/it]  6%|▌         | 27/436 [00:35<08:16,  1.21s/it]  6%|▋         | 28/436 [00:36<08:10,  1.20s/it]  7%|▋         | 29/436 [00:38<08:24,  1.24s/it]  7%|▋         | 30/436 [00:39<08:34,  1.27s/it]  7%|▋         | 31/436 [00:40<08:14,  1.22s/it]  7%|▋         | 32/436 [00:41<08:15,  1.23s/it]  8%|▊         | 33/436 [00:42<08:16,  1.23s/it]  8%|▊         | 34/436 [00:44<08:25,  1.26s/it]  8%|▊         | 35/436 [00:45<08:03,  1.21s/it]  8%|▊         | 36/436 [00:46<08:08,  1.22s/it]  8%|▊         | 37/436 [00:47<08:16,  1.25s/it]  9%|▊         | 38/436 [00:49<08:15,  1.25s/it]  9%|▉         | 39/436 [00:50<07:57,  1.20s/it]  9%|▉         | 40/436 [00:51<08:28,  1.28s/it]  9%|▉         | 41/436 [00:53<08:51,  1.35s/it] 10%|▉         | 42/436 [00:54<08:51,  1.35s/it] 10%|▉         | 43/436 [00:55<08:38,  1.32s/it] 10%|█         | 44/436 [00:57<08:38,  1.32s/it] 10%|█         | 45/436 [00:58<09:17,  1.42s/it] 11%|█         | 46/436 [01:00<09:50,  1.52s/it] 11%|█         | 47/436 [01:02<11:15,  1.74s/it] 11%|█         | 48/436 [01:04<10:58,  1.70s/it] 11%|█         | 49/436 [01:05<10:35,  1.64s/it] 11%|█▏        | 50/436 [01:07<10:05,  1.57s/it] 12%|█▏        | 51/436 [01:09<10:19,  1.61s/it] 12%|█▏        | 52/436 [01:10<10:02,  1.57s/it] 12%|█▏        | 53/436 [01:12<10:10,  1.59s/it] 12%|█▏        | 54/436 [01:13<10:12,  1.60s/it] 13%|█▎        | 55/436 [01:15<10:08,  1.60s/it] 13%|█▎        | 56/436 [01:16<10:06,  1.60s/it] 13%|█▎        | 57/436 [01:18<10:40,  1.69s/it] 13%|█▎        | 58/436 [01:21<12:31,  1.99s/it] 14%|█▎        | 59/436 [01:23<12:18,  1.96s/it] 14%|█▍        | 60/436 [01:25<11:31,  1.84s/it] 14%|█▍        | 61/436 [01:26<10:54,  1.75s/it] 14%|█▍        | 62/436 [01:28<11:38,  1.87s/it] 14%|█▍        | 63/436 [01:30<11:34,  1.86s/it] 15%|█▍        | 64/436 [01:32<11:35,  1.87s/it] 15%|█▍        | 65/436 [01:34<11:16,  1.82s/it] 15%|█▌        | 66/436 [01:36<11:41,  1.90s/it] 15%|█▌        | 67/436 [01:38<12:40,  2.06s/it] 16%|█▌        | 68/436 [01:40<12:18,  2.01s/it] 16%|█▌        | 69/436 [01:43<14:40,  2.40s/it] 16%|█▌        | 70/436 [01:45<13:29,  2.21s/it] 16%|█▋        | 71/436 [01:48<13:48,  2.27s/it] 17%|█▋        | 72/436 [01:50<14:04,  2.32s/it] 17%|█▋        | 73/436 [01:52<13:38,  2.26s/it] 17%|█▋        | 74/436 [01:54<13:21,  2.21s/it] 17%|█▋        | 75/436 [01:56<13:09,  2.19s/it] 17%|█▋        | 76/436 [01:59<13:32,  2.26s/it] 18%|█▊        | 77/436 [02:01<13:53,  2.32s/it] 18%|█▊        | 78/436 [02:04<14:05,  2.36s/it] 18%|█▊        | 79/436 [02:06<13:56,  2.34s/it] 18%|█▊        | 80/436 [02:08<14:12,  2.40s/it] 19%|█▊        | 81/436 [02:11<13:47,  2.33s/it] 19%|█▉        | 82/436 [02:13<13:55,  2.36s/it] 19%|█▉        | 83/436 [02:16<14:10,  2.41s/it] 19%|█▉        | 84/436 [02:18<14:49,  2.53s/it] 19%|█▉        | 85/436 [02:21<14:53,  2.55s/it] 20%|█▉        | 86/436 [02:24<14:47,  2.54s/it] 20%|█▉        | 87/436 [02:26<14:41,  2.52s/it] 20%|██        | 88/436 [02:27<11:14,  1.94s/it] 20%|██        | 89/436 [02:27<08:48,  1.52s/it] 21%|██        | 90/436 [02:28<07:29,  1.30s/it] 21%|██        | 91/436 [02:29<06:26,  1.12s/it] 21%|██        | 92/436 [02:29<05:32,  1.03it/s] 21%|██▏       | 93/436 [02:30<05:10,  1.10it/s] 22%|██▏       | 94/436 [02:31<04:29,  1.27it/s] 22%|██▏       | 95/436 [02:31<04:07,  1.38it/s] 22%|██▏       | 96/436 [02:32<03:48,  1.49it/s] 22%|██▏       | 97/436 [02:32<03:35,  1.58it/s] 22%|██▏       | 98/436 [02:33<03:27,  1.63it/s] 23%|██▎       | 99/436 [02:33<03:24,  1.65it/s] 23%|██▎       | 100/436 [02:34<03:25,  1.63it/s] 23%|██▎       | 101/436 [02:35<03:40,  1.52it/s] 23%|██▎       | 102/436 [02:37<06:16,  1.13s/it] 24%|██▎       | 103/436 [02:40<08:48,  1.59s/it] 24%|██▍       | 104/436 [02:42<10:09,  1.83s/it] 24%|██▍       | 105/436 [02:45<11:57,  2.17s/it] 24%|██▍       | 106/436 [02:47<12:25,  2.26s/it] 25%|██▍       | 107/436 [02:50<13:30,  2.46s/it] 25%|██▍       | 108/436 [02:53<13:45,  2.52s/it] 25%|██▌       | 109/436 [02:56<13:45,  2.52s/it] 25%|██▌       | 110/436 [02:57<12:34,  2.31s/it] 25%|██▌       | 111/436 [03:02<16:15,  3.00s/it] 26%|██▌       | 112/436 [03:04<14:54,  2.76s/it] 26%|██▌       | 112/436 [03:06<08:58,  1.66s/it]
+INFO:     127.0.0.1:56343 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56453 - "GET /api/download/0988fca6-2065-4e3e-a20d-fc96ecc2c3d2.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56613 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56620 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56652 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56655 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56668 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56692 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56762 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56768 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57144 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57152 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57217 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57224 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57228 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57231 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57235 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57237 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57239 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57263 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57269 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57355 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57356 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57357 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57361 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57363 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57451 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57468 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57487 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57513 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57601 - "GET /api/profiles HTTP/1.1" 200 OK
+  0%|          | 0/298 [00:00<?, ?it/s]  0%|          | 1/298 [00:38<3:11:34, 38.70s/it]  1%|          | 2/298 [00:39<1:21:31, 16.52s/it]  1%|          | 3/298 [00:40<45:56,  9.34s/it]    1%|▏         | 4/298 [00:41<29:30,  6.02s/it]  2%|▏         | 5/298 [00:42<20:25,  4.18s/it]  2%|▏         | 6/298 [00:43<14:59,  3.08s/it]  2%|▏         | 7/298 [00:44<11:26,  2.36s/it]  3%|▎         | 8/298 [00:45<09:08,  1.89s/it]  3%|▎         | 9/298 [00:45<07:40,  1.59s/it]  3%|▎         | 10/298 [00:46<06:46,  1.41s/it]  4%|▎         | 11/298 [00:48<06:09,  1.29s/it]  4%|▍         | 12/298 [00:48<05:41,  1.19s/it]  4%|▍         | 13/298 [00:49<05:21,  1.13s/it]  5%|▍         | 14/298 [00:50<04:56,  1.05s/it]  5%|▌         | 15/298 [00:51<04:48,  1.02s/it]  5%|▌         | 16/298 [00:52<04:31,  1.04it/s]  6%|▌         | 17/298 [00:53<04:27,  1.05it/s]  6%|▌         | 18/298 [00:54<04:22,  1.07it/s]  6%|▋         | 19/298 [00:55<04:26,  1.04it/s]  7%|▋         | 20/298 [00:56<04:20,  1.07it/s]  7%|▋         | 21/298 [00:57<04:18,  1.07it/s]  7%|▋         | 22/298 [00:58<04:16,  1.08it/s]  8%|▊         | 23/298 [00:59<04:21,  1.05it/s]  8%|▊         | 24/298 [01:00<04:16,  1.07it/s]  8%|▊         | 25/298 [01:00<04:13,  1.08it/s]  9%|▊         | 26/298 [01:01<04:07,  1.10it/s]  9%|▉         | 27/298 [01:02<04:07,  1.10it/s]  9%|▉         | 28/298 [01:03<04:10,  1.08it/s] 10%|▉         | 29/298 [01:04<04:09,  1.08it/s] 10%|█         | 30/298 [01:05<04:14,  1.05it/s] 10%|█         | 31/298 [01:06<04:16,  1.04it/s] 11%|█         | 32/298 [01:07<04:06,  1.08it/s] 11%|█         | 33/298 [01:08<04:08,  1.06it/s] 11%|█▏        | 34/298 [01:09<03:54,  1.13it/s] 12%|█▏        | 35/298 [01:10<03:58,  1.10it/s] 12%|█▏        | 36/298 [01:11<03:59,  1.09it/s] 12%|█▏        | 37/298 [01:12<04:09,  1.04it/s] 13%|█▎        | 38/298 [01:13<04:07,  1.05it/s] 13%|█▎        | 39/298 [01:14<04:07,  1.05it/s] 13%|█▎        | 40/298 [01:14<04:03,  1.06it/s] 14%|█▍        | 41/298 [01:16<04:12,  1.02it/s] 14%|█▍        | 42/298 [01:16<03:58,  1.07it/s] 14%|█▍        | 43/298 [01:17<03:51,  1.10it/s] 15%|█▍        | 44/298 [01:18<04:01,  1.05it/s] 15%|█▌        | 45/298 [01:19<03:58,  1.06it/s] 15%|█▌        | 46/298 [01:20<03:49,  1.10it/s] 16%|█▌        | 47/298 [01:21<03:57,  1.06it/s] 16%|█▌        | 48/298 [01:22<03:50,  1.09it/s] 16%|█▋        | 49/298 [01:23<03:45,  1.10it/s] 17%|█▋        | 50/298 [01:24<03:48,  1.09it/s] 17%|█▋        | 51/298 [01:25<03:46,  1.09it/s] 17%|█▋        | 52/298 [01:26<03:44,  1.10it/s] 18%|█▊        | 53/298 [01:26<03:44,  1.09it/s] 18%|█▊        | 54/298 [01:27<03:46,  1.08it/s] 18%|█▊        | 55/298 [01:28<03:45,  1.08it/s] 19%|█▉        | 56/298 [01:29<03:39,  1.10it/s] 19%|█▉        | 57/298 [01:30<03:34,  1.13it/s] 19%|█▉        | 58/298 [01:31<03:36,  1.11it/s] 20%|█▉        | 59/298 [01:32<03:33,  1.12it/s] 20%|██        | 60/298 [01:33<03:32,  1.12it/s] 20%|██        | 61/298 [01:34<03:34,  1.11it/s] 21%|██        | 62/298 [01:35<03:31,  1.11it/s] 21%|██        | 63/298 [01:36<03:37,  1.08it/s] 21%|██▏       | 64/298 [01:36<03:35,  1.09it/s] 22%|██▏       | 65/298 [01:37<03:34,  1.08it/s] 22%|██▏       | 66/298 [01:38<03:36,  1.07it/s] 22%|██▏       | 67/298 [01:39<03:40,  1.05it/s] 23%|██▎       | 68/298 [01:40<03:44,  1.02it/s] 23%|██▎       | 69/298 [01:41<03:45,  1.02it/s] 23%|██▎       | 70/298 [01:42<03:41,  1.03it/s] 24%|██▍       | 71/298 [01:43<03:33,  1.06it/s] 24%|██▍       | 72/298 [01:44<03:22,  1.11it/s] 24%|██▍       | 73/298 [01:45<03:27,  1.08it/s] 25%|██▍       | 74/298 [01:46<03:26,  1.08it/s] 25%|██▌       | 75/298 [01:47<03:34,  1.04it/s] 26%|██▌       | 76/298 [01:48<03:42,  1.00s/it] 26%|██▌       | 77/298 [01:49<03:39,  1.01it/s] 26%|██▌       | 78/298 [01:50<03:32,  1.03it/s] 27%|██▋       | 79/298 [01:51<03:33,  1.03it/s] 27%|██▋       | 80/298 [01:52<03:29,  1.04it/s] 27%|██▋       | 81/298 [01:53<03:29,  1.04it/s] 27%|██▋       | 81/298 [01:53<05:05,  1.41s/it]
+INFO:     127.0.0.1:57686 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57759 - "GET /api/download/6d68ff7a-5209-48ce-a35b-26a2c25ec694.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57792 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57798 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57806 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57811 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57815 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57823 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57827 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57834 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57839 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57845 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57853 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57858 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57863 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57872 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57876 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57881 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57887 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57912 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57917 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57920 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57927 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57947 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57952 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57965 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57975 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57986 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57997 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58000 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58025 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58026 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58030 - "GET /api/profiles HTTP/1.1" 200 OK
+  0%|          | 0/244 [00:00<?, ?it/s]  0%|          | 1/244 [00:48<3:15:08, 48.18s/it]  1%|          | 2/244 [00:49<1:23:23, 20.67s/it]  1%|          | 3/244 [00:50<47:06, 11.73s/it]    2%|▏         | 4/244 [00:51<30:02,  7.51s/it]  2%|▏         | 5/244 [00:52<20:38,  5.18s/it]  2%|▏         | 6/244 [00:54<15:15,  3.85s/it]  3%|▎         | 7/244 [00:55<11:46,  2.98s/it]  3%|▎         | 8/244 [00:56<09:34,  2.43s/it]  4%|▎         | 9/244 [00:57<07:46,  1.99s/it]  4%|▍         | 10/244 [00:58<06:33,  1.68s/it]  5%|▍         | 11/244 [00:59<06:02,  1.56s/it]  5%|▍         | 12/244 [01:00<05:35,  1.44s/it]  5%|▌         | 13/244 [01:02<05:05,  1.32s/it]  6%|▌         | 14/244 [01:02<04:40,  1.22s/it]  6%|▌         | 15/244 [01:04<04:40,  1.22s/it]  7%|▋         | 16/244 [01:05<04:25,  1.16s/it]  7%|▋         | 17/244 [01:06<04:09,  1.10s/it]  7%|▋         | 18/244 [01:07<04:11,  1.11s/it]  8%|▊         | 19/244 [01:08<04:14,  1.13s/it]  8%|▊         | 20/244 [01:09<04:11,  1.12s/it]  9%|▊         | 21/244 [01:10<04:10,  1.13s/it]  9%|▉         | 22/244 [01:11<04:06,  1.11s/it]  9%|▉         | 23/244 [01:13<04:12,  1.14s/it] 10%|▉         | 24/244 [01:14<04:24,  1.20s/it] 10%|█         | 25/244 [01:15<04:17,  1.18s/it] 11%|█         | 26/244 [01:16<04:14,  1.17s/it] 11%|█         | 27/244 [01:17<04:12,  1.16s/it] 11%|█▏        | 28/244 [01:18<04:01,  1.12s/it] 12%|█▏        | 29/244 [01:19<03:59,  1.12s/it] 12%|█▏        | 30/244 [01:21<04:04,  1.14s/it] 13%|█▎        | 31/244 [01:22<04:04,  1.15s/it] 13%|█▎        | 32/244 [01:23<04:10,  1.18s/it] 14%|█▎        | 33/244 [01:24<03:59,  1.14s/it] 14%|█▍        | 34/244 [01:25<03:47,  1.08s/it] 14%|█▍        | 35/244 [01:26<03:39,  1.05s/it] 15%|█▍        | 36/244 [01:27<03:39,  1.06s/it] 15%|█▌        | 37/244 [01:28<03:33,  1.03s/it] 16%|█▌        | 38/244 [01:29<03:34,  1.04s/it] 16%|█▌        | 39/244 [01:30<03:32,  1.03s/it] 16%|█▋        | 40/244 [01:31<03:39,  1.08s/it] 17%|█▋        | 41/244 [01:32<03:34,  1.06s/it] 17%|█▋        | 42/244 [01:34<03:49,  1.14s/it] 18%|█▊        | 43/244 [01:35<03:50,  1.15s/it] 18%|█▊        | 44/244 [01:36<03:41,  1.11s/it] 18%|█▊        | 45/244 [01:37<03:28,  1.05s/it] 19%|█▉        | 46/244 [01:38<03:22,  1.02s/it] 19%|█▉        | 47/244 [01:39<03:19,  1.01s/it] 20%|█▉        | 48/244 [01:40<03:17,  1.01s/it] 20%|██        | 49/244 [01:41<03:13,  1.01it/s] 20%|██        | 50/244 [01:42<03:05,  1.04it/s] 21%|██        | 51/244 [01:42<03:00,  1.07it/s] 21%|██▏       | 52/244 [01:44<03:09,  1.01it/s] 22%|██▏       | 53/244 [01:44<03:05,  1.03it/s] 22%|██▏       | 54/244 [01:45<03:02,  1.04it/s] 23%|██▎       | 55/244 [01:46<03:04,  1.03it/s] 23%|██▎       | 56/244 [01:47<03:02,  1.03it/s] 23%|██▎       | 57/244 [01:48<02:59,  1.04it/s] 24%|██▍       | 58/244 [01:49<02:56,  1.06it/s] 24%|██▍       | 59/244 [01:50<02:51,  1.08it/s] 25%|██▍       | 60/244 [01:51<02:54,  1.06it/s] 25%|██▌       | 61/244 [01:52<02:53,  1.06it/s] 25%|██▌       | 62/244 [01:53<02:53,  1.05it/s] 26%|██▌       | 63/244 [01:54<03:00,  1.00it/s] 26%|██▌       | 64/244 [01:55<03:03,  1.02s/it] 26%|██▌       | 64/244 [01:56<05:27,  1.82s/it]
+INFO:     127.0.0.1:58052 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58060 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58065 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58070 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58097 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58122 - "GET /api/download/86f48747-ff8a-4d4d-b4f9-d369d9c0b704.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58206 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58215 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58238 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63998 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64847 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50224 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50466 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50478 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50609 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50615 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50629 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50633 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50654 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50803 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51700 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52207 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52211 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52241 - "GET /api/profiles HTTP/1.1" 200 OK
+[09:15:52] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[09:15:52]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[09:15:52]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:15:52] ✅ Process started with PID 11776
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [11776]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[08:13:04] ⏹ Stopping process PID 11776...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11776]
+[08:13:05] 🛑 Service is stopped.
+[09:30:31] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[09:30:31]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[09:30:31]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[09:30:31] ✅ Process started with PID 95551
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [95551]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51323 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51325 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51529 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51629 - "GET /api/profiles HTTP/1.1" 200 OK
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 20549.12it/s]
+voxcpm_model_path: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915, zipenhancer_model_path: iic/speech_zipenhancer_ans_multiloss_16k_base, enable_denoiser: True
+Loading AudioVAE from pytorch: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915/audiovae.pth
+[voxcpm2] adjusted dtype bfloat16 -> float32 for device mps
+Running on device: mps, dtype: float32
+Loading model from safetensors: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915/model.safetensors
+Loaded VoxCPM2Model
+Downloading Model from https://www.modelscope.cn to directory: /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-30 09:41:46,183 - modelscope - INFO - initiate model from /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-30 09:41:46,184 - modelscope - INFO - initiate model from location /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base.
+2026-08-30 09:41:46,184 - modelscope - INFO - initialize model from /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-30 09:41:46,303 - modelscope - WARNING - No preprocessor field found in cfg.
+2026-08-30 09:41:46,303 - modelscope - WARNING - No val key and type key found in preprocessor domain of configuration.json file.
+2026-08-30 09:41:46,303 - modelscope - WARNING - Cannot find available config to build preprocessor at mode inference, current config: {'model_dir': '/Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base'}. trying to build by task and model information.
+2026-08-30 09:41:46,303 - modelscope - INFO - No preprocessor key ('speech_zipenhancer_ans_multiloss_16k_base', 'acoustic-noise-suppression') found in PREPROCESSOR_MAP, skip building preprocessor. If the pipeline runs normally, please ignore this log.
+2026-08-30 09:41:46,304 - modelscope - INFO - cuda is not available, using cpu instead.
+inputs:(1, 35840)
+inputs after padding:(1, 35840)
+  0%|          | 0/970 [00:00<?, ?it/s]  0%|          | 1/970 [00:19<5:20:40, 19.86s/it]  0%|          | 2/970 [00:20<2:20:18,  8.70s/it]  0%|          | 3/970 [00:21<1:22:46,  5.14s/it]  0%|          | 4/970 [00:22<55:17,  3.43s/it]    1%|          | 5/970 [00:23<39:06,  2.43s/it]  1%|          | 6/970 [00:23<29:34,  1.84s/it]  1%|          | 7/970 [00:24<21:51,  1.36s/it]  1%|          | 8/970 [00:24<16:04,  1.00s/it]  1%|          | 9/970 [00:25<15:39,  1.02it/s]  1%|          | 10/970 [00:26<15:28,  1.03it/s]  1%|          | 11/970 [00:27<14:24,  1.11it/s]  1%|          | 12/970 [00:27<12:44,  1.25it/s]  1%|▏         | 13/970 [00:28<13:16,  1.20it/s]  1%|▏         | 14/970 [00:29<13:38,  1.17it/s]  2%|▏         | 15/970 [00:30<14:12,  1.12it/s]  2%|▏         | 16/970 [00:30<12:24,  1.28it/s]  2%|▏         | 17/970 [00:31<09:36,  1.65it/s]  2%|▏         | 18/970 [00:31<07:39,  2.07it/s]  2%|▏         | 19/970 [00:32<09:10,  1.73it/s]  2%|▏         | 20/970 [00:32<07:55,  2.00it/s]  2%|▏         | 21/970 [00:32<07:26,  2.12it/s]  2%|▏         | 22/970 [00:33<06:08,  2.57it/s]  2%|▏         | 22/970 [00:33<24:03,  1.52s/it]
+  0%|          | 0/2044 [00:00<?, ?it/s]  0%|          | 1/2044 [00:01<51:36,  1.52s/it]  0%|          | 2/2044 [00:02<32:15,  1.06it/s]  0%|          | 3/2044 [00:02<31:00,  1.10it/s]  0%|          | 4/2044 [00:03<31:13,  1.09it/s]  0%|          | 5/2044 [00:04<31:00,  1.10it/s]  0%|          | 6/2044 [00:05<30:33,  1.11it/s]  0%|          | 7/2044 [00:05<23:44,  1.43it/s]  0%|          | 8/2044 [00:06<25:02,  1.36it/s]  0%|          | 9/2044 [00:07<23:39,  1.43it/s]  0%|          | 10/2044 [00:08<25:40,  1.32it/s]  1%|          | 11/2044 [00:09<28:01,  1.21it/s]  1%|          | 12/2044 [00:10<29:33,  1.15it/s]  1%|          | 13/2044 [00:11<29:54,  1.13it/s]  1%|          | 14/2044 [00:12<30:48,  1.10it/s]  1%|          | 15/2044 [00:13<31:21,  1.08it/s]  1%|          | 16/2044 [00:13<27:56,  1.21it/s]  1%|          | 17/2044 [00:14<28:36,  1.18it/s]  1%|          | 18/2044 [00:15<31:21,  1.08it/s]  1%|          | 19/2044 [00:16<31:22,  1.08it/s]  1%|          | 20/2044 [00:17<32:32,  1.04it/s]  1%|          | 21/2044 [00:18<31:27,  1.07it/s]  1%|          | 22/2044 [00:19<31:18,  1.08it/s]  1%|          | 23/2044 [00:20<32:12,  1.05it/s]  1%|          | 24/2044 [00:21<31:37,  1.06it/s]  1%|          | 25/2044 [00:22<31:07,  1.08it/s]  1%|▏         | 26/2044 [00:22<27:07,  1.24it/s]  1%|▏         | 27/2044 [00:23<29:30,  1.14it/s]  1%|▏         | 28/2044 [00:24<31:03,  1.08it/s]  1%|▏         | 29/2044 [00:25<27:57,  1.20it/s]  1%|▏         | 30/2044 [00:25<21:38,  1.55it/s]  2%|▏         | 31/2044 [00:25<17:05,  1.96it/s]  2%|▏         | 32/2044 [00:26<13:55,  2.41it/s]  2%|▏         | 33/2044 [00:26<11:46,  2.85it/s]  2%|▏         | 34/2044 [00:26<10:19,  3.25it/s]  2%|▏         | 35/2044 [00:26<09:19,  3.59it/s]  2%|▏         | 36/2044 [00:26<08:42,  3.85it/s]  2%|▏         | 37/2044 [00:27<08:23,  3.99it/s]  2%|▏         | 38/2044 [00:27<08:05,  4.13it/s]  2%|▏         | 39/2044 [00:27<07:45,  4.31it/s]  2%|▏         | 40/2044 [00:27<07:25,  4.50it/s]  2%|▏         | 41/2044 [00:27<07:09,  4.66it/s]  2%|▏         | 42/2044 [00:28<06:57,  4.80it/s]  2%|▏         | 43/2044 [00:28<06:51,  4.86it/s]  2%|▏         | 44/2044 [00:28<06:48,  4.90it/s]  2%|▏         | 45/2044 [00:28<07:01,  4.74it/s]  2%|▏         | 46/2044 [00:29<08:44,  3.81it/s]  2%|▏         | 47/2044 [00:29<08:18,  4.00it/s]  2%|▏         | 48/2044 [00:29<08:34,  3.88it/s]  2%|▏         | 49/2044 [00:30<10:22,  3.20it/s]  2%|▏         | 50/2044 [00:31<17:02,  1.95it/s]  2%|▏         | 51/2044 [00:32<22:35,  1.47it/s]  3%|▎         | 52/2044 [00:33<27:03,  1.23it/s]  3%|▎         | 53/2044 [00:34<30:01,  1.11it/s]  3%|▎         | 54/2044 [00:35<28:41,  1.16it/s]  3%|▎         | 54/2044 [00:35<21:42,  1.53it/s]
+  0%|          | 0/1810 [00:00<?, ?it/s]  0%|          | 1/1810 [01:32<46:30:51, 92.57s/it]  0%|          | 2/1810 [02:48<41:26:16, 82.51s/it]  0%|          | 3/1810 [03:56<38:13:42, 76.16s/it]  0%|          | 4/1810 [05:05<36:50:01, 73.42s/it]  0%|          | 5/1810 [06:18<36:44:00, 73.26s/it]  0%|          | 6/1810 [06:41<28:06:54, 56.11s/it]  0%|          | 7/1810 [06:44<19:22:34, 38.69s/it]  0%|          | 8/1810 [06:45<13:21:15, 26.68s/it]  0%|          | 9/1810 [06:46<9:20:17, 18.67s/it]   1%|          | 10/1810 [06:47<6:37:59, 13.27s/it]  1%|          | 11/1810 [06:48<4:46:33,  9.56s/it]  1%|          | 12/1810 [06:50<3:30:10,  7.01s/it]  1%|          | 13/1810 [06:50<2:34:53,  5.17s/it]  1%|          | 14/1810 [06:52<1:57:58,  3.94s/it]  1%|          | 15/1810 [06:53<1:31:14,  3.05s/it]  1%|          | 16/1810 [06:54<1:13:33,  2.46s/it]  1%|          | 17/1810 [06:55<1:00:06,  2.01s/it]  1%|          | 18/1810 [06:56<51:55,  1.74s/it]    1%|          | 19/1810 [06:57<46:25,  1.56s/it]  1%|          | 20/1810 [06:58<43:07,  1.45s/it]  1%|          | 21/1810 [06:59<40:50,  1.37s/it]  1%|          | 22/1810 [07:00<38:31,  1.29s/it]  1%|▏         | 23/1810 [07:01<36:05,  1.21s/it]  1%|▏         | 24/1810 [07:02<33:49,  1.14s/it]  1%|▏         | 25/1810 [07:03<33:36,  1.13s/it]  1%|▏         | 26/1810 [07:05<33:28,  1.13s/it]  1%|▏         | 27/1810 [07:06<33:18,  1.12s/it]  2%|▏         | 28/1810 [07:07<32:36,  1.10s/it]  2%|▏         | 29/1810 [07:08<32:56,  1.11s/it]  2%|▏         | 30/1810 [07:09<33:28,  1.13s/it]  2%|▏         | 31/1810 [07:10<33:18,  1.12s/it]  2%|▏         | 32/1810 [07:11<31:45,  1.07s/it]  2%|▏         | 33/1810 [07:12<30:59,  1.05s/it]  2%|▏         | 34/1810 [07:13<32:46,  1.11s/it]  2%|▏         | 35/1810 [07:14<32:15,  1.09s/it]  2%|▏         | 36/1810 [07:15<31:26,  1.06s/it]  2%|▏         | 37/1810 [07:16<32:09,  1.09s/it]  2%|▏         | 38/1810 [07:18<31:36,  1.07s/it]  2%|▏         | 39/1810 [07:18<24:16,  1.22it/s]  2%|▏         | 40/1810 [07:18<20:41,  1.43it/s]  2%|▏         | 41/1810 [07:19<24:21,  1.21it/s]  2%|▏         | 42/1810 [07:20<25:26,  1.16it/s]  2%|▏         | 43/1810 [07:21<26:58,  1.09it/s]  2%|▏         | 44/1810 [07:22<28:09,  1.05it/s]  2%|▏         | 45/1810 [07:23<28:32,  1.03it/s]  3%|▎         | 46/1810 [07:24<25:16,  1.16it/s]  3%|▎         | 47/1810 [07:24<20:23,  1.44it/s]  3%|▎         | 47/1810 [07:24<4:38:06,  9.47s/it]
+INFO:     127.0.0.1:51677 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51793 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51837 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51875 - "GET /api/download/bf358c89-5dea-427f-87da-5c7a48141804.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52782 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52945 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52946 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52957 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52960 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52977 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52991 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52994 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53000 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53001 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53290 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53832 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53862 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54254 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54373 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54414 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55068 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55199 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55223 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55537 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55592 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55679 - "GET /api/profiles HTTP/1.1" 200 OK
+  0%|          | 0/184 [00:00<?, ?it/s]  1%|          | 1/184 [00:32<1:39:31, 32.63s/it]  1%|          | 2/184 [00:32<41:06, 13.55s/it]    2%|▏         | 3/184 [00:33<22:28,  7.45s/it]  2%|▏         | 4/184 [00:33<13:45,  4.58s/it]  3%|▎         | 5/184 [00:33<08:56,  3.00s/it]  3%|▎         | 6/184 [00:33<06:03,  2.04s/it]  4%|▍         | 7/184 [00:33<04:14,  1.44s/it]  4%|▍         | 8/184 [00:33<03:03,  1.04s/it]  5%|▍         | 9/184 [00:34<02:15,  1.29it/s]  5%|▌         | 10/184 [00:34<01:43,  1.68it/s]  6%|▌         | 11/184 [00:34<01:21,  2.12it/s]  7%|▋         | 12/184 [00:34<01:06,  2.59it/s]  7%|▋         | 13/184 [00:34<00:55,  3.06it/s]  8%|▊         | 14/184 [00:35<00:48,  3.50it/s]  8%|▊         | 15/184 [00:35<00:43,  3.87it/s]  9%|▊         | 16/184 [00:35<00:40,  4.19it/s]  9%|▉         | 17/184 [00:35<00:37,  4.47it/s] 10%|▉         | 18/184 [00:35<00:35,  4.69it/s] 10%|█         | 19/184 [00:36<00:33,  4.86it/s] 11%|█         | 20/184 [00:36<00:32,  4.97it/s] 11%|█▏        | 21/184 [00:36<00:32,  5.07it/s] 12%|█▏        | 22/184 [00:36<00:31,  5.13it/s] 12%|█▎        | 23/184 [00:36<00:31,  5.17it/s] 13%|█▎        | 24/184 [00:37<00:30,  5.18it/s] 14%|█▎        | 25/184 [00:37<00:30,  5.21it/s] 14%|█▍        | 26/184 [00:37<00:30,  5.24it/s] 15%|█▍        | 27/184 [00:37<00:29,  5.24it/s] 15%|█▌        | 28/184 [00:37<00:29,  5.27it/s] 16%|█▌        | 29/184 [00:37<00:29,  5.25it/s] 16%|█▋        | 30/184 [00:38<00:29,  5.26it/s] 17%|█▋        | 31/184 [00:38<00:29,  5.27it/s] 17%|█▋        | 32/184 [00:38<00:28,  5.28it/s] 17%|█▋        | 32/184 [00:38<03:03,  1.21s/it]
+INFO:     127.0.0.1:55681 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55703 - "GET /api/download/ed876643-9e19-4de7-af02-b9c0a5b221af.wav HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55719 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55730 - "GET /api/profiles HTTP/1.1" 200 OK
+  0%|          | 0/160 [00:00<?, ?it/s]  1%|          | 1/160 [00:01<02:59,  1.13s/it]  1%|▏         | 2/160 [00:01<01:31,  1.73it/s]  2%|▏         | 3/160 [00:01<01:02,  2.51it/s]  2%|▎         | 4/160 [00:01<00:49,  3.17it/s]  3%|▎         | 5/160 [00:01<00:41,  3.72it/s]  4%|▍         | 6/160 [00:02<00:37,  4.15it/s]  4%|▍         | 7/160 [00:02<00:34,  4.47it/s]  5%|▌         | 8/160 [00:02<00:32,  4.71it/s]  6%|▌         | 9/160 [00:02<00:30,  4.89it/s]  6%|▋         | 10/160 [00:02<00:29,  5.02it/s]  7%|▋         | 11/160 [00:03<00:29,  5.11it/s]  8%|▊         | 12/160 [00:03<00:28,  5.18it/s]  8%|▊         | 13/160 [00:03<00:28,  5.21it/s]  9%|▉         | 14/160 [00:03<00:27,  5.24it/s]  9%|▉         | 15/160 [00:03<00:27,  5.27it/s] 10%|█         | 16/160 [00:03<00:27,  5.29it/s] 11%|█         | 17/160 [00:04<00:26,  5.30it/s] 11%|█▏        | 18/160 [00:04<00:26,  5.32it/s] 12%|█▏        | 19/160 [00:04<00:26,  5.31it/s] 12%|█▎        | 20/160 [00:04<00:26,  5.32it/s] 13%|█▎        | 21/160 [00:04<00:26,  5.32it/s] 14%|█▍        | 22/160 [00:05<00:25,  5.32it/s] 14%|█▍        | 23/160 [00:05<00:25,  5.32it/s] 15%|█▌        | 24/160 [00:05<00:25,  5.32it/s] 16%|█▌        | 25/160 [00:05<00:25,  5.32it/s] 16%|█▌        | 25/160 [00:05<00:30,  4.37it/s]
+INFO:     127.0.0.1:55742 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55746 - "GET /api/download/bc2524c2-4b5f-4f49-8e18-07dd8a07b330.wav HTTP/1.1" 200 OK
+  0%|          | 0/136 [00:00<?, ?it/s]  1%|          | 1/136 [00:00<01:28,  1.53it/s]  1%|▏         | 2/136 [00:00<00:52,  2.55it/s]  2%|▏         | 3/136 [00:01<00:40,  3.25it/s]  3%|▎         | 4/136 [00:01<00:35,  3.76it/s]  4%|▎         | 5/136 [00:01<00:31,  4.19it/s]  4%|▍         | 6/136 [00:01<00:28,  4.52it/s]  5%|▌         | 7/136 [00:01<00:27,  4.75it/s]  6%|▌         | 8/136 [00:02<00:26,  4.92it/s]  7%|▋         | 9/136 [00:02<00:25,  4.98it/s]  7%|▋         | 10/136 [00:02<00:25,  4.92it/s]  8%|▊         | 11/136 [00:02<00:25,  4.88it/s]  9%|▉         | 12/136 [00:02<00:25,  4.86it/s] 10%|▉         | 13/136 [00:03<00:25,  4.83it/s] 10%|█         | 14/136 [00:03<00:24,  4.89it/s] 11%|█         | 15/136 [00:03<00:24,  5.01it/s] 12%|█▏        | 16/136 [00:03<00:23,  5.07it/s] 12%|█▎        | 17/136 [00:03<00:23,  5.13it/s] 13%|█▎        | 18/136 [00:04<00:23,  5.10it/s] 14%|█▍        | 19/136 [00:04<00:22,  5.16it/s] 15%|█▍        | 20/136 [00:04<00:22,  5.21it/s] 15%|█▌        | 21/136 [00:04<00:21,  5.23it/s] 15%|█▌        | 21/136 [00:04<00:25,  4.48it/s]
+INFO:     127.0.0.1:55750 - "POST /api/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55752 - "GET /api/download/84cd09f1-cfe6-4cab-8dbd-58427dcaaa97.wav HTTP/1.1" 200 OK
+[13:59:12] ⏹ Stopping process PID 95551...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [95551]
+/opt/homebrew/Cellar/python@3.11/3.11.13/Frameworks/Python.framework/Versions/3.11/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[13:59:12] 🛑 Service is stopped.
+[14:06:03] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[14:06:03]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[14:06:03]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[14:06:03] ✅ Process started with PID 30130
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [30130]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62908 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62930 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62978 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63431 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63505 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63570 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63611 - "GET /api/profiles HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30130]
+[14:21:53] ⏹ Stopping process PID 30130...
+[14:21:53] 🛑 Service is stopped.
+[15:38:47] 🚀 Launching VoxCPM Full Server (Backend & UI)...
+[15:38:47]    Command: /Users/mac/VoxCPM/.venv/bin/python server.py --port 8000 --device auto --model-id openbmb/VoxCPM2
+[15:38:47]    Note: Initial model loading takes ~15–30s on Apple Silicon / GPU.
+[15:38:47] ✅ Process started with PID 23024
+
+🚀 VoxCPM Server starting on http://0.0.0.0:8000
+   UI:  http://localhost:8000/
+   API: http://localhost:8000/docs
+
+INFO:     Started server process [23024]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52576 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52761 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52761 - "GET /openapi.json HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1107, in openapi
+    schema = self.openapi()
+             ^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1084, in openapi
+    self.openapi_schema = get_openapi(
+                          ^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 562, in get_openapi
+    result = get_openapi_path(
+             ^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 281, in get_openapi_path
+    assert current_response_class, "A response class is needed to generate OpenAPI"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A response class is needed to generate OpenAPI
+INFO:     127.0.0.1:52768 - "GET /openapi.json HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/protocols/http/h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py", line 87, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/starlette/routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1107, in openapi
+    schema = self.openapi()
+             ^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1084, in openapi
+    self.openapi_schema = get_openapi(
+                          ^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 562, in get_openapi
+    result = get_openapi_path(
+             ^^^^^^^^^^^^^^^^^
+  File "/Users/mac/VoxCPM/.venv/lib/python3.11/site-packages/fastapi/openapi/utils.py", line 281, in get_openapi_path
+    assert current_response_class, "A response class is needed to generate OpenAPI"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A response class is needed to generate OpenAPI
+INFO:     127.0.0.1:52773 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52774 - "GET /projects HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52785 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52785 - "GET /api/voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52785 - "GET /api/v1/voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52785 - "GET /tts/voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52785 - "GET /voice/list HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52785 - "GET /speakers HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52785 - "GET /api/speakers HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52787 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/index-Bq2njFOY.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/index-JtiO_h80.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/Index-CV3JHPjL.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/i18n-CGlVUOvE.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/i18n-DmEW90TJ.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/ScrollFade-DXC81vHi.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/MarkdownCode-hl0Esrgh.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/StreamingBar-M0OJiclA.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/Index-D1pHiZ3X.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/index-1GCmrSlD.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/StreamingBar.svelte_svelte_type_style_lang-DWGn5tT_.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/html-Bwif0JPw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/snippet-BG7qkY_1.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/ScrollFade.svelte_svelte_type_style_lang-D0JPkGar.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/MarkdownCode.svelte_svelte_type_style_lang-B29zDiob.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/prism-python-NrKIQnfs.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/Clear-C8Tfa7QP.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/index-CjLnGHRW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/index-DnoGeqVF.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /assets/utils.svelte-Bi9ASwv9.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52787 - "GET /gradio_api/heartbeat/xwya61dpub HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /theme.css?v=63fe5b48b8c4454b88af830fe7735f7cc95c1a49a2c887192a55a9bc2445d847 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Blocks-ll2rAV7I.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Blocks-B8btW7fB.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/size-CWi277d_.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/state.svelte-eX_HNnCz.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-BnPF6xy8.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-D0q0pAfU.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index.svelte_svelte_type_style_lang-B7TVXWMD.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/HTML-Czz-mkVb.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Example-1AHPPrE3.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-Bdoky1Bb.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-BnASDwkz.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/BaseForm-B79fGGKa.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Dropdown-_c0K7TyY.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Example-BlSzJhEn.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Textbox-DbZXQzbK.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Example-ml6sVHU8.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-D2fA4viL.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-BEAewkRY.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Walkthrough-CTImcoqj.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Example-CNix_cQb.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/MinimalAudioPlayer-B6PFUF9w.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/StaticAudio-BZBUSA4E.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Example-DQklQyrP.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Upload-B9AbOy1B.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/index-BPHXGoIf.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Checkbox-CJBAs2gn.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Image-DQfoGqtb.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Button-CoUFCYL9.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/ImagePreview-CAbFrrhc.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-CVv5Ke0n.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index-Dk23IKH5.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index-D6Y3g9po.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Example-B0qjHn8W.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-NsAb-q5h.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-8RVq3tR4.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/HTML-DlbkPABy.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Block-DNK-JdLJ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/BlockLabel-VpI11pHf.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Code-CxRgOnU2.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/IconButtonWrapper-DAsvkfJg.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Example-DU6ARnKW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index-Cyy7LoUW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index-Ckn3lSIv.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/BaseForm-BF0VUPNl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-lqZQIaLn.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/input-CXpCw23l.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/event-modifiers-DanhKw3_.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/BlockTitle-Bcj082QO.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Info-CfqzbVCN.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/DropdownArrow-3lFHYtTD.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/MarkdownCode-BYKuypS7.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Dropdown-BhOh_Yz2.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/window-BVsmErEt.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Example-DldcLCBj.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-DIT5pDCQ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Textbox-BXTb2K73.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Check-BKMHx_DF.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/actions-CgRQ2lHA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Copy-BQlJe6-D.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Send-CFiHLThw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Example-DYo_cEEb.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Square-kMgNk9Wy.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Walkthrough.svelte_svelte_type_style_lang-DyYjqewg.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-BPZgH1F4.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-CvusdnXc.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-DzadCq8f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index.svelte_svelte_type_style_lang-BIr0F_Dm.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/ScrollFade-CRDohWU-.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Example-DUe-V0Ld.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/index-hf62j3_c.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/StaticAudio-CWETG3mI.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/DownloadLink-D6EYxQxh.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/ShareButton-CORLYhd9.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Empty-BrRNpJ3n.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Music-Dzd6j5YE.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Download-D5ZNT7uE.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/MinimalAudioPlayer-BNuZEaxr.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/VolumeLevels-DLuAAZ7X.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Play-CGGxKNeS.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Undo-4MCSCpCy.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/ModifyUpload-BzhUWnkZ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Upload-xR3P-2U5.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Edit-5wNBI2yr.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/StreamingBar-YIqBWk77.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Spinner-CGjvf4Sm.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/record.esm-BVY9RaAH.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/UploadText-C6bbM_PO.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Example-D-PFeR7G.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Index-BHGkz0L8.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Checkbox-dsIC6373.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-Dk8LP6SU.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Image-XuMqTTwB.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Button-By21KHDn.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/misc-D8a4ZbMA.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-CClIgVld.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index-cqVcxhkX.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/Index-zaGJoSm-.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index-D5QhI0w9.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /assets/dsv-BhAd467f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/props-o1aFOJaB.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Index-BOG-LPoW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "POST /gradio_api/queue/join HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /gradio_api/queue/data?session_hash=xwya61dpub HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/index-By61_kAe.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/FullscreenButton-C6RgeACK.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "GET /assets/Maximize-2N5airbC.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /assets/Example-CSyNUPmz.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52789 - "GET /gradio_api/file%3Dassets/voxcpm_logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52801 - "GET /static/fonts/IBMPlexMono/IBMPlexMono-Regular.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52802 - "GET /static/fonts/IBMPlexMono/IBMPlexMono-Bold.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52815 - "GET /api/voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52815 - "GET /api/projects HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52815 - "GET /voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52815 - "GET /projects HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52815 - "GET /api/v1/voices HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52815 - "GET /api/v1/projects HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52901 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52901 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /api/profiles HTTP/1.1" 200 OK
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 14452.04it/s]
+voxcpm_model_path: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915, zipenhancer_model_path: iic/speech_zipenhancer_ans_multiloss_16k_base, enable_denoiser: True
+Loading AudioVAE from pytorch: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915/audiovae.pth
+[voxcpm2] adjusted dtype bfloat16 -> float32 for device mps
+Running on device: mps, dtype: float32
+Loading model from safetensors: /Users/mac/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/32279effe8c19989596f05d353d1447f51d9e915/model.safetensors
+Loaded VoxCPM2Model
+Downloading Model from https://www.modelscope.cn to directory: /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-30 15:50:17,461 - modelscope - INFO - initiate model from /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-30 15:50:17,461 - modelscope - INFO - initiate model from location /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base.
+2026-08-30 15:50:17,463 - modelscope - INFO - initialize model from /Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base
+2026-08-30 15:50:17,591 - modelscope - WARNING - No preprocessor field found in cfg.
+2026-08-30 15:50:17,591 - modelscope - WARNING - No val key and type key found in preprocessor domain of configuration.json file.
+2026-08-30 15:50:17,591 - modelscope - WARNING - Cannot find available config to build preprocessor at mode inference, current config: {'model_dir': '/Users/mac/.cache/modelscope/hub/models/iic/speech_zipenhancer_ans_multiloss_16k_base'}. trying to build by task and model information.
+2026-08-30 15:50:17,591 - modelscope - INFO - No preprocessor key ('speech_zipenhancer_ans_multiloss_16k_base', 'acoustic-noise-suppression') found in PREPROCESSOR_MAP, skip building preprocessor. If the pipeline runs normally, please ignore this log.
+2026-08-30 15:50:17,592 - modelscope - INFO - cuda is not available, using cpu instead.
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/1690 [00:00<?, ?it/s]  0%|          | 1/1690 [00:00<13:55,  2.02it/s]  0%|          | 2/1690 [00:00<09:46,  2.88it/s]  0%|          | 3/1690 [00:00<08:23,  3.35it/s]  0%|          | 4/1690 [00:01<07:42,  3.65it/s]  0%|          | 5/1690 [00:01<07:18,  3.84it/s]  0%|          | 6/1690 [00:01<07:02,  3.98it/s]  0%|          | 7/1690 [00:01<06:52,  4.08it/s]  0%|          | 8/1690 [00:02<06:46,  4.14it/s]  1%|          | 9/1690 [00:02<06:42,  4.18it/s]  1%|          | 10/1690 [00:02<06:39,  4.21it/s]  1%|          | 11/1690 [00:02<06:36,  4.23it/s]  1%|          | 12/1690 [00:03<06:35,  4.25it/s]  1%|          | 13/1690 [00:03<06:33,  4.26it/s]  1%|          | 14/1690 [00:03<06:33,  4.26it/s]  1%|          | 15/1690 [00:03<06:34,  4.25it/s]  1%|          | 16/1690 [00:04<06:33,  4.26it/s]  1%|          | 17/1690 [00:04<06:32,  4.26it/s]  1%|          | 18/1690 [00:04<06:32,  4.26it/s]  1%|          | 19/1690 [00:04<06:33,  4.24it/s]  1%|          | 20/1690 [00:04<06:33,  4.24it/s]  1%|          | 21/1690 [00:05<06:32,  4.25it/s]  1%|▏         | 22/1690 [00:05<06:32,  4.25it/s]  1%|▏         | 23/1690 [00:05<06:32,  4.24it/s]  1%|▏         | 24/1690 [00:05<06:32,  4.24it/s]  1%|▏         | 25/1690 [00:06<06:31,  4.25it/s]  2%|▏         | 26/1690 [00:06<06:31,  4.26it/s]  2%|▏         | 27/1690 [00:06<06:31,  4.25it/s]  2%|▏         | 28/1690 [00:06<06:30,  4.25it/s]  2%|▏         | 29/1690 [00:07<06:30,  4.26it/s]  2%|▏         | 30/1690 [00:07<06:30,  4.25it/s]  2%|▏         | 31/1690 [00:07<06:29,  4.26it/s]  2%|▏         | 32/1690 [00:07<06:29,  4.25it/s]  2%|▏         | 33/1690 [00:08<06:29,  4.26it/s]  2%|▏         | 34/1690 [00:08<06:28,  4.26it/s]  2%|▏         | 35/1690 [00:08<06:27,  4.27it/s]  2%|▏         | 36/1690 [00:08<06:27,  4.27it/s]  2%|▏         | 37/1690 [00:08<06:34,  4.19it/s]  2%|▏         | 38/1690 [00:09<06:31,  4.22it/s]  2%|▏         | 39/1690 [00:09<06:30,  4.23it/s]  2%|▏         | 40/1690 [00:09<06:29,  4.23it/s]  2%|▏         | 41/1690 [00:09<06:28,  4.24it/s]  2%|▏         | 42/1690 [00:10<06:28,  4.24it/s]  3%|▎         | 43/1690 [00:10<06:27,  4.25it/s]  3%|▎         | 44/1690 [00:10<06:27,  4.25it/s]  3%|▎         | 45/1690 [00:10<06:26,  4.26it/s]  3%|▎         | 46/1690 [00:11<06:26,  4.25it/s]  3%|▎         | 47/1690 [00:11<06:27,  4.24it/s]  3%|▎         | 48/1690 [00:11<06:25,  4.26it/s]  3%|▎         | 49/1690 [00:11<06:25,  4.26it/s]  3%|▎         | 50/1690 [00:12<06:25,  4.25it/s]  3%|▎         | 51/1690 [00:12<06:24,  4.26it/s]  3%|▎         | 52/1690 [00:12<06:24,  4.26it/s]  3%|▎         | 53/1690 [00:12<06:23,  4.27it/s]  3%|▎         | 54/1690 [00:12<06:23,  4.26it/s]  3%|▎         | 54/1690 [00:13<06:36,  4.12it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/1924 [00:00<?, ?it/s]  0%|          | 1/1924 [00:00<17:34,  1.82it/s]  0%|          | 2/1924 [00:00<11:39,  2.75it/s]  0%|          | 3/1924 [00:01<09:45,  3.28it/s]  0%|          | 4/1924 [00:01<08:53,  3.60it/s]  0%|          | 5/1924 [00:01<08:25,  3.80it/s]  0%|          | 6/1924 [00:01<08:05,  3.95it/s]  0%|          | 7/1924 [00:01<07:54,  4.04it/s]  0%|          | 8/1924 [00:02<07:45,  4.11it/s]  0%|          | 9/1924 [00:02<07:40,  4.16it/s]  1%|          | 10/1924 [00:02<07:37,  4.18it/s]  1%|          | 11/1924 [00:02<07:34,  4.21it/s]  1%|          | 12/1924 [00:03<07:53,  4.04it/s]  1%|          | 13/1924 [00:03<07:46,  4.10it/s]  1%|          | 14/1924 [00:03<07:41,  4.14it/s]  1%|          | 15/1924 [00:03<07:36,  4.18it/s]  1%|          | 16/1924 [00:04<07:33,  4.21it/s]  1%|          | 17/1924 [00:04<07:30,  4.24it/s]  1%|          | 18/1924 [00:04<07:29,  4.24it/s]  1%|          | 19/1924 [00:04<07:28,  4.25it/s]  1%|          | 20/1924 [00:05<07:27,  4.26it/s]  1%|          | 21/1924 [00:05<07:27,  4.26it/s]  1%|          | 22/1924 [00:05<07:26,  4.26it/s]  1%|          | 23/1924 [00:05<07:26,  4.26it/s]  1%|          | 24/1924 [00:05<07:25,  4.26it/s]  1%|▏         | 25/1924 [00:06<07:24,  4.27it/s]  1%|▏         | 26/1924 [00:06<07:24,  4.27it/s]  1%|▏         | 27/1924 [00:06<07:24,  4.27it/s]  1%|▏         | 28/1924 [00:06<07:23,  4.27it/s]  2%|▏         | 29/1924 [00:07<07:23,  4.27it/s]  2%|▏         | 30/1924 [00:07<07:23,  4.27it/s]  2%|▏         | 31/1924 [00:07<07:24,  4.26it/s]  2%|▏         | 32/1924 [00:07<07:24,  4.26it/s]  2%|▏         | 33/1924 [00:08<07:24,  4.26it/s]  2%|▏         | 34/1924 [00:08<07:23,  4.26it/s]  2%|▏         | 35/1924 [00:08<07:22,  4.27it/s]  2%|▏         | 36/1924 [00:08<07:21,  4.27it/s]  2%|▏         | 37/1924 [00:09<07:21,  4.28it/s]  2%|▏         | 38/1924 [00:09<07:22,  4.26it/s]  2%|▏         | 39/1924 [00:09<07:22,  4.26it/s]  2%|▏         | 40/1924 [00:09<07:21,  4.26it/s]  2%|▏         | 41/1924 [00:09<07:21,  4.27it/s]  2%|▏         | 42/1924 [00:10<07:20,  4.27it/s]  2%|▏         | 43/1924 [00:10<07:21,  4.26it/s]  2%|▏         | 44/1924 [00:10<07:20,  4.26it/s]  2%|▏         | 45/1924 [00:10<07:20,  4.26it/s]  2%|▏         | 46/1924 [00:11<07:20,  4.26it/s]  2%|▏         | 47/1924 [00:11<07:20,  4.26it/s]  2%|▏         | 47/1924 [00:11<07:39,  4.08it/s]
+  0%|          | 0/1582 [00:00<?, ?it/s]  0%|          | 1/1582 [00:00<10:20,  2.55it/s]  0%|          | 2/1582 [00:00<07:52,  3.34it/s]  0%|          | 3/1582 [00:00<07:05,  3.71it/s]  0%|          | 4/1582 [00:01<06:45,  3.89it/s]  0%|          | 5/1582 [00:01<06:32,  4.01it/s]  0%|          | 6/1582 [00:01<06:25,  4.09it/s]  0%|          | 7/1582 [00:01<06:19,  4.15it/s]  1%|          | 8/1582 [00:02<06:16,  4.18it/s]  1%|          | 9/1582 [00:02<06:14,  4.20it/s]  1%|          | 10/1582 [00:02<06:12,  4.22it/s]  1%|          | 11/1582 [00:02<06:10,  4.24it/s]  1%|          | 12/1582 [00:02<06:09,  4.25it/s]  1%|          | 13/1582 [00:03<06:09,  4.25it/s]  1%|          | 14/1582 [00:03<06:08,  4.25it/s]  1%|          | 15/1582 [00:03<06:08,  4.26it/s]  1%|          | 16/1582 [00:03<06:08,  4.25it/s]  1%|          | 17/1582 [00:04<06:07,  4.26it/s]  1%|          | 18/1582 [00:04<06:06,  4.26it/s]  1%|          | 19/1582 [00:04<06:06,  4.26it/s]  1%|▏         | 20/1582 [00:04<06:06,  4.27it/s]  1%|▏         | 21/1582 [00:05<06:06,  4.26it/s]  1%|▏         | 22/1582 [00:05<06:05,  4.27it/s]  1%|▏         | 23/1582 [00:05<06:05,  4.26it/s]  2%|▏         | 24/1582 [00:05<06:04,  4.27it/s]  2%|▏         | 25/1582 [00:06<06:04,  4.28it/s]  2%|▏         | 26/1582 [00:06<06:04,  4.27it/s]  2%|▏         | 27/1582 [00:06<06:03,  4.27it/s]  2%|▏         | 28/1582 [00:06<06:03,  4.27it/s]  2%|▏         | 29/1582 [00:06<06:03,  4.27it/s]  2%|▏         | 29/1582 [00:07<06:19,  4.09it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/2368 [00:00<?, ?it/s]  0%|          | 1/2368 [00:00<20:56,  1.88it/s]  0%|          | 2/2368 [00:00<14:00,  2.82it/s]  0%|          | 3/2368 [00:00<11:49,  3.34it/s]  0%|          | 4/2368 [00:01<10:50,  3.64it/s]  0%|          | 5/2368 [00:01<10:14,  3.85it/s]  0%|          | 6/2368 [00:01<09:52,  3.99it/s]  0%|          | 7/2368 [00:01<09:38,  4.08it/s]  0%|          | 8/2368 [00:02<09:29,  4.15it/s]  0%|          | 9/2368 [00:02<09:24,  4.18it/s]  0%|          | 10/2368 [00:02<09:20,  4.21it/s]  0%|          | 11/2368 [00:02<09:16,  4.23it/s]  1%|          | 12/2368 [00:03<09:15,  4.24it/s]  1%|          | 13/2368 [00:03<09:14,  4.25it/s]  1%|          | 14/2368 [00:03<09:12,  4.26it/s]  1%|          | 15/2368 [00:03<09:11,  4.27it/s]  1%|          | 16/2368 [00:04<09:11,  4.27it/s]  1%|          | 17/2368 [00:04<09:12,  4.25it/s]  1%|          | 18/2368 [00:04<09:11,  4.26it/s]  1%|          | 19/2368 [00:04<09:11,  4.26it/s]  1%|          | 20/2368 [00:04<09:10,  4.27it/s]  1%|          | 21/2368 [00:05<09:09,  4.27it/s]  1%|          | 22/2368 [00:05<09:09,  4.27it/s]  1%|          | 23/2368 [00:05<09:09,  4.27it/s]  1%|          | 24/2368 [00:05<09:08,  4.27it/s]  1%|          | 25/2368 [00:06<09:09,  4.27it/s]  1%|          | 26/2368 [00:06<09:09,  4.26it/s]  1%|          | 27/2368 [00:06<09:07,  4.27it/s]  1%|          | 28/2368 [00:06<09:08,  4.27it/s]  1%|          | 29/2368 [00:07<09:07,  4.27it/s]  1%|▏         | 30/2368 [00:07<09:08,  4.26it/s]  1%|▏         | 31/2368 [00:07<09:08,  4.26it/s]  1%|▏         | 32/2368 [00:07<09:06,  4.27it/s]  1%|▏         | 33/2368 [00:08<09:05,  4.28it/s]  1%|▏         | 34/2368 [00:08<09:05,  4.28it/s]  1%|▏         | 35/2368 [00:08<09:05,  4.27it/s]  2%|▏         | 36/2368 [00:08<09:05,  4.27it/s]  2%|▏         | 37/2368 [00:08<09:05,  4.27it/s]  2%|▏         | 38/2368 [00:09<09:04,  4.28it/s]  2%|▏         | 39/2368 [00:09<09:04,  4.28it/s]  2%|▏         | 40/2368 [00:09<09:04,  4.27it/s]  2%|▏         | 41/2368 [00:09<09:04,  4.28it/s]  2%|▏         | 42/2368 [00:10<09:04,  4.27it/s]  2%|▏         | 43/2368 [00:10<09:05,  4.26it/s]  2%|▏         | 44/2368 [00:10<09:07,  4.24it/s]  2%|▏         | 45/2368 [00:10<09:09,  4.23it/s]  2%|▏         | 46/2368 [00:11<09:11,  4.21it/s]  2%|▏         | 47/2368 [00:11<09:14,  4.19it/s]  2%|▏         | 48/2368 [00:11<09:11,  4.21it/s]  2%|▏         | 49/2368 [00:11<09:11,  4.20it/s]  2%|▏         | 50/2368 [00:12<09:10,  4.21it/s]  2%|▏         | 51/2368 [00:12<09:12,  4.20it/s]  2%|▏         | 51/2368 [00:12<09:23,  4.11it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/2932 [00:00<?, ?it/s]  0%|          | 1/2932 [00:17<14:31:43, 17.85s/it]  0%|          | 2/2932 [00:18<6:07:25,  7.52s/it]   0%|          | 3/2932 [00:18<3:24:59,  4.20s/it]  0%|          | 4/2932 [00:18<2:08:38,  2.64s/it]  0%|          | 5/2932 [00:18<1:26:23,  1.77s/it]  0%|          | 6/2932 [00:19<1:00:59,  1.25s/it]  0%|          | 7/2932 [00:19<44:52,  1.09it/s]    0%|          | 8/2932 [00:19<34:25,  1.42it/s]  0%|          | 9/2932 [00:19<27:20,  1.78it/s]  0%|          | 10/2932 [00:20<22:27,  2.17it/s]  0%|          | 11/2932 [00:20<19:07,  2.55it/s]  0%|          | 12/2932 [00:20<16:58,  2.87it/s]  0%|          | 13/2932 [00:20<15:27,  3.15it/s]  0%|          | 14/2932 [00:21<14:26,  3.37it/s]  1%|          | 15/2932 [00:21<13:41,  3.55it/s]  1%|          | 16/2932 [00:21<13:11,  3.68it/s]  1%|          | 17/2932 [00:21<12:49,  3.79it/s]  1%|          | 18/2932 [00:22<13:29,  3.60it/s]  1%|          | 19/2932 [00:22<13:30,  3.59it/s]  1%|          | 20/2932 [00:22<12:54,  3.76it/s]  1%|          | 21/2932 [00:22<12:27,  3.89it/s]  1%|          | 22/2932 [00:23<12:09,  3.99it/s]  1%|          | 23/2932 [00:23<11:56,  4.06it/s]  1%|          | 24/2932 [00:23<11:52,  4.08it/s]  1%|          | 25/2932 [00:23<11:44,  4.12it/s]  1%|          | 26/2932 [00:24<12:00,  4.03it/s]  1%|          | 27/2932 [00:24<13:30,  3.58it/s]  1%|          | 28/2932 [00:24<15:09,  3.19it/s]  1%|          | 29/2932 [00:25<15:18,  3.16it/s]  1%|          | 30/2932 [00:25<15:13,  3.18it/s]  1%|          | 31/2932 [00:25<15:31,  3.11it/s]  1%|          | 32/2932 [00:26<15:59,  3.02it/s]  1%|          | 33/2932 [00:26<16:13,  2.98it/s]  1%|          | 34/2932 [00:26<16:55,  2.85it/s]  1%|          | 35/2932 [00:27<16:38,  2.90it/s]  1%|          | 36/2932 [00:27<17:00,  2.84it/s]  1%|▏         | 37/2932 [00:27<17:37,  2.74it/s]  1%|▏         | 38/2932 [00:28<17:19,  2.78it/s]  1%|▏         | 39/2932 [00:28<16:59,  2.84it/s]  1%|▏         | 40/2932 [00:29<17:04,  2.82it/s]  1%|▏         | 41/2932 [00:29<16:58,  2.84it/s]  1%|▏         | 42/2932 [00:29<17:05,  2.82it/s]  1%|▏         | 43/2932 [00:30<17:07,  2.81it/s]  2%|▏         | 44/2932 [00:30<17:03,  2.82it/s]  2%|▏         | 45/2932 [00:30<17:33,  2.74it/s]  2%|▏         | 46/2932 [00:31<17:26,  2.76it/s]  2%|▏         | 47/2932 [00:31<17:24,  2.76it/s]  2%|▏         | 48/2932 [00:31<18:04,  2.66it/s]  2%|▏         | 49/2932 [00:32<17:52,  2.69it/s]  2%|▏         | 50/2932 [00:32<17:37,  2.73it/s]  2%|▏         | 51/2932 [00:33<17:37,  2.72it/s]  2%|▏         | 52/2932 [00:33<18:00,  2.66it/s]  2%|▏         | 53/2932 [00:33<18:53,  2.54it/s]  2%|▏         | 54/2932 [00:34<19:18,  2.48it/s]  2%|▏         | 54/2932 [00:34<30:37,  1.57it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/646 [00:00<?, ?it/s]  0%|          | 1/646 [03:08<33:47:06, 188.57s/it]  0%|          | 2/646 [04:05<19:53:39, 111.21s/it]  0%|          | 3/646 [05:00<15:14:05, 85.30s/it]   1%|          | 4/646 [05:53<12:56:55, 72.61s/it]  1%|          | 5/646 [06:09<9:18:55, 52.32s/it]   1%|          | 6/646 [06:09<6:09:13, 34.62s/it]  1%|          | 7/646 [06:10<4:08:56, 23.37s/it]  1%|          | 8/646 [06:10<2:50:12, 16.01s/it]  1%|▏         | 9/646 [06:10<1:57:44, 11.09s/it]  2%|▏         | 10/646 [06:11<1:23:10,  7.85s/it]  2%|▏         | 11/646 [06:11<58:37,  5.54s/it]    2%|▏         | 12/646 [06:11<41:52,  3.96s/it]  2%|▏         | 13/646 [06:12<30:19,  2.87s/it]  2%|▏         | 14/646 [06:12<22:11,  2.11s/it]  2%|▏         | 15/646 [06:12<16:36,  1.58s/it]  2%|▏         | 16/646 [06:13<12:44,  1.21s/it]  3%|▎         | 17/646 [06:13<09:58,  1.05it/s]  3%|▎         | 18/646 [06:13<08:04,  1.30it/s]  3%|▎         | 19/646 [06:14<06:44,  1.55it/s]  3%|▎         | 20/646 [06:14<05:50,  1.79it/s]  3%|▎         | 21/646 [06:15<05:11,  2.00it/s]  3%|▎         | 22/646 [06:15<04:40,  2.22it/s]  4%|▎         | 23/646 [06:15<04:22,  2.38it/s]  4%|▎         | 23/646 [06:15<2:49:42, 16.34s/it]
+  0%|          | 0/736 [00:00<?, ?it/s]  0%|          | 1/736 [00:01<16:49,  1.37s/it]  0%|          | 2/736 [00:01<10:15,  1.19it/s]  0%|          | 3/736 [00:02<07:37,  1.60it/s]  1%|          | 4/736 [00:02<06:09,  1.98it/s]  1%|          | 5/736 [00:02<05:30,  2.21it/s]  1%|          | 6/736 [00:03<05:17,  2.30it/s]  1%|          | 7/736 [00:03<04:54,  2.47it/s]  1%|          | 8/736 [00:03<04:41,  2.58it/s]  1%|          | 9/736 [00:04<04:36,  2.63it/s]  1%|▏         | 10/736 [00:04<04:31,  2.68it/s]  1%|▏         | 11/736 [00:05<04:24,  2.75it/s]  2%|▏         | 12/736 [00:05<04:25,  2.72it/s]  2%|▏         | 13/736 [00:05<04:28,  2.69it/s]  2%|▏         | 14/736 [00:06<04:26,  2.71it/s]  2%|▏         | 15/736 [00:06<04:27,  2.69it/s]  2%|▏         | 16/736 [00:06<04:40,  2.57it/s]  2%|▏         | 17/736 [00:07<04:30,  2.66it/s]  2%|▏         | 18/736 [00:07<04:20,  2.76it/s]  2%|▏         | 18/736 [00:07<05:12,  2.29it/s]
+INFO:     127.0.0.1:52933 - "POST /api/generate-script HTTP/1.1" 200 OK
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/1690 [00:00<?, ?it/s]  0%|          | 1/1690 [00:01<39:12,  1.39s/it]  0%|          | 2/1690 [00:01<21:00,  1.34it/s]  0%|          | 3/1690 [00:02<16:57,  1.66it/s]  0%|          | 4/1690 [00:02<14:31,  1.93it/s]  0%|          | 5/1690 [00:02<13:09,  2.14it/s]  0%|          | 6/1690 [00:03<11:48,  2.38it/s]  0%|          | 7/1690 [00:03<11:22,  2.47it/s]  0%|          | 8/1690 [00:03<11:09,  2.51it/s]  1%|          | 9/1690 [00:04<11:09,  2.51it/s]  1%|          | 10/1690 [00:04<10:56,  2.56it/s]  1%|          | 11/1690 [00:05<10:32,  2.65it/s]  1%|          | 12/1690 [00:05<10:22,  2.70it/s]  1%|          | 13/1690 [00:05<10:04,  2.77it/s]  1%|          | 14/1690 [00:06<09:51,  2.84it/s]  1%|          | 15/1690 [00:06<09:49,  2.84it/s]  1%|          | 16/1690 [00:06<09:46,  2.86it/s]  1%|          | 17/1690 [00:07<09:53,  2.82it/s]  1%|          | 18/1690 [00:07<10:06,  2.76it/s]  1%|          | 19/1690 [00:07<10:08,  2.74it/s]  1%|          | 20/1690 [00:08<10:05,  2.76it/s]  1%|          | 21/1690 [00:08<10:22,  2.68it/s]  1%|▏         | 22/1690 [00:09<10:06,  2.75it/s]  1%|▏         | 23/1690 [00:09<09:38,  2.88it/s]  1%|▏         | 24/1690 [00:09<09:29,  2.92it/s]  1%|▏         | 25/1690 [00:09<09:14,  3.00it/s]  2%|▏         | 26/1690 [00:10<09:02,  3.06it/s]  2%|▏         | 27/1690 [00:10<09:03,  3.06it/s]  2%|▏         | 28/1690 [00:10<09:08,  3.03it/s]  2%|▏         | 29/1690 [00:11<08:56,  3.10it/s]  2%|▏         | 30/1690 [00:11<08:47,  3.15it/s]  2%|▏         | 31/1690 [00:11<08:49,  3.13it/s]  2%|▏         | 32/1690 [00:12<08:51,  3.12it/s]  2%|▏         | 33/1690 [00:12<08:51,  3.12it/s]  2%|▏         | 34/1690 [00:12<08:47,  3.14it/s]  2%|▏         | 35/1690 [00:13<08:46,  3.14it/s]  2%|▏         | 36/1690 [00:13<08:45,  3.15it/s]  2%|▏         | 37/1690 [00:13<08:54,  3.09it/s]  2%|▏         | 38/1690 [00:14<08:58,  3.07it/s]  2%|▏         | 39/1690 [00:14<08:53,  3.09it/s]  2%|▏         | 40/1690 [00:14<08:45,  3.14it/s]  2%|▏         | 41/1690 [00:15<08:42,  3.15it/s]  2%|▏         | 42/1690 [00:15<08:39,  3.17it/s]  3%|▎         | 43/1690 [00:15<08:41,  3.16it/s]  3%|▎         | 44/1690 [00:16<08:40,  3.16it/s]  3%|▎         | 44/1690 [00:16<10:06,  2.71it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/1924 [00:00<?, ?it/s]  0%|          | 1/1924 [00:01<42:22,  1.32s/it]  0%|          | 2/1924 [00:01<21:44,  1.47it/s]  0%|          | 3/1924 [00:01<15:12,  2.10it/s]  0%|          | 4/1924 [00:02<12:11,  2.62it/s]  0%|          | 5/1924 [00:02<11:25,  2.80it/s]  0%|          | 6/1924 [00:02<11:43,  2.72it/s]  0%|          | 7/1924 [00:03<10:57,  2.91it/s]  0%|          | 8/1924 [00:03<10:34,  3.02it/s]  0%|          | 9/1924 [00:03<10:33,  3.02it/s]  1%|          | 10/1924 [00:04<11:02,  2.89it/s]  1%|          | 11/1924 [00:04<11:14,  2.83it/s]  1%|          | 12/1924 [00:04<10:52,  2.93it/s]  1%|          | 13/1924 [00:05<10:21,  3.08it/s]  1%|          | 14/1924 [00:05<10:22,  3.07it/s]  1%|          | 15/1924 [00:05<10:25,  3.05it/s]  1%|          | 16/1924 [00:05<10:05,  3.15it/s]  1%|          | 17/1924 [00:06<09:56,  3.20it/s]  1%|          | 18/1924 [00:06<10:07,  3.14it/s]  1%|          | 19/1924 [00:06<10:39,  2.98it/s]  1%|          | 20/1924 [00:07<10:08,  3.13it/s]  1%|          | 21/1924 [00:07<09:43,  3.26it/s]  1%|          | 22/1924 [00:07<09:44,  3.25it/s]  1%|          | 23/1924 [00:08<10:09,  3.12it/s]  1%|          | 24/1924 [00:08<10:06,  3.13it/s]  1%|▏         | 25/1924 [00:08<09:46,  3.24it/s]  1%|▏         | 26/1924 [00:09<09:41,  3.26it/s]  1%|▏         | 27/1924 [00:09<09:47,  3.23it/s]  1%|▏         | 28/1924 [00:09<09:39,  3.27it/s]  2%|▏         | 29/1924 [00:09<09:32,  3.31it/s]  2%|▏         | 30/1924 [00:10<09:31,  3.31it/s]  2%|▏         | 31/1924 [00:10<09:31,  3.31it/s]  2%|▏         | 32/1924 [00:10<09:25,  3.35it/s]  2%|▏         | 33/1924 [00:11<09:21,  3.37it/s]  2%|▏         | 34/1924 [00:11<09:24,  3.35it/s]  2%|▏         | 35/1924 [00:11<09:25,  3.34it/s]  2%|▏         | 36/1924 [00:12<09:18,  3.38it/s]  2%|▏         | 37/1924 [00:12<09:17,  3.38it/s]  2%|▏         | 38/1924 [00:12<09:29,  3.31it/s]  2%|▏         | 39/1924 [00:12<09:34,  3.28it/s]  2%|▏         | 40/1924 [00:13<09:45,  3.22it/s]  2%|▏         | 41/1924 [00:13<10:09,  3.09it/s]  2%|▏         | 42/1924 [00:13<09:57,  3.15it/s]  2%|▏         | 43/1924 [00:14<09:47,  3.20it/s]  2%|▏         | 44/1924 [00:14<09:55,  3.16it/s]  2%|▏         | 45/1924 [00:14<09:49,  3.19it/s]  2%|▏         | 46/1924 [00:15<09:36,  3.26it/s]  2%|▏         | 46/1924 [00:15<10:27,  2.99it/s]
+  0%|          | 0/1582 [00:00<?, ?it/s]  0%|          | 1/1582 [00:00<12:43,  2.07it/s]  0%|          | 2/1582 [00:00<09:36,  2.74it/s]  0%|          | 3/1582 [00:01<09:36,  2.74it/s]  0%|          | 4/1582 [00:01<09:01,  2.92it/s]  0%|          | 5/1582 [00:01<08:23,  3.13it/s]  0%|          | 6/1582 [00:02<08:05,  3.25it/s]  0%|          | 7/1582 [00:02<08:00,  3.28it/s]  1%|          | 8/1582 [00:02<07:57,  3.29it/s]  1%|          | 9/1582 [00:02<07:53,  3.32it/s]  1%|          | 10/1582 [00:03<07:46,  3.37it/s]  1%|          | 11/1582 [00:03<07:42,  3.40it/s]  1%|          | 12/1582 [00:03<07:42,  3.39it/s]  1%|          | 13/1582 [00:04<07:45,  3.37it/s]  1%|          | 14/1582 [00:04<07:45,  3.37it/s]  1%|          | 15/1582 [00:04<07:40,  3.40it/s]  1%|          | 16/1582 [00:04<07:38,  3.42it/s]  1%|          | 17/1582 [00:05<07:41,  3.39it/s]  1%|          | 18/1582 [00:05<07:44,  3.36it/s]  1%|          | 19/1582 [00:05<07:47,  3.34it/s]  1%|▏         | 20/1582 [00:06<07:44,  3.36it/s]  1%|▏         | 21/1582 [00:06<07:44,  3.36it/s]  1%|▏         | 22/1582 [00:06<07:42,  3.38it/s]  1%|▏         | 23/1582 [00:07<07:38,  3.40it/s]  2%|▏         | 24/1582 [00:07<07:40,  3.38it/s]  2%|▏         | 25/1582 [00:07<07:44,  3.35it/s]  2%|▏         | 26/1582 [00:07<07:56,  3.27it/s]  2%|▏         | 27/1582 [00:08<07:59,  3.24it/s]  2%|▏         | 28/1582 [00:08<07:54,  3.28it/s]  2%|▏         | 29/1582 [00:08<07:46,  3.33it/s]  2%|▏         | 30/1582 [00:09<07:42,  3.36it/s]  2%|▏         | 31/1582 [00:09<07:42,  3.35it/s]  2%|▏         | 32/1582 [00:09<07:43,  3.34it/s]  2%|▏         | 33/1582 [00:10<07:48,  3.31it/s]  2%|▏         | 34/1582 [00:10<07:47,  3.31it/s]  2%|▏         | 34/1582 [00:10<07:59,  3.23it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/2368 [00:00<?, ?it/s]  0%|          | 1/2368 [00:01<53:10,  1.35s/it]  0%|          | 2/2368 [00:01<27:25,  1.44it/s]  0%|          | 3/2368 [00:01<19:42,  2.00it/s]  0%|          | 4/2368 [00:02<17:10,  2.29it/s]  0%|          | 5/2368 [00:02<15:33,  2.53it/s]  0%|          | 6/2368 [00:02<13:59,  2.81it/s]  0%|          | 7/2368 [00:03<13:02,  3.02it/s]  0%|          | 8/2368 [00:03<12:37,  3.12it/s]  0%|          | 9/2368 [00:03<12:30,  3.14it/s]  0%|          | 10/2368 [00:04<12:44,  3.09it/s]  0%|          | 11/2368 [00:04<13:11,  2.98it/s]  1%|          | 12/2368 [00:04<12:55,  3.04it/s]  1%|          | 13/2368 [00:04<12:23,  3.17it/s]  1%|          | 14/2368 [00:05<12:05,  3.25it/s]  1%|          | 15/2368 [00:05<12:06,  3.24it/s]  1%|          | 16/2368 [00:05<12:04,  3.25it/s]  1%|          | 17/2368 [00:06<11:46,  3.33it/s]  1%|          | 18/2368 [00:06<11:40,  3.35it/s]  1%|          | 19/2368 [00:06<11:58,  3.27it/s]  1%|          | 20/2368 [00:07<11:51,  3.30it/s]  1%|          | 21/2368 [00:07<11:31,  3.40it/s]  1%|          | 22/2368 [00:07<11:30,  3.40it/s]  1%|          | 23/2368 [00:07<11:34,  3.38it/s]  1%|          | 24/2368 [00:08<11:19,  3.45it/s]  1%|          | 25/2368 [00:08<11:10,  3.49it/s]  1%|          | 26/2368 [00:08<11:20,  3.44it/s]  1%|          | 27/2368 [00:09<11:30,  3.39it/s]  1%|          | 28/2368 [00:09<11:22,  3.43it/s]  1%|          | 29/2368 [00:09<11:13,  3.47it/s]  1%|▏         | 30/2368 [00:09<11:18,  3.45it/s]  1%|▏         | 31/2368 [00:10<11:36,  3.36it/s]  1%|▏         | 32/2368 [00:10<11:32,  3.37it/s]  1%|▏         | 33/2368 [00:10<11:26,  3.40it/s]  1%|▏         | 34/2368 [00:11<11:25,  3.40it/s]  1%|▏         | 35/2368 [00:11<11:39,  3.34it/s]  2%|▏         | 36/2368 [00:11<11:26,  3.40it/s]  2%|▏         | 37/2368 [00:12<11:13,  3.46it/s]  2%|▏         | 38/2368 [00:12<11:04,  3.51it/s]  2%|▏         | 39/2368 [00:12<11:05,  3.50it/s]  2%|▏         | 40/2368 [00:12<11:05,  3.50it/s]  2%|▏         | 41/2368 [00:13<10:58,  3.53it/s]  2%|▏         | 42/2368 [00:13<11:00,  3.52it/s]  2%|▏         | 43/2368 [00:13<11:09,  3.47it/s]  2%|▏         | 44/2368 [00:14<11:21,  3.41it/s]  2%|▏         | 45/2368 [00:14<11:30,  3.36it/s]  2%|▏         | 46/2368 [00:14<11:49,  3.27it/s]  2%|▏         | 47/2368 [00:15<12:01,  3.22it/s]  2%|▏         | 48/2368 [00:15<12:23,  3.12it/s]  2%|▏         | 49/2368 [00:15<12:28,  3.10it/s]  2%|▏         | 50/2368 [00:16<12:35,  3.07it/s]  2%|▏         | 50/2368 [00:16<12:30,  3.09it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/2932 [00:00<?, ?it/s]  0%|          | 1/2932 [00:01<57:30,  1.18s/it]  0%|          | 2/2932 [00:01<30:28,  1.60it/s]  0%|          | 3/2932 [00:01<22:41,  2.15it/s]  0%|          | 4/2932 [00:02<19:47,  2.47it/s]  0%|          | 5/2932 [00:02<17:29,  2.79it/s]  0%|          | 6/2932 [00:02<15:57,  3.06it/s]  0%|          | 7/2932 [00:02<15:02,  3.24it/s]  0%|          | 8/2932 [00:03<14:43,  3.31it/s]  0%|          | 9/2932 [00:03<14:20,  3.40it/s]  0%|          | 10/2932 [00:03<14:09,  3.44it/s]  0%|          | 11/2932 [00:03<14:09,  3.44it/s]  0%|          | 12/2932 [00:04<14:12,  3.42it/s]  0%|          | 13/2932 [00:04<14:34,  3.34it/s]  0%|          | 14/2932 [00:04<14:29,  3.36it/s]  1%|          | 15/2932 [00:05<14:14,  3.41it/s]  1%|          | 16/2932 [00:05<13:56,  3.48it/s]  1%|          | 17/2932 [00:05<13:56,  3.49it/s]  1%|          | 18/2932 [00:05<13:57,  3.48it/s]  1%|          | 19/2932 [00:06<13:49,  3.51it/s]  1%|          | 20/2932 [00:06<13:40,  3.55it/s]  1%|          | 21/2932 [00:06<13:37,  3.56it/s]  1%|          | 22/2932 [00:07<13:29,  3.59it/s]  1%|          | 23/2932 [00:07<13:26,  3.61it/s]  1%|          | 24/2932 [00:07<13:35,  3.57it/s]  1%|          | 25/2932 [00:07<13:36,  3.56it/s]  1%|          | 26/2932 [00:08<13:23,  3.61it/s]  1%|          | 27/2932 [00:08<13:17,  3.64it/s]  1%|          | 28/2932 [00:08<13:17,  3.64it/s]  1%|          | 29/2932 [00:09<13:26,  3.60it/s]  1%|          | 30/2932 [00:09<13:24,  3.61it/s]  1%|          | 31/2932 [00:09<13:22,  3.61it/s]  1%|          | 32/2932 [00:09<13:23,  3.61it/s]  1%|          | 33/2932 [00:10<13:26,  3.60it/s]  1%|          | 34/2932 [00:10<13:28,  3.58it/s]  1%|          | 35/2932 [00:10<13:23,  3.61it/s]  1%|          | 36/2932 [00:10<13:27,  3.59it/s]  1%|▏         | 37/2932 [00:11<13:23,  3.60it/s]  1%|▏         | 38/2932 [00:11<13:22,  3.61it/s]  1%|▏         | 39/2932 [00:11<13:19,  3.62it/s]  1%|▏         | 40/2932 [00:12<13:20,  3.61it/s]  1%|▏         | 41/2932 [00:12<13:26,  3.58it/s]  1%|▏         | 42/2932 [00:12<13:40,  3.52it/s]  1%|▏         | 43/2932 [00:12<14:07,  3.41it/s]  2%|▏         | 44/2932 [00:13<13:59,  3.44it/s]  2%|▏         | 45/2932 [00:13<13:29,  3.57it/s]  2%|▏         | 46/2932 [00:13<13:21,  3.60it/s]  2%|▏         | 47/2932 [00:14<13:27,  3.57it/s]  2%|▏         | 48/2932 [00:14<13:22,  3.59it/s]  2%|▏         | 49/2932 [00:14<13:14,  3.63it/s]  2%|▏         | 50/2932 [00:14<13:12,  3.64it/s]  2%|▏         | 51/2932 [00:15<13:17,  3.61it/s]  2%|▏         | 52/2932 [00:15<13:14,  3.63it/s]  2%|▏         | 53/2932 [00:15<13:07,  3.65it/s]  2%|▏         | 54/2932 [00:15<13:06,  3.66it/s]  2%|▏         | 55/2932 [00:16<13:14,  3.62it/s]  2%|▏         | 56/2932 [00:16<13:12,  3.63it/s]  2%|▏         | 57/2932 [00:16<13:05,  3.66it/s]  2%|▏         | 58/2932 [00:17<13:11,  3.63it/s]  2%|▏         | 59/2932 [00:17<13:24,  3.57it/s]  2%|▏         | 60/2932 [00:17<13:15,  3.61it/s]  2%|▏         | 61/2932 [00:17<13:06,  3.65it/s]  2%|▏         | 62/2932 [00:18<13:05,  3.65it/s]  2%|▏         | 62/2932 [00:18<14:09,  3.38it/s]
+inputs:(1, 135680)
+decode_do_segement
+padding: 16320
+inputs after padding:(1, 152000)
+current_idx: 0 0.00%current_idx: 24000 15.79%current_idx: 48000 31.58%current_idx: 72000 47.37%current_idx: 96000 63.16%current_idx: 120000 78.95%current_idx: 144000 100.00%
+  0%|          | 0/646 [00:00<?, ?it/s]  0%|          | 1/646 [00:01<15:38,  1.46s/it]  0%|          | 2/646 [00:01<08:27,  1.27it/s]  0%|          | 3/646 [00:02<06:04,  1.76it/s]  1%|          | 4/646 [00:02<04:48,  2.22it/s]  1%|          | 5/646 [00:02<04:10,  2.56it/s]  1%|          | 6/646 [00:02<03:52,  2.76it/s]  1%|          | 7/646 [00:03<03:37,  2.94it/s]  1%|          | 8/646 [00:03<03:24,  3.12it/s]  1%|▏         | 9/646 [00:03<03:16,  3.24it/s]  2%|▏         | 10/646 [00:04<03:13,  3.28it/s]  2%|▏         | 11/646 [00:04<03:10,  3.34it/s]  2%|▏         | 12/646 [00:04<03:09,  3.34it/s]  2%|▏         | 13/646 [00:04<03:10,  3.33it/s]  2%|▏         | 14/646 [00:05<03:05,  3.41it/s]  2%|▏         | 15/646 [00:05<03:01,  3.47it/s]  2%|▏         | 16/646 [00:05<03:04,  3.42it/s]  2%|▏         | 16/646 [00:06<03:57,  2.65it/s]
+  0%|          | 0/736 [00:00<?, ?it/s]  0%|          | 1/736 [00:00<04:54,  2.50it/s]  0%|          | 2/736 [00:00<04:17,  2.85it/s]  0%|          | 3/736 [00:01<03:58,  3.07it/s]  1%|          | 4/736 [00:01<03:42,  3.28it/s]  1%|          | 5/736 [00:01<03:34,  3.41it/s]  1%|          | 6/736 [00:01<03:40,  3.31it/s]  1%|          | 7/736 [00:02<03:48,  3.19it/s]  1%|          | 8/736 [00:02<03:39,  3.32it/s]  1%|          | 9/736 [00:02<03:31,  3.44it/s]  1%|▏         | 10/736 [00:03<03:30,  3.45it/s]  1%|▏         | 11/736 [00:03<03:31,  3.42it/s]  2%|▏         | 12/736 [00:03<03:30,  3.43it/s]  2%|▏         | 13/736 [00:03<03:32,  3.41it/s]  2%|▏         | 14/736 [00:04<03:28,  3.46it/s]  2%|▏         | 15/736 [00:04<03:24,  3.53it/s]  2%|▏         | 16/736 [00:04<03:24,  3.52it/s]  2%|▏         | 17/736 [00:05<03:25,  3.50it/s]  2%|▏         | 18/736 [00:05<03:24,  3.51it/s]  2%|▏         | 18/736 [00:05<03:39,  3.28it/s]
+INFO:     127.0.0.1:52962 - "POST /api/generate-script HTTP/1.1" 200 OK

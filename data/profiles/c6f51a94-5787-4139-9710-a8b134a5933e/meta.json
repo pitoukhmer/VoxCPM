@@ -1,0 +1,12 @@
+{
+  "id": "c6f51a94-5787-4139-9710-a8b134a5933e",
+  "name": "Narrator",
+  "description": "",
+  "control_instruction": "A deep, warm, and authoritative male voice, narrating expressively like a storyteller",
+  "voice_preset": "\ud83d\udc68 Man - Deep & Authoritative",
+  "voice_style": "Storyteller / Dramatic",
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "has_reference_audio": true,
+  "voice_seed": 324729455
+}

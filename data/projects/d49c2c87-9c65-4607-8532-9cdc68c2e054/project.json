@@ -1,0 +1,17 @@
+{
+  "id": "d49c2c87-9c65-4607-8532-9cdc68c2e054",
+  "name": "Koda Book 001 \u2014 Khmer",
+  "description": "Childrens learning book, Khmer edition",
+  "theme": "children",
+  "cast": {
+    "Narrator": "c6f51a94-5787-4139-9710-a8b134a5933e",
+    "Koda": "1a82d304-7804-40ee-92c5-a475cc10d160",
+    "Selena": "106c0bc0-6f97-4231-a696-b658de46e3be",
+    "VO": "c6f51a94-5787-4139-9710-a8b134a5933e",
+    "\u17a2\u17d2\u1793\u1780\u1793\u17b7\u1791\u17b6\u1793": "f13dfa8c-eb82-425c-a0cc-c85b919a5c85",
+    "\u1780\u17bc\u178a\u17b6": "bac75cb9-f7f9-4db0-9ee6-f5b6e8b7c2be",
+    "\u179f\u17c1\u179b\u17c1\u178e\u17b6": "106c0bc0-6f97-4231-a696-b658de46e3be",
+    "Bong Sokha": "182535e1-339f-4cf3-b6f6-586c647dad39"
+  },
+  "created_at": "2026-08-14"
+}

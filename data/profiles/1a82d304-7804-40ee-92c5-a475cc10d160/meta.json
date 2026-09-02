@@ -1,0 +1,12 @@
+{
+  "id": "1a82d304-7804-40ee-92c5-a475cc10d160",
+  "name": "Koda",
+  "description": "",
+  "control_instruction": "A warm, playful young girl's voice \u2014 soft and cuddly rather than deep or gruff, full of gentle enthusiasm and curiosity. Big-hearted, encouraging, slightly bouncy energy, like a friendly, imaginative older sibling. Never sarcastic, never fast-talking.",
+  "voice_preset": "\ud83d\udc67 Young Girl - Bright & Lively",
+  "voice_style": "Standard / Neutral",
+  "cfg_value": 2.0,
+  "inference_timesteps": 10,
+  "has_reference_audio": true,
+  "voice_seed": 1790814689
+}
