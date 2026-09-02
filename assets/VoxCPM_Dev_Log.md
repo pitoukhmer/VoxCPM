@@ -239,16 +239,41 @@ assets/
 
 ---
 
+## Script Studio — User Manual (Required Steps Before Generating)
+
+| Step | Action | Why |
+|------|--------|-----|
+| **1. Create voice profiles** | Voice Library tab → upload reference audio (3–10 sec clear speech) per character | Reference audio = cloned voice. Without it, the model uses a seed-stable zero-shot voice (same character sound, less precise) |
+| **2. Paste script** | Use `[CharacterName] dialogue` per line · `# Scene N:` for scene breaks | Untagged lines auto-become Narrator |
+| **3. Parse Script** | Click 🔍 Parse Script, wait for character list | Detects all character names from the script |
+| **4. Assign voices** | Pick a voice profile for each character in the dropdowns | `(No voice — use default)` = random different voice every line — avoid this |
+| **5. Choose theme** | Select Story Theme (gap timing) | `children` = gentle pacing · `drama` = long pauses · `action` = fast |
+| **6. Generate** | Click 🎬 Generate Full Script Audio | Pre-gen log shows `🎙️ voice clone` or `⚠️ zero-shot` per character |
+
+### Voice Consistency — How It Works
+
+| Voice Source | How to Set Up | Consistency |
+|---|---|---|
+| 🎙️ Voice Clone | Upload reference WAV in Voice Library | Best — clones the actual speaker |
+| ⚠️ Zero-shot + Seed | No reference audio — uses stable seed from profile | Good — same voice every run for that character |
+| ❌ No profile assigned | Dropdown = "(No voice — use default)" | Bad — random voice every single line |
+
+**The seed-stable zero-shot mode was added in v1.3.1** (2026-08-13). Before this fix, all lines without reference audio used `seed=None`, producing a different random voice every line — resulting in 10–15+ different voice types across a 37-line script.
+
+---
+
 ## Known Issues / Future Work
 
-- [ ] Delete duplicate profiles (e.g. two "Narrator" entries) — use Delete by ID
-- [ ] Export individual clips as ZIP alongside assembled WAV
+- [x] ~~Delete duplicate profiles (e.g. two "Narrator" entries) — use Delete by ID~~ ✅ Fixed v1.3.0
+- [x] ~~Export individual clips as ZIP alongside assembled WAV~~ ✅ Fixed v1.3.0
+- [x] ~~SRT/subtitle export matching each spoken line with timestamp~~ ✅ Fixed v1.3.0
+- [x] ~~Multiple voices per script (10–15 random voices)~~ ✅ Fixed v1.3.1 — stable voice_seed per profile
 - [ ] Progress bar per-line in Script Studio (currently shows at end)
-- [ ] SRT/subtitle export matching each spoken line with timestamp
 - [ ] User authentication + credit system (Phase 2 SaaS)
 - [ ] Cleaner non-technical UI for business owners (Phase 3)
 - [ ] Character avatars / photo assignment in Script Studio
 - [ ] Khmer tokenizer expansion (currently only 1 Khmer token `៛` in vocab)
+- [ ] Upload reference audio for existing profiles that have none (Narrator, Koda, Selena, VO)
 
 ---
 

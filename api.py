@@ -10,11 +10,13 @@ Endpoints:
   POST /api/generate-script         - multi-character script -> assembled WAV
   GET  /api/download/{filename}     - download generated file
   GET  /api/themes                  - list available gap themes
+  GET  /admin/restart               - restart the server process
 """
 import uuid
 import logging
 import sys
 import os
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -60,6 +62,32 @@ api.add_middleware(
 @api.get("/health")
 async def health():
     return {"status": "ok", "model_loaded": _demo is not None}
+
+
+@api.get("/admin/restart", response_class=None)
+async def admin_restart():
+    from fastapi.responses import HTMLResponse
+
+    def _do():
+        import time
+        time.sleep(0.8)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
+
+    threading.Thread(target=_do, daemon=True).start()
+    return HTMLResponse("""
+<html><head><title>Restarting VoxCPM</title></head><body style="font-family:sans-serif;padding:40px">
+<h2>♻️ Restarting VoxCPM…</h2>
+<p>The server is reloading. This takes about <strong>30–60 seconds</strong> (model must reload).</p>
+<p>This page will auto-refresh every 5 s until the app is back.</p>
+<script>
+  function tryReload() {
+    fetch('/health').then(r => r.ok ? location.replace('/') : setTimeout(tryReload, 5000))
+                   .catch(() => setTimeout(tryReload, 5000));
+  }
+  setTimeout(tryReload, 5000);
+</script>
+</body></html>
+""")
 
 
 class GenerateRequest(BaseModel):

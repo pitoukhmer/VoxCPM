@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoxCPM • Admin Control Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --bg-card: rgba(18, 22, 34, 0.85);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(99, 102, 241, 0.4);
+      
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #4f46e5;
+      --accent-secondary: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.12) 0%, transparent 45%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 30px 24px;
+      width: 100%;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .system-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-badge {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .stat-badge:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .device-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
+
+    .btn {
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.3);
+      border-color: rgba(16, 185, 129, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: rgba(244, 63, 94, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-link {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(99, 102, 241, 0.2));
+      color: #38bdf8;
+      border: 1px solid rgba(6, 182, 212, 0.5);
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+    }
+
+    .btn-link:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(99, 102, 241, 0.35));
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+    }
+
+    .master-bar {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .master-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .master-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+
+    .service-card.running::before {
+      background: linear-gradient(90deg, #10b981, #06b6d4);
+    }
+
+    .service-card.starting::before {
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+    }
+
+    .service-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-title-group h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .card-title-group p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-badge.running {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-badge.starting {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-badge.stopped {
+      background: rgba(107, 114, 128, 0.15);
+      color: #9ca3af;
+      border: 1px solid rgba(107, 114, 128, 0.3);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-badge.running .status-dot {
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .card-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-title {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-family: var(--font-main);
+    }
+
+    .meta-val {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .card-config {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .card-config label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-config input, .card-config select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-main);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      outline: none;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .console-section {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .console-tools {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .terminal-body {
+      background: #06070a;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      height: 320px;
+      overflow-y: auto;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #d1d5db;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e1b4b;
+      color: #e0e7ff;
+      border: 1px solid #6366f1;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <h1>VoxCPM Admin Control Hub</h1>
+          <p>Service lifecycle, port management & real-time telemetry</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-secondary" onclick="fetchStatus()">🔄 Refresh Status</button>
+        <button class="btn btn-primary" onclick="startAllServices()">▶ Start All Services</button>
+      </div>
+    </header>
+
+    <div class="system-strip">
+      <div class="stat-badge">
+        <span class="stat-label">Hardware Acceleration</span>
+        <span class="stat-value" id="stat-device"><span class="device-pill">Detecting...</span></span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-label">Admin Manager Port</span>
+        <span class="stat-value" style="color: #38bdf8;">8809 <span style="font-size: 11px; color: #9ca3af;">(Active)</span></span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-label">System Memory</span>
+        <span class="stat-value" id="stat-mem">-- / -- GB</span>
+      </div>
+      <div class="stat-badge">
+        <span class="stat-label">Active Services</span>
+        <span class="stat-value" id="stat-active-count">0 / 3</span>
+      </div>
+    </div>
+
+    <div class="master-bar">
+      <div class="master-title">
+        <span>⚙️</span> Quick Control Center
+      </div>
+      <div class="master-actions">
+        <a href="/start" class="btn btn-success">🚀 One-Click Start Backend & UI (8000)</a>
+        <button class="btn btn-danger" onclick="stopAllServices()">⏹ Stop All Services</button>
+      </div>
+    </div>
+
+    <div class="services-grid" id="services-grid">
+      <!-- Generated Dynamically -->
+    </div>
+
+    <div class="console-section">
+      <div class="console-header">
+        <div class="tab-group" id="log-tabs">
+          <button class="tab-btn active" onclick="switchLogTab('server')">Main Server (8000)</button>
+          <button class="tab-btn" onclick="switchLogTab('app')">Standalone Gradio (8808)</button>
+          <button class="tab-btn" onclick="switchLogTab('lora')">LoRA Studio (7861)</button>
+        </div>
+        <div class="console-tools">
+          <label style="font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; cursor: pointer;">
+            <input type="checkbox" id="autoscroll-chk" checked> Auto-scroll
+          </label>
+          <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 11px;" onclick="clearCurrentLogs()">Clear Console</button>
+        </div>
+      </div>
+      <div class="terminal-body" id="terminal-body">Connecting to logs...</div>
+    </div>
+  </div>
+
+  <div id="toast">Action submitted</div>
+
+  <script>
+    let currentLogTab = "server";
+    let isFetching = false;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    async function fetchStatus() {
+      if (isFetching) return;
+      isFetching = true;
+      try {
+        const res = await fetch("/api/status");
+        if (res.ok) {
+          const data = await res.json();
+          renderSystemStats(data.system, data.services);
+          renderServices(data.services);
+        }
+      } catch (err) {
+        console.error("Failed to fetch status:", err);
+      } finally {
+        isFetching = false;
+      }
+      fetchLogs(currentLogTab);
+    }
+
+    function renderSystemStats(sys, services) {
+      if (sys && sys.device_name) {
+        document.getElementById("stat-device").innerHTML = `<span class="device-pill">${sys.device_name}</span>`;
+      }
+      if (sys && typeof sys.system_memory_used_gb !== "undefined") {
+        document.getElementById("stat-mem").innerText = `${sys.system_memory_used_gb} / ${sys.system_memory_total_gb} GB (${sys.system_memory_percent}%)`;
+      }
+      if (services) {
+        const runningCount = services.filter(s => s.status === 'RUNNING' || s.status === 'STARTING').length;
+        document.getElementById("stat-active-count").innerText = `${runningCount} / ${services.length}`;
+      }
+    }
+
+    function renderServices(services) {
+      const grid = document.getElementById("services-grid");
+      if (!grid || !services) return;
+      grid.innerHTML = "";
+
+      services.forEach(s => {
+        const isRunning = s.status === "RUNNING";
+        const isStarting = s.status === "STARTING";
+
+        const card = document.createElement("div");
+        card.className = `service-card ${isRunning ? "running" : isStarting ? "starting" : ""}`;
+
+        const statusClass = isRunning ? "running" : isStarting ? "starting" : "stopped";
+        const statusLabel = isRunning ? "RUNNING" : isStarting ? "STARTING / LOADING..." : "STOPPED";
+
+        let configHtml = "";
+        if (s.id === "server") {
+          configHtml = `
+            <div class="card-config">
+              <label>Device:</label>
+              <select id="cfg-device-${s.id}" ${isRunning || isStarting ? 'disabled' : ''}>
+                <option value="auto" ${s.device === 'auto' ? 'selected' : ''}>Auto</option>
+                <option value="mps" ${s.device === 'mps' ? 'selected' : ''}>Apple Silicon (MPS)</option>
+                <option value="cuda" ${s.device === 'cuda' ? 'selected' : ''}>CUDA (NVIDIA)</option>
+                <option value="cpu" ${s.device === 'cpu' ? 'selected' : ''}>CPU Only</option>
+              </select>
+              <label style="margin-left: 6px;">Port:</label>
+              <input type="number" id="cfg-port-${s.id}" value="${s.port}" style="width: 70px;" ${isRunning || isStarting ? 'disabled' : ''}>
+            </div>
+          `;
+        }
+
+        let openActionHtml = "";
+        if (isRunning) {
+          openActionHtml = `
+            <a href="${s.url}" target="_blank" class="btn btn-link">🚀 Open App UI (${s.port})</a>
+            ${s.docs_url ? `<a href="${s.docs_url}" target="_blank" class="btn btn-secondary" style="font-size: 11px;">📖 API Docs</a>` : ''}
+          `;
+        } else if (isStarting) {
+          openActionHtml = `
+            <span style="font-size: 12px; color: #fbbf24; display: flex; align-items: center; gap: 6px;">
+              ⏳ Loading model weights (~15-30s)... check console below
+            </span>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="card-head">
+            <div class="card-title-group">
+              <h3>${s.name}</h3>
+              <p>${s.description}</p>
+            </div>
+            <div class="status-badge ${statusClass}">
+              <span class="status-dot"></span>
+              ${statusLabel}
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <div class="meta-item">
+              <span class="meta-title">Port / URL</span>
+              <span class="meta-val">http://localhost:${s.port}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-title">PID & Uptime</span>
+              <span class="meta-val">${s.pid ? `PID ${s.pid} • ${s.uptime_seconds}s` : 'Not running'}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-title">Memory</span>
+              <span class="meta-val">${s.memory_mb > 0 ? s.memory_mb + ' MB' : '--'}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-title">Port Reachable</span>
+              <span class="meta-val" style="color: ${s.port_ready ? '#34d399' : '#9ca3af'};">${s.port_ready ? 'YES (Ready)' : 'NO (Waiting)'}</span>
+            </div>
+          </div>
+
+          ${configHtml}
+
+          <div class="card-actions">
+            ${!isRunning && !isStarting ? `
+              <button class="btn btn-success" onclick="startService('${s.id}')">▶ Start</button>
+            ` : `
+              <button class="btn btn-danger" onclick="stopService('${s.id}')">⏹ Stop</button>
+              <button class="btn btn-secondary" onclick="restartService('${s.id}')">🔄 Restart</button>
+            `}
+            ${openActionHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function startService(id) {
+      showToast(`Starting ${id}...`);
+      let url = `/api/services/${id}/start`;
+      const devSelect = document.getElementById(`cfg-device-${id}`);
+      const portInput = document.getElementById(`cfg-port-${id}`);
+      let params = new URLSearchParams();
+      if (devSelect) params.append("device", devSelect.value);
+      if (portInput) params.append("port", portInput.value);
+      if (params.toString()) url += `?${params.toString()}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Error starting");
+        showToast(`✅ ${id} spawned, loading model...`);
+        switchLogTab(id);
+        fetchStatus();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function stopService(id) {
+      showToast(`Stopping ${id}...`);
+      try {
+        await fetch(`/api/services/${id}/stop`);
+        showToast(`🛑 ${id} stopped`);
+        fetchStatus();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function restartService(id) {
+      showToast(`Restarting ${id}...`);
+      try {
+        await fetch(`/api/services/${id}/restart`);
+        showToast(`🔄 ${id} restarting`);
+        fetchStatus();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function startAllServices() {
+      showToast("Starting all services...");
+      try {
+        await fetch("/api/start-all");
+        fetchStatus();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function stopAllServices() {
+      showToast("Stopping all services...");
+      try {
+        await fetch("/api/stop-all");
+        fetchStatus();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function switchLogTab(serviceId) {
+      currentLogTab = serviceId;
+      document.querySelectorAll("#log-tabs .tab-btn").forEach(btn => {
+        btn.classList.remove("active");
+        if (btn.innerText.toLowerCase().includes(serviceId)) {
+          btn.classList.add("active");
+        }
+      });
+      fetchLogs(serviceId);
+    }
+
+    async function fetchLogs(serviceId) {
+      try {
+        const res = await fetch(`/api/services/${serviceId}/logs?limit=300`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const term = document.getElementById("terminal-body");
+        if (!data.logs || data.logs.length === 0) {
+          term.innerText = `[${serviceId}] No active logs. Click "Start" to run this service and view real-time console output.`;
+        } else {
+          term.innerText = data.logs.join(String.fromCharCode(10));
+          if (document.getElementById("autoscroll-chk").checked) {
+            term.scrollTop = term.scrollHeight;
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function clearCurrentLogs() {
+      try {
+        await fetch(`/api/services/${currentLogTab}/logs/clear`);
+        document.getElementById("terminal-body").innerText = "";
+      } catch (e) {}
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("action") === "started") {
+      showToast("🚀 Main Server starting on port 8000!");
+    } else if (urlParams.get("action") === "restarted") {
+      showToast("🔄 Main Server restarted!");
+    }
+
+    fetchStatus();
+    setInterval(fetchStatus, 2000);
+  </script>
+</body>
+</html>

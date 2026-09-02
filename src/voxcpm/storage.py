@@ -2,8 +2,9 @@
 import json
 import uuid
 import shutil
+import random
 from pathlib import Path
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from typing import Optional, List
 
 _BASE = Path("data")
@@ -21,6 +22,7 @@ class VoiceProfile:
     cfg_value: float = 2.0
     inference_timesteps: int = 10
     has_reference_audio: bool = False
+    voice_seed: int = field(default_factory=lambda: random.randint(1, 2**31 - 1))
 
     @classmethod
     def create(cls, name: str, **kwargs) -> "VoiceProfile":
@@ -32,7 +34,11 @@ class VoiceProfile:
     @classmethod
     def from_dict(cls, d: dict) -> "VoiceProfile":
         valid = {k for k in cls.__dataclass_fields__}
-        return cls(**{k: v for k, v in d.items() if k in valid})
+        filtered = {k: v for k, v in d.items() if k in valid}
+        # Backward compat: derive a stable seed from the UUID for profiles saved before this field
+        if "voice_seed" not in filtered and "id" in d:
+            filtered["voice_seed"] = int(d["id"].replace("-", ""), 16) % (2**31 - 1) or 1
+        return cls(**filtered)
 
     def display_name(self) -> str:
         return f"{self.name} [{self.id[:8]}]"

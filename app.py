@@ -16,7 +16,8 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 import voxcpm
 from voxcpm.model.utils import resolve_runtime_device
 from voxcpm.storage import VoiceProfile, get_profile_store
-from voxcpm.script_parser import parse_script, get_characters, THEMES
+from voxcpm.project_store import Project, get_project_store
+from voxcpm.script_parser import parse_script, get_characters, is_timestamped, THEMES
 import zipfile
 from voxcpm.audio_assembler import assemble, assemble_with_timings, generate_srt, save_wav as save_wav_file
 
@@ -641,6 +642,26 @@ def create_demo_interface(demo: VoxCPMDemo):
             "</div>"
         )
 
+        # ── Persistent project bar ────────────────────────────────────────
+        def _proj_choices():
+            return ["(No project — global mode)"] + get_project_store().display_names()
+
+        with gr.Row(equal_height=True):
+            proj_select = gr.Dropdown(
+                choices=_proj_choices(),
+                value="(No project — global mode)",
+                label="📁 Active Project",
+                scale=3,
+                interactive=True,
+            )
+            proj_info = gr.Textbox(
+                value="Select or create a project to enable cast auto-save and script drafts.",
+                label="Project Info",
+                interactive=False,
+                scale=5,
+                max_lines=1,
+            )
+
         with gr.Tabs():
 
             # ─────────────────────────────────────────────────────────────
@@ -1164,7 +1185,21 @@ def create_demo_interface(demo: VoxCPMDemo):
                     "## 📽️ Script Studio — Multi-Character Voice Generation\n\n"
                     "Write your script with `[CharacterName]` tags. Each character is assigned a voice "
                     "from your **Voice Library**. Untagged lines are treated as *Narrator*.\n\n"
-                    "**Script format:**\n"
+                    "---\n"
+                    "### ✅ Required steps before clicking Generate\n\n"
+                    "**1. 🎭 Create voice profiles** in the Voice Library tab\n"
+                    "— Upload a reference audio clip (3–10 sec, clear speech) for each character\n"
+                    "— `🎙️ voice clone` = consistent cloned voice · `⚠️ zero-shot` = seed-stable but less precise\n\n"
+                    "**2. 📝 Paste your script** using `[CharacterName]` tags — one spoken line per row\n"
+                    "— Scene breaks: `# Scene 1: Title` · Untagged lines → Narrator automatically\n\n"
+                    "**3. 🔍 Click Parse Script** — wait for the character list to appear below the button\n\n"
+                    "**4. 🗣️ Assign a Voice Profile** to each detected character in the dropdowns\n"
+                    "— `(No voice — use default)` = random uncontrolled voice · avoid for consistent results\n\n"
+                    "**5. 🎬 Select Story Theme** — controls silence gaps between lines\n"
+                    "— `children` gentle · `drama` long pauses · `action` fast · `commercial` tight\n\n"
+                    "**6. ✅ Click Generate Full Script Audio**\n\n"
+                    "---\n"
+                    "**Script format example:**\n"
                     "```\n"
                     "# Scene 1: The Kitchen\n"
                     "[Narrator] Selena smiled warmly, placing her backpack on the desk.\n"
@@ -1199,6 +1234,23 @@ def create_demo_interface(demo: VoxCPMDemo):
                             label="Detected Characters", interactive=False, max_lines=3
                         )
 
+                        # Script draft controls (active when a project is selected)
+                        with gr.Accordion("💾 Script Drafts (requires active project)", open=False):
+                            studio_draft_name = gr.Textbox(
+                                label="Draft name",
+                                placeholder="e.g. Scene 1, Final v2, Khmer edit…",
+                                max_lines=1,
+                            )
+                            with gr.Row():
+                                studio_save_draft_btn = gr.Button("💾 Save Draft", variant="secondary", scale=1)
+                                studio_draft_choices = gr.Dropdown(
+                                    choices=[], label="Load saved draft", scale=2
+                                )
+                                studio_load_draft_btn = gr.Button("📂 Load", variant="secondary", scale=1)
+                            studio_draft_status = gr.Textbox(
+                                label="Draft status", interactive=False, max_lines=1
+                            )
+
                     with gr.Column(scale=1):
                         gr.Markdown(
                             "### 🎭 Assign Voices to Characters\n"
@@ -1226,12 +1278,18 @@ def create_demo_interface(demo: VoxCPMDemo):
                             char_labels.append(_lbl)
                             char_profiles.append(_prof)
 
-                        studio_generate_btn = gr.Button(
-                            "🎬 Generate Full Script Audio", variant="primary", size="lg"
-                        )
+                        with gr.Row():
+                            studio_generate_btn = gr.Button(
+                                "🎬 Generate Full Script Audio", variant="primary", size="lg", scale=4
+                            )
+                            studio_restore_btn = gr.Button(
+                                "↩ Restore Last Script", variant="secondary", size="lg", scale=1
+                            )
+                        studio_progress_bar = gr.HTML(value="", visible=False)
                         studio_progress = gr.Textbox(
                             label="Generation Log", interactive=False, lines=6
                         )
+                        studio_wave_placeholder = gr.HTML(value="", visible=False)
                         studio_output = gr.Audio(label="🔊 Assembled Audio", interactive=False)
                         studio_download_info = gr.Textbox(
                             label="Saved to", interactive=False, max_lines=1
@@ -1249,32 +1307,106 @@ def create_demo_interface(demo: VoxCPMDemo):
                             )
 
                 # Script Studio — helpers & wiring
-                def _studio_parse(script_text, theme):
+                def _studio_parse(script_text, theme, proj_display):
                     if not (script_text or "").strip():
                         status = "❌ Please enter a script first."
                         return [""] * _NUM_SLOTS + [gr.update(choices=["(No voice — use default)"], value="(No voice — use default)")] * _NUM_SLOTS + [status]
 
                     lines = parse_script(script_text, theme=theme)
                     chars = get_characters(lines)
-                    store = get_profile_store()
-                    profile_choices = ["(No voice — use default)"] + store.display_names()
+                    pstore = get_profile_store()
+                    proj_store = get_project_store()
+                    profile_choices = ["(No voice — use default)"] + pstore.display_names()
+
+                    # Load cast from active project
+                    cast = {}
+                    if proj_display and "No project" not in proj_display:
+                        proj = proj_store.find_by_display(proj_display)
+                        if proj:
+                            cast = proj.cast
 
                     labels = [""] * _NUM_SLOTS
                     for i, c in enumerate(chars[:_NUM_SLOTS]):
                         labels[i] = c
 
+                    ts_mode = is_timestamped(lines)
                     status = f"✅ Found {len(chars)} character(s): {', '.join(chars[:_NUM_SLOTS])}"
+                    if ts_mode:
+                        status += " · ⏱️ Timestamped script detected — gap timing from timestamps"
                     if len(chars) > _NUM_SLOTS:
                         status += f" (+{len(chars) - _NUM_SLOTS} more — only first {_NUM_SLOTS} shown)"
+                    if cast:
+                        matched = [c for c in chars[:_NUM_SLOTS] if c in cast]
+                        if matched:
+                            status += f" · cast loaded: {', '.join(matched)}"
 
                     label_updates = list(labels)
-                    profile_updates = [
-                        gr.update(choices=profile_choices, value="(No voice — use default)")
-                        for _ in range(_NUM_SLOTS)
-                    ]
+                    profile_updates = []
+                    for char in labels:
+                        if char and char in cast:
+                            p = pstore.load(cast[char])
+                            if p and p.display_name() in profile_choices:
+                                profile_updates.append(gr.update(choices=profile_choices, value=p.display_name()))
+                                continue
+                        profile_updates.append(gr.update(choices=profile_choices, value="(No voice — use default)"))
                     return label_updates + profile_updates + [status]
 
-                def _studio_generate(script_text, theme, *slot_values, progress=gr.Progress()):
+                def _bar_html(current, total):
+                    pct = int(current / total * 100) if total else 0
+                    color = "#22c55e" if current >= total else "#6366f1"
+                    return (
+                        f'<div style="margin:4px 0 8px 0">'
+                        f'<div style="display:flex;justify-content:space-between;'
+                        f'font-size:13px;font-weight:600;margin-bottom:5px">'
+                        f'<span>Line {current} of {total}</span>'
+                        f'<span style="color:{color}">{pct}%</span></div>'
+                        f'<div style="background:#e5e7eb;border-radius:8px;height:14px;overflow:hidden">'
+                        f'<div style="background:{color};height:100%;width:{pct}%;'
+                        f'transition:width 0.35s ease;border-radius:8px"></div>'
+                        f'</div></div>'
+                    )
+
+                # Wave animation uses transform:scaleY (GPU-composited, zero JS-thread cost).
+                # Height-based @keyframes trigger continuous browser layout (reflow) on the
+                # main JS thread — 24 elements × 60fps = ~1440 reflows/sec, which freezes
+                # Chrome and shows the "Page Unresponsive" dialog during long generation runs.
+                _WAVE_HTML = (
+                    '<div style="background:var(--background-fill-secondary,#f5f5ff);'
+                    'border:1px solid var(--border-color-primary,#ddd);border-radius:8px;'
+                    'padding:14px 16px;margin:2px 0 6px 0">'
+                    '<div style="font-size:12px;font-weight:600;color:#6366f1;margin-bottom:10px">'
+                    '🎙️ Generating audio…</div>'
+                    '<div style="display:flex;align-items:flex-end;gap:4px;height:44px;overflow:hidden">'
+                    + "".join(
+                        f'<div style="width:5px;background:#6366f1;border-radius:3px 3px 0 0;'
+                        f'height:40px;transform-origin:bottom;will-change:transform;'
+                        f'animation:vxw 1.1s ease-in-out {i*0.07:.2f}s infinite alternate"></div>'
+                        for i in range(16)
+                    )
+                    + '</div>'
+                    '<style>@keyframes vxw{from{transform:scaleY(0.2)}to{transform:scaleY(1.0)}}</style>'
+                    '</div>'
+                )
+
+                _AUTOSAVE_KEY = "__autosave__"
+                _GLOBAL_AUTOSAVE = Path("data/outputs/.autosave_script.txt")
+
+                def _studio_restore(proj_display):
+                    """Load the auto-saved script from the last generation."""
+                    pstore = get_project_store()
+                    if proj_display and "No project" not in proj_display:
+                        proj = pstore.find_by_display(proj_display)
+                        if proj:
+                            content = pstore.load_draft(proj.id, _AUTOSAVE_KEY)
+                            if content:
+                                return content, "✅ Last script restored from project auto-save."
+                    if _GLOBAL_AUTOSAVE.exists():
+                        return _GLOBAL_AUTOSAVE.read_text(encoding="utf-8"), "✅ Last script restored (global auto-save)."
+                    return gr.update(), "❌ No auto-saved script found."
+
+                def _studio_generate(proj_display, script_text, theme, *slot_values):
+                    """Streaming generator — yields a log update after every line so the
+                    SSE connection stays alive during long Khmer generation runs."""
                     if not (script_text or "").strip():
                         raise gr.Error("Please enter a script.")
 
@@ -1282,6 +1414,7 @@ def create_demo_interface(demo: VoxCPMDemo):
                     profiles_selected = list(slot_values[_NUM_SLOTS:_NUM_SLOTS * 2])
 
                     store = get_profile_store()
+                    pstore = get_project_store()
                     char_profile_map = {}
                     for label, prof_display in zip(labels, profiles_selected):
                         if label and prof_display and prof_display != "(No voice — use default)":
@@ -1289,105 +1422,439 @@ def create_demo_interface(demo: VoxCPMDemo):
                             if profile:
                                 char_profile_map[label] = profile
 
+                    # Route output to project folder if a project is active
+                    active_proj = None
+                    if proj_display and "No project" not in proj_display:
+                        active_proj = pstore.find_by_display(proj_display)
+                    out_dir = pstore.outputs_dir(active_proj.id) if active_proj else Path("data/outputs")
+                    out_dir.mkdir(parents=True, exist_ok=True)
+
                     lines = parse_script(script_text, theme=theme)
                     if not lines:
                         raise gr.Error("No dialogue lines found in script.")
 
-                    out_dir = Path("data/outputs")
-                    out_dir.mkdir(parents=True, exist_ok=True)
+                    # ── Auto-save BEFORE generation starts ────────────────────────────
+                    # Protects against data loss if user refreshes mid-run
+                    try:
+                        if active_proj:
+                            pstore.save_draft(active_proj.id, _AUTOSAVE_KEY, script_text)
+                            # Snapshot current cast assignment too
+                            for char, profile in char_profile_map.items():
+                                active_proj.cast[char] = profile.id
+                            pstore.save(active_proj)
+                        _GLOBAL_AUTOSAVE.parent.mkdir(parents=True, exist_ok=True)
+                        _GLOBAL_AUTOSAVE.write_text(script_text, encoding="utf-8")
+                    except Exception:
+                        pass
+
                     run_id = str(_uuid.uuid4())[:8]
                     clips_dir = out_dir / f"clips_{run_id}"
                     clips_dir.mkdir(exist_ok=True)
 
+                    # Pre-generation voice source check
+                    pre_log = []
+                    for char, p in char_profile_map.items():
+                        if p.has_reference_audio and store.audio_path(p.id):
+                            pre_log.append(f"🎙️ {char} → voice clone (ref audio)")
+                        else:
+                            pre_log.append(f"⚠️ {char} → zero-shot (seed={p.voice_seed})")
+                    parsed_chars = {ln.character for ln in lines}
+                    for c in sorted(parsed_chars - set(char_profile_map.keys())):
+                        pre_log.append(f"❌ {c} → no profile — random voice")
+                    pre_log.append(f"⏳ Generating {len(lines)} lines — log updates after each line")
+                    pre_log.append("─" * 44)
+
                     clips = []
                     clip_paths = []
-                    log_lines = []
+                    log_lines = list(pre_log)
                     sr = 22050
 
-                    for i, line in enumerate(lines):
-                        progress(i / len(lines), desc=f"[{line.character}] line {i + 1}/{len(lines)}")
-                        profile = char_profile_map.get(line.character)
-                        ctrl = profile.control_instruction if profile else ""
-                        ref_audio = store.audio_path(profile.id) if (profile and profile.has_reference_audio) else None
-                        try:
-                            sr, wav, seed = demo.generate_tts_audio(
-                                text_input=line.text,
-                                control_instruction=ctrl,
-                                reference_wav_path_input=ref_audio,
-                                cfg_value_input=profile.cfg_value if profile else 2.0,
-                                inference_timesteps=int(profile.inference_timesteps if profile else 10),
+                    try:
+                        # Yield initial status so the UI shows immediately
+                        yield (
+                            gr.update(value=_bar_html(0, len(lines)), visible=True),
+                            "\n".join(log_lines),
+                            gr.update(value=_WAVE_HTML, visible=True),
+                            gr.update(), gr.update(), gr.update(), gr.update(),
+                        )
+
+                        for i, line in enumerate(lines):
+                            profile = char_profile_map.get(line.character)
+                            ctrl = profile.control_instruction if profile else ""
+                            ref_audio = store.audio_path(profile.id) if (profile and profile.has_reference_audio) else None
+                            char_seed = profile.voice_seed if profile else None
+                            try:
+                                sr, wav, _ = demo.generate_tts_audio(
+                                    text_input=line.text,
+                                    control_instruction=ctrl,
+                                    reference_wav_path_input=ref_audio,
+                                    cfg_value_input=profile.cfg_value if profile else 2.0,
+                                    inference_timesteps=int(profile.inference_timesteps if profile else 10),
+                                    seed=char_seed,
+                                )
+                                safe_char = re.sub(r"[^\w]", "_", line.character)
+                                clip_path = clips_dir / f"{i + 1:03d}_{safe_char}.wav"
+                                save_wav_file(wav, sr, str(clip_path))
+                                clip_paths.append((clip_path, line.character, line.text))
+                                clips.append((wav, line.gap_after))
+                                log_lines.append(f"✅ [{line.character}] {line.text[:50]}…")
+                            except Exception as e:
+                                log_lines.append(f"❌ [{line.character}] {str(e)[:60]}")
+                                clips.append((np.zeros(int(0.5 * sr), dtype=np.float32), line.gap_after))
+                                clip_paths.append((None, line.character, line.text))
+
+                            # Yield after EVERY line — keeps SSE connection alive during long runs
+                            done = i + 1
+                            running = f"[{done}/{len(lines)}] {line.character}: {line.text[:40]}…"
+                            yield (
+                                gr.update(value=_bar_html(done, len(lines))),
+                                "\n".join(log_lines[-20:]) + f"\n\n⏳ {running}",
+                                gr.update(),
+                                gr.update(), gr.update(), gr.update(), gr.update(),
                             )
-                            # save individual clip
-                            safe_char = re.sub(r"[^\w]", "_", line.character)
-                            clip_path = clips_dir / f"{i + 1:03d}_{safe_char}.wav"
-                            save_wav_file(wav, sr, str(clip_path))
-                            clip_paths.append((clip_path, line.character, line.text))
-                            clips.append((wav, line.gap_after))
-                            log_lines.append(f"✅ [{line.character}] {line.text[:55]}...")
-                        except Exception as e:
-                            log_lines.append(f"❌ [{line.character}] Error: {e}")
-                            clips.append((np.zeros(int(0.5 * sr), dtype=np.float32), line.gap_after))
-                            clip_paths.append((None, line.character, line.text))
 
-                    progress(1.0, desc="Assembling · building ZIP · generating SRT...")
+                        log_lines.append("─" * 44)
+                        log_lines.append("⏳ Assembling audio…")
+                        yield (
+                            gr.update(value=_bar_html(len(lines), len(lines))),
+                            "\n".join(log_lines[-25:]),
+                            gr.update(),
+                            gr.update(), gr.update(), gr.update(), gr.update(),
+                        )
 
-                    # assemble with timings for SRT
-                    assembled, timings = assemble_with_timings(clips, sr)
-                    assembled_path = out_dir / f"assembled_{run_id}.wav"
-                    save_wav_file(assembled, sr, str(assembled_path))
+                        # Assemble with timings for SRT
+                        assembled, timings = assemble_with_timings(clips, sr)
+                        assembled_path = out_dir / f"assembled_{run_id}.wav"
+                        save_wav_file(assembled, sr, str(assembled_path))
+                        duration = len(assembled) / sr
+                        log_lines.append(f"✅ Assembled {duration:.1f}s of audio")
 
-                    # generate SRT — only for lines that succeeded (have a clip path)
-                    srt_chars, srt_texts, srt_times = [], [], []
-                    timing_idx = 0
-                    for (cp, char, text), timing in zip(clip_paths, timings):
-                        if cp is not None:
-                            srt_chars.append(char)
-                            srt_texts.append(text)
-                            srt_times.append(timing)
-                    srt_content = generate_srt(srt_chars, srt_texts, srt_times)
-                    srt_path = out_dir / f"subtitles_{run_id}.srt"
-                    srt_path.write_text(srt_content, encoding="utf-8")
+                        log_lines.append("⏳ Generating SRT subtitles…")
+                        yield (
+                            gr.update(),
+                            "\n".join(log_lines[-25:]),
+                            gr.update(),
+                            gr.update(), gr.update(), gr.update(), gr.update(),
+                        )
 
-                    # build ZIP
-                    zip_path = out_dir / f"script_{run_id}.zip"
-                    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-                        zf.write(assembled_path, "assembled.wav")
-                        zf.write(srt_path, "subtitles.srt")
-                        for cp, char, _ in clip_paths:
-                            if cp and cp.exists():
-                                zf.write(cp, f"clips/{cp.name}")
+                        # SRT — only for successful lines
+                        srt_chars, srt_texts, srt_times = [], [], []
+                        for (cp, char, text), timing in zip(clip_paths, timings):
+                            if cp is not None:
+                                srt_chars.append(char)
+                                srt_texts.append(text)
+                                srt_times.append(timing)
+                        srt_content = generate_srt(srt_chars, srt_texts, srt_times)
+                        srt_path = out_dir / f"subtitles_{run_id}.srt"
+                        srt_path.write_text(srt_content, encoding="utf-8")
+                        log_lines.append("✅ SRT subtitles written")
 
-                    duration = len(assembled) / sr
-                    log_text = "\n".join(log_lines[-20:])
-                    log_text += f"\n\n⏱️ {duration:.1f}s total · {len(lines)} lines · ZIP + SRT ready"
+                        log_lines.append("⏳ Building ZIP archive…")
+                        yield (
+                            gr.update(),
+                            "\n".join(log_lines[-25:]),
+                            gr.update(),
+                            gr.update(), gr.update(), gr.update(), gr.update(),
+                        )
 
-                    return (
-                        log_text,
-                        (sr, assembled),
-                        str(assembled_path),
-                        gr.update(value=str(zip_path), visible=True),
-                        gr.update(value=str(srt_path), visible=True),
-                    )
+                        # Build ZIP — ZIP_STORED for WAV (raw PCM is incompressible; DEFLATE
+                        # would burn 60-120s of CPU with near-zero size reduction)
+                        zip_path = out_dir / f"script_{run_id}.zip"
+                        with zipfile.ZipFile(zip_path, "w") as zf:
+                            zf.write(assembled_path, "assembled.wav", compress_type=zipfile.ZIP_STORED)
+                            zf.write(srt_path, "subtitles.srt", compress_type=zipfile.ZIP_DEFLATED)
+                            for cp, char, _ in clip_paths:
+                                if cp and cp.exists():
+                                    zf.write(cp, f"clips/{cp.name}", compress_type=zipfile.ZIP_STORED)
+                        log_lines.append("✅ ZIP archive ready")
 
-                # Wire parse
+                        # Final cast save to project
+                        if active_proj:
+                            for char, profile in char_profile_map.items():
+                                active_proj.cast[char] = profile.id
+                            pstore.save(active_proj)
+
+                        ok = sum(1 for cp, _, _ in clip_paths if cp)
+                        proj_label = f" · project: {active_proj.name}" if active_proj else ""
+                        final_log = "\n".join(log_lines[-25:])
+                        final_log += f"\n\n✅ Done · {ok}/{len(lines)} lines · {duration:.1f}s · ZIP + SRT ready{proj_label}"
+
+                        yield (
+                            gr.update(value=_bar_html(len(lines), len(lines))),
+                            final_log,
+                            gr.update(visible=False),
+                            gr.update(value=str(assembled_path)),
+                            str(assembled_path),
+                            gr.update(value=str(zip_path), visible=True),
+                            gr.update(value=str(srt_path), visible=True),
+                        )
+
+                    except gr.Error:
+                        raise
+                    except Exception as e:
+                        logger.exception("Studio generation failed")
+                        err_msg = f"❌ Error: {e}\n\nYour script was auto-saved. Click ↩ Restore Last Script to get it back."
+                        yield (
+                            gr.update(value="", visible=False),
+                            err_msg,
+                            gr.update(visible=False),
+                            gr.update(), gr.update(),
+                            gr.update(visible=False),
+                            gr.update(visible=False),
+                        )
+
+                # Wire parse (now receives proj_select so it can load cast)
                 parse_outputs = char_labels + char_profiles + [studio_parse_status]
                 studio_parse_btn.click(
                     fn=_studio_parse,
-                    inputs=[studio_script, studio_theme],
+                    inputs=[studio_script, studio_theme, proj_select],
                     outputs=parse_outputs,
                     show_progress=True,
                 )
 
-                # Wire generate
-                generate_inputs = [studio_script, studio_theme] + char_labels + char_profiles
+                # Wire generate — show_progress="hidden" because we stream our own log
+                generate_inputs = [proj_select, studio_script, studio_theme] + char_labels + char_profiles
                 studio_generate_btn.click(
                     fn=_studio_generate,
                     inputs=generate_inputs,
-                    outputs=[studio_progress, studio_output, studio_download_info, studio_zip_file, studio_srt_file],
-                    show_progress=True,
+                    outputs=[studio_progress_bar, studio_progress, studio_wave_placeholder, studio_output, studio_download_info, studio_zip_file, studio_srt_file],
+                    show_progress="hidden",
+                    concurrency_limit=1,
+                ).then(
+                    # Re-enable generate button AND clear the loading state on all 7 generator
+                    # output components. Without this, Gradio's JS leaves them stuck in a
+                    # "pending" state if the SSE connection was silent during ZIP/assembly.
+                    fn=lambda: (
+                        gr.update(interactive=True),
+                        gr.update(), gr.update(), gr.update(),
+                        gr.update(), gr.update(), gr.update(), gr.update(),
+                    ),
+                    inputs=[],
+                    outputs=[
+                        studio_generate_btn,
+                        studio_progress_bar, studio_progress, studio_wave_placeholder,
+                        studio_output, studio_download_info, studio_zip_file, studio_srt_file,
+                    ],
+                    show_progress="hidden",
                 )
 
+                # Wire restore button
+                studio_restore_btn.click(
+                    fn=_studio_restore,
+                    inputs=[proj_select],
+                    outputs=[studio_script, studio_parse_status],
+                    show_progress=False,
+                )
+
+                # Wire draft save
+                def _studio_save_draft(proj_display, draft_name, content):
+                    pstore = get_project_store()
+                    proj = pstore.find_by_display(proj_display) if proj_display and "No project" not in proj_display else None
+                    if not proj:
+                        return "❌ Select an active project first.", gr.update()
+                    if not (draft_name or "").strip():
+                        return "❌ Enter a draft name.", gr.update()
+                    saved = pstore.save_draft(proj.id, draft_name.strip(), content or "")
+                    choices = pstore.list_drafts(proj.id)
+                    return f"✅ Saved draft: {saved}", gr.update(choices=choices, value=saved)
+
+                studio_save_draft_btn.click(
+                    fn=_studio_save_draft,
+                    inputs=[proj_select, studio_draft_name, studio_script],
+                    outputs=[studio_draft_status, studio_draft_choices],
+                )
+
+                # Wire draft load
+                def _studio_load_draft(proj_display, draft_name):
+                    pstore = get_project_store()
+                    proj = pstore.find_by_display(proj_display) if proj_display and "No project" not in proj_display else None
+                    if not proj or not draft_name:
+                        return gr.update(), "❌ Select a project and a draft first."
+                    content = pstore.load_draft(proj.id, draft_name)
+                    if content is None:
+                        return gr.update(), f"❌ Draft not found: {draft_name}"
+                    return gr.update(value=content), f"✅ Loaded: {draft_name}"
+
+                studio_load_draft_btn.click(
+                    fn=_studio_load_draft,
+                    inputs=[proj_select, studio_draft_choices],
+                    outputs=[studio_script, studio_draft_status],
+                )
+
+            # ─────────────────────────────────────────────────────────────
+            # Tab 4: Projects
+            # ─────────────────────────────────────────────────────────────
+            with gr.Tab("📁 Projects"):
+                gr.Markdown(
+                    "## 📁 Projects — Organize Your Films & Channels\n\n"
+                    "Each project saves its own **cast** (which voice plays which character) and **script drafts**. "
+                    "Switch between projects using the **Active Project** dropdown above the tabs — the cast loads automatically."
+                )
+
+                with gr.Row():
+                    with gr.Column(scale=1):
+                        gr.Markdown("### ＋ Create New Project")
+                        proj_new_name = gr.Textbox(label="Project name", placeholder="e.g. Koda Book 001 — Khmer", max_lines=1)
+                        proj_new_desc = gr.Textbox(label="Description (optional)", placeholder="Film, channel, client…", max_lines=2)
+                        proj_new_theme = gr.Dropdown(choices=THEMES, value="default", label="Default story theme")
+                        proj_create_btn = gr.Button("＋ Create Project", variant="primary")
+                        proj_create_status = gr.Textbox(label="Status", interactive=False, max_lines=1)
+
+                    with gr.Column(scale=2):
+                        gr.Markdown("### 📋 All Projects")
+                        proj_list_display = gr.Dataframe(
+                            headers=["Project Name", "ID", "Theme", "Characters in Cast", "Script Drafts", "Created"],
+                            datatype=["str", "str", "str", "number", "number", "str"],
+                            interactive=False,
+                            wrap=True,
+                        )
+                        proj_refresh_btn = gr.Button("🔄 Refresh List", variant="secondary")
+
+                with gr.Row():
+                    proj_delete_input = gr.Textbox(
+                        label="Project name or ID to delete",
+                        placeholder="Enter exact project name or ID (first 8 chars)",
+                        max_lines=1,
+                        scale=3,
+                    )
+                    proj_delete_btn = gr.Button("🗑️ Delete Project", variant="stop", scale=1)
+                proj_delete_status = gr.Textbox(label="Delete status", interactive=False, max_lines=1)
+
+                # ── Projects tab helpers ──────────────────────────────────
+                def _load_proj_list():
+                    pstore = get_project_store()
+                    rows = []
+                    for p in pstore.list_all():
+                        drafts = len(pstore.list_drafts(p.id))
+                        rows.append([p.name, p.id[:8], p.theme, len(p.cast), drafts, p.created_at])
+                    return rows or [["No projects yet", "", "", 0, 0, ""]]
+
+                def _create_project(name, desc, theme):
+                    if not (name or "").strip():
+                        return "❌ Enter a project name.", gr.update(), _load_proj_list()
+                    pstore = get_project_store()
+                    proj = Project.create(name=name.strip(), description=(desc or "").strip(), theme=theme or "default")
+                    pstore.save(proj)
+                    choices = ["(No project — global mode)"] + pstore.display_names()
+                    return (
+                        f"✅ Created: {proj.name} [{proj.id[:8]}]",
+                        gr.update(choices=choices, value=proj.display_name()),
+                        _load_proj_list(),
+                    )
+
+                def _delete_project(query):
+                    query = (query or "").strip()
+                    if not query:
+                        return "❌ Enter a project name or ID first.", gr.update(), _load_proj_list()
+                    pstore = get_project_store()
+                    for p in pstore.list_all():
+                        if p.id == query or p.id[:8] == query or p.name.lower() == query.lower():
+                            pstore.delete(p.id)
+                            choices = ["(No project — global mode)"] + pstore.display_names()
+                            return (
+                                f"✅ Deleted: {p.name}",
+                                gr.update(choices=choices, value="(No project — global mode)"),
+                                _load_proj_list(),
+                            )
+                    return f"❌ Not found: '{query}'", gr.update(), _load_proj_list()
+
+                proj_create_btn.click(
+                    fn=_create_project,
+                    inputs=[proj_new_name, proj_new_desc, proj_new_theme],
+                    outputs=[proj_create_status, proj_select, proj_list_display],
+                )
+                proj_refresh_btn.click(fn=_load_proj_list, outputs=[proj_list_display])
+                proj_delete_btn.click(
+                    fn=_delete_project,
+                    inputs=[proj_delete_input],
+                    outputs=[proj_delete_status, proj_select, proj_list_display],
+                )
+
+        # ── Wire project selection (after all tabs — all components now defined) ──
+        def _on_proj_change(proj_display, *current_char_labels):
+            pstore = get_project_store()
+            profile_store = get_profile_store()
+            no_proj = not proj_display or "No project" in proj_display
+
+            if no_proj:
+                info = "No active project — voice assignments will not be saved automatically."
+                profile_choices = ["(No voice — use default)"] + profile_store.display_names()
+                return [info, "default", gr.update(choices=[])] + [gr.update(choices=profile_choices)] * _NUM_SLOTS
+
+            proj = pstore.find_by_display(proj_display)
+            if not proj:
+                return ["❌ Project not found.", "default", gr.update(choices=[])] + [gr.update()] * _NUM_SLOTS
+
+            cast_count = len(proj.cast)
+            drafts = pstore.list_drafts(proj.id)
+            info = f"📁 {proj.name} · {cast_count} character(s) in cast · {len(drafts)} draft(s) · theme: {proj.theme}"
+
+            profile_choices = ["(No voice — use default)"] + profile_store.display_names()
+            profile_updates = []
+            for char_name in current_char_labels:
+                if char_name and char_name in proj.cast:
+                    p = profile_store.load(proj.cast[char_name])
+                    if p and p.display_name() in profile_choices:
+                        profile_updates.append(gr.update(choices=profile_choices, value=p.display_name()))
+                        continue
+                profile_updates.append(gr.update(choices=profile_choices))
+
+            return [info, proj.theme, gr.update(choices=drafts)] + profile_updates
+
+        proj_select.change(
+            fn=_on_proj_change,
+            inputs=[proj_select] + char_labels,
+            outputs=[proj_info, studio_theme, studio_draft_choices] + char_profiles,
+        )
+
     return interface
+
+
+def _start_admin_server(admin_port: int = 8809) -> None:
+    """Tiny HTTP server on a separate port for admin ops (restart)."""
+    import http.server
+    import threading
+    import os
+    import sys
+
+    class _Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/restart":
+                html = b"""<html><head><title>Restarting VoxCPM</title></head>
+<body style="font-family:sans-serif;padding:40px">
+<h2>\xe2\x99\xbb\xef\xb8\x8f Restarting VoxCPM\xe2\x80\xa6</h2>
+<p>The server is reloading. Takes ~30-60 s (model must reload).</p>
+<p>This page will auto-refresh until the app is back on port 8808.</p>
+<script>
+  function ping(){fetch('http://'+location.hostname+':8808/')
+    .then(r=>r.ok?location.replace('http://'+location.hostname+':8808/'):setTimeout(ping,5000))
+    .catch(()=>setTimeout(ping,5000));}
+  setTimeout(ping,8000);
+</script></body></html>"""
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(html)
+
+                def _do():
+                    import time
+                    time.sleep(0.8)
+                    os.execv(sys.executable, [sys.executable] + sys.argv)
+
+                threading.Thread(target=_do, daemon=True).start()
+            else:
+                self.send_response(404)
+                self.end_headers()
+
+        def log_message(self, *_):
+            pass
+
+    try:
+        server = http.server.HTTPServer(("0.0.0.0", admin_port), _Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        print(f"   🔧 Admin:  http://localhost:{admin_port}/restart")
+    except OSError:
+        pass
 
 
 def run_demo(
@@ -1397,13 +1864,15 @@ def run_demo(
     model_id: str = "openbmb/VoxCPM2",
     device: str = "auto",
 ):
+    _start_admin_server(admin_port=8809)
     demo = VoxCPMDemo(model_id=model_id, device=device)
     interface = create_demo_interface(demo)
-    interface.queue(max_size=10, default_concurrency_limit=1).launch(
+    interface.queue(max_size=10, default_concurrency_limit=2, status_update_rate=2).launch(
         server_name=server_name,
         server_port=server_port,
         show_error=show_error,
         i18n=I18N,
+        allowed_paths=[str(Path("data").resolve())],
     )
 
 
@@ -1438,4 +1907,3 @@ if __name__ == "__main__":
         server_port=args.port,
         device=args.device,
     )
-import time; time.sleep(86400)
