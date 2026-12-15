@@ -1,5 +1,6 @@
 # some functions are copied from https://github.com/FunAudioLLM/CosyVoice/blob/main/cosyvoice/utils/frontend_utils.py
 import re
+from typing import List
 import regex
 import inflect
 from wetext import Normalizer
@@ -57,6 +58,66 @@ def spell_out_number(text: str, inflect_parser):
     return "".join(new_text)
 
 
+def _split_khmer_unbroken(text: str, target_len: int = 45) -> List[str]:
+    """Split unbroken Khmer text at safe syllable cluster/consonant boundaries."""
+    if len(text) <= target_len + 10:
+        return [text]
+    chunks = []
+    start = 0
+    while start < len(text):
+        if len(text) - start <= target_len + 15:
+            chunks.append(text[start:].strip())
+            break
+        split_idx = start + target_len
+        idx = split_idx
+        while idx < min(len(text), start + target_len + 20):
+            c = text[idx]
+            # Break before a base consonant (not after coeng \u17D2 or in vowel cluster)
+            if '\u1780' <= c <= '\u17A2' and (idx == 0 or text[idx - 1] != '\u17D2'):
+                break
+            idx += 1
+        if idx >= min(len(text), start + target_len + 20):
+            idx = split_idx
+        chunk = text[start:idx].strip()
+        if chunk:
+            chunks.append(chunk)
+        start = idx
+    return [c for c in chunks if c]
+
+
+def _split_long_khmer_sentence(text: str, max_chars: int = 50, min_chars: int = 20) -> List[str]:
+    """Break a long Khmer sentence down by spaces, commas, or safe consonant boundaries."""
+    text = text.strip()
+    if len(text) <= max_chars:
+        return [text]
+    parts = re.split(r'([ ,\u17D6]+)', text)
+    if len(parts) > 1:
+        chunks = []
+        cur = ''
+        for i in range(0, len(parts), 2):
+            w = parts[i]
+            delim = parts[i + 1] if i + 1 < len(parts) else ''
+            piece = w + delim
+            if len(cur) + len(piece) > max_chars and len(cur) >= min_chars:
+                chunks.append(cur.strip())
+                cur = piece
+            else:
+                cur += piece
+        if cur.strip():
+            if len(cur.strip()) < min_chars and chunks:
+                chunks[-1] += ' ' + cur.strip()
+            else:
+                chunks.append(cur.strip())
+        refined = []
+        for c in chunks:
+            if len(c) > max_chars + 15:
+                refined.extend(_split_khmer_unbroken(c, max_chars))
+            else:
+                refined.append(c)
+        return refined
+    return _split_khmer_unbroken(text, max_chars)
+
+
 # split paragrah logic：
 # 1. per sentence max len token_max_n, min len token_min_n, merge if last sentence len less than merge_len
 # 2. cal sentence len according to lang
@@ -96,13 +157,34 @@ def split_paragraph(text: str, tokenize, lang="zh", token_max_n=80, token_min_n=
                 st = i + 2
             else:
                 st = i + 1
+    if st < len(text) and len(utts) > 0:
+        tail = text[st:].strip()
+        if tail:
+            if lang == "km":
+                utts.append(tail + "\u17D4")
+            else:
+                utts.append(tail + ".")
+
     if len(utts) == 0:
         if lang == "km":
-            utts.append(text + "\u17D4")
+            if len(text.strip()) > token_max_n:
+                utts = _split_long_khmer_sentence(text, max_chars=token_max_n, min_chars=token_min_n)
+            else:
+                utts.append(text + "\u17D4")
         elif lang == "zh":
             utts.append(text + "\u3002")
         else:
             utts.append(text + ".")
+    elif lang == "km":
+        # If any individual sentence is longer than token_max_n, sub-split it by phrase boundaries
+        expanded = []
+        for u in utts:
+            if len(u) > token_max_n:
+                expanded.extend(_split_long_khmer_sentence(u, max_chars=token_max_n, min_chars=token_min_n))
+            else:
+                expanded.append(u)
+        utts = expanded
+
     final_utts = []
     cur_utt = ""
     for utt in utts:
@@ -184,6 +266,15 @@ class TextNormalizer:
 
     def normalize(self, text, split=False):
         # 去除 Markdown 语法，去除表情符号，去除换行符
+        # Handle control instruction prefix e.g. (A warm voice...)Khmer text
+        ctrl_match = re.match(r"^(\([^\)]+\))(.*)$", text, re.DOTALL)
+        if ctrl_match and contains_khmer(ctrl_match.group(2)):
+            ctrl_part = ctrl_match.group(1)
+            body_part = ctrl_match.group(2)
+            from .khmer_frontend import normalize_khmer
+            body_norm = normalize_khmer(clean_text(body_part), segment=self.km_segment)
+            return f"{ctrl_part}{body_norm}"
+
         # Detect language: Khmer > Chinese > English
         if contains_khmer(text):
             lang = "km"

@@ -20,6 +20,7 @@ limitations under the License.
 
 import os
 import sys
+import re
 from typing import Tuple, Union, Generator, List, Optional
 
 import torch
@@ -654,13 +655,22 @@ class VoxCPM2Model(nn.Module):
             last_attempt_seed = current_seed
             apply_generation_seed(last_attempt_seed)
 
+            is_km = bool(re.search(r"[\u1780-\u17FF]", target_text))
+            if is_km:
+                char_len = len(target_text.strip())
+                eff_max_len = min(max(min_len + 10, int(char_len * 2.2 + 30)), max_len)
+                badcase_threshold = eff_max_len
+            else:
+                eff_max_len = min(int(target_text_length * retry_badcase_ratio_threshold + 10), max_len)
+                badcase_threshold = target_text_length * retry_badcase_ratio_threshold
+
             inference_result = self._inference(
                 text_token,
                 text_mask,
                 audio_feat,
                 audio_mask,
                 min_len=min_len,
-                max_len=min(int(target_text_length * retry_badcase_ratio_threshold + 10), max_len),
+                max_len=eff_max_len,
                 inference_timesteps=inference_timesteps,
                 cfg_value=cfg_value,
                 streaming=streaming,
@@ -677,9 +687,9 @@ class VoxCPM2Model(nn.Module):
             else:
                 latent_pred, pred_audio_feat, context_len = next_and_close(inference_result)
                 if retry_badcase:
-                    if pred_audio_feat.shape[0] >= target_text_length * retry_badcase_ratio_threshold:
+                    if pred_audio_feat.shape[0] >= badcase_threshold:
                         print(
-                            f"  Badcase detected, audio_text_ratio={pred_audio_feat.shape[0] / target_text_length}, retrying...",
+                            f"  Badcase detected, audio_text_ratio={pred_audio_feat.shape[0] / max(1, target_text_length)}, retrying...",
                             file=sys.stderr,
                         )
                         retry_badcase_times += 1
@@ -951,13 +961,22 @@ class VoxCPM2Model(nn.Module):
             last_attempt_seed = current_seed
             apply_generation_seed(last_attempt_seed)
 
+            is_km = bool(re.search(r"[\u1780-\u17FF]", target_text))
+            if is_km:
+                char_len = len(target_text.strip())
+                eff_max_len = min(max(min_len + 10, int(char_len * 2.2 + 30)), max_len)
+                badcase_threshold = eff_max_len
+            else:
+                eff_max_len = min(int(target_text_length * retry_badcase_ratio_threshold + 10), max_len)
+                badcase_threshold = target_text_length * retry_badcase_ratio_threshold
+
             inference_result = self._inference(
                 text_token,
                 text_mask,
                 audio_feat,
                 audio_mask,
                 min_len=min_len,
-                max_len=min(int(target_text_length * retry_badcase_ratio_threshold + 10), max_len),
+                max_len=eff_max_len,
                 inference_timesteps=inference_timesteps,
                 cfg_value=cfg_value,
                 streaming=streaming,
@@ -974,9 +993,9 @@ class VoxCPM2Model(nn.Module):
             else:
                 latent_pred, pred_audio_feat, context_len = next_and_close(inference_result)
                 if retry_badcase:
-                    if pred_audio_feat.shape[0] >= target_text_length * retry_badcase_ratio_threshold:
+                    if pred_audio_feat.shape[0] >= badcase_threshold:
                         print(
-                            f"  Badcase detected, audio_text_ratio={pred_audio_feat.shape[0] / target_text_length}, retrying...",
+                            f"  Badcase detected, audio_text_ratio={pred_audio_feat.shape[0] / max(1, target_text_length)}, retrying...",
                             file=sys.stderr,
                         )
                         retry_badcase_times += 1

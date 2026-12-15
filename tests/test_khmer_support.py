@@ -91,6 +91,30 @@ class TestKhmerParagraphSplitting:
         # Should have appended a Khmer period
         assert result[0].endswith("\u17d4")
 
+    def test_long_khmer_splits_on_spaces_when_no_punct(self):
+        from voxcpm.utils.text_normalize import split_paragraph
+
+        def mock_tokenize(text):
+            return list(text)
+
+        text = "សួស្តីបងប្អូនទាំងអស់គ្នា ថ្ងៃនេះខ្ញុំសប្បាយចិត្តណាស់ដែលបានមកជួបអ្នកទាំងអស់គ្នា ខ្ញុំចង់ប្រាប់បងប្អូនអំពីកម្មវិធីថ្មីរបស់យើង"
+        result = split_paragraph(text, mock_tokenize, lang="km", token_max_n=50, token_min_n=20)
+        assert len(result) >= 2
+        for chunk in result:
+            assert len(chunk) <= 65
+
+    def test_long_unbroken_khmer_splits_safely(self):
+        from voxcpm.utils.text_normalize import split_paragraph
+
+        def mock_tokenize(text):
+            return list(text)
+
+        text = "សួស្តីបងប្អូនទាំងអស់គ្នាថ្ងៃនេះខ្ញុំសប្បាយចិត្តណាស់ដែលបានមកជួបអ្នកទាំងអស់គ្នាខ្ញុំចង់ប្រាប់បងប្អូនអំពីកម្មវិធីថ្មីរបស់យើង"
+        result = split_paragraph(text, mock_tokenize, lang="km", token_max_n=45, token_min_n=20)
+        assert len(result) >= 2
+        for chunk in result:
+            assert len(chunk) <= 65
+
 
 class TestCJKKhmerTokenHelper:
     """Test the _is_cjk_or_khmer helper function."""

@@ -11,6 +11,7 @@ Usage:
 """
 
 import os
+import re
 import sys
 import time
 import socket
@@ -49,6 +50,9 @@ PYTHON_EXE = (
     if (WORKSPACE_DIR / ".venv" / "bin" / "python").exists()
     else sys.executable
 )
+
+sys.path.insert(0, str(WORKSPACE_DIR / "src"))
+from voxcpm.api_keys import get_api_key_store
 
 def kill_process_on_port(port: int):
     """Ensure no stale process holds the target port before launching."""
@@ -176,7 +180,13 @@ class ManagedService:
         if not self.log_file_path.exists():
             return []
         try:
+            file_size = self.log_file_path.stat().st_size
+            chunk_size = min(file_size, 128 * 1024)  # Read at most 128KB from the end
             with open(self.log_file_path, "r", encoding="utf-8", errors="replace") as f:
+                if file_size > chunk_size:
+                    f.seek(file_size - chunk_size)
+                    # Discard first incomplete line if we seeked into middle of file
+                    f.readline()
                 lines = f.readlines()
                 return [line.rstrip("\r\n") for line in lines[-limit:]]
         except Exception as e:
@@ -208,6 +218,14 @@ class ManagedService:
             except Exception:
                 pass
 
+        public_url = None
+        if self.service_id in ("server", "app") and alive:
+            for log_line in reversed(self.get_logs(limit=100)):
+                match = re.search(r"https://[a-zA-Z0-9\-]+\.gradio\.live", log_line)
+                if match:
+                    public_url = match.group(0)
+                    break
+
         return {
             "id": self.service_id,
             "name": self.name,
@@ -220,6 +238,7 @@ class ManagedService:
             "uptime_seconds": uptime,
             "url": f"http://localhost:{self.port}{self.url_path}",
             "docs_url": f"http://localhost:{self.port}{self.docs_path}" if self.docs_path else None,
+            "public_url": public_url,
             "port_ready": port_ready,
             "cpu_percent": cpu_pct,
             "memory_mb": mem_mb,
@@ -411,10 +430,20 @@ async def health():
 async def get_all_status():
     services_list = [s.get_status_dict() for s in manager.services.values()]
     hw_info = get_system_hardware_info()
+    public_url = None
+    pub_file = WORKSPACE_DIR / "data" / "public_share_url.txt"
+    if pub_file.exists():
+        try:
+            content = pub_file.read_text().strip()
+            if content.startswith("http"):
+                public_url = content
+        except Exception:
+            pass
     return {
         "services": services_list,
         "system": hw_info,
         "admin_port": 8809,
+        "public_url": public_url,
     }
 
 
@@ -542,6 +571,57 @@ async def quick_restart_main():
     return RedirectResponse(url="/?action=restarted&service=server", status_code=303)
 
 
+# ---------------------------------------------------------------------------
+# API Key Management Endpoints (ElevenLabs-style)
+# ---------------------------------------------------------------------------
+
+class KeyCreateRequest(BaseModel):
+    name: str = "College Dev Key"
+
+
+@app.get("/api/keys")
+async def api_list_keys():
+    store = get_api_key_store()
+    return {"keys": store.list_all(expose_full_key=False)}
+
+
+@app.post("/api/keys")
+async def api_create_key(req: KeyCreateRequest):
+    store = get_api_key_store()
+    created = store.create(name=req.name)
+    return {
+        "success": True,
+        "key": created.to_dict(expose_full_key=True),
+        "warning": "Copy this secret key now. For security, full keys are masked afterwards.",
+    }
+
+
+@app.delete("/api/keys/{key_id}")
+async def api_delete_key(key_id: str):
+    store = get_api_key_store()
+    if not store.delete(key_id):
+        raise HTTPException(status_code=404, detail="API Key not found")
+    return {"success": True, "deleted": key_id}
+
+
+@app.post("/api/keys/{key_id}/toggle")
+async def api_toggle_key(key_id: str):
+    store = get_api_key_store()
+    updated = store.toggle_active(key_id)
+    if not updated:
+        raise HTTPException(status_code=404, detail="API Key not found")
+    return {"success": True, "key": updated.to_dict(expose_full_key=False)}
+
+
+@app.get("/api/keys/{key_id}/reveal")
+async def api_reveal_key(key_id: str):
+    store = get_api_key_store()
+    key_obj = store.get_by_id(key_id)
+    if not key_obj:
+        raise HTTPException(status_code=404, detail="API Key not found")
+    return {"id": key_obj.id, "name": key_obj.name, "key": key_obj.key}
+
+
 @app.get("/", response_class=FileResponse)
 async def admin_dashboard():
     if TEMPLATE_PATH.exists():
@@ -555,7 +635,12 @@ async def admin_dashboard():
 
 def main():
     parser = argparse.ArgumentParser(description="VoxCPM Admin Control Hub")
-    parser.add_argument("--host", default="0.0.0.0", help="Host address to bind")
+    parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Host address to bind (default: 127.0.0.1). The admin hub has no auth and can mint API keys; "
+        "only bind 0.0.0.0 on a trusted network.",
+    )
     parser.add_argument("--port", type=int, default=8809, help="Admin interface port (default: 8809)")
     parser.add_argument("--auto-start", action="store_true", help="Auto-start default core VoxCPM server on boot")
     args = parser.parse_args()

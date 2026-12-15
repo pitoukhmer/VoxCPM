@@ -191,19 +191,38 @@ class VoxCPM:
             return [text]
         from .utils.text_normalize import contains_chinese, contains_khmer, split_paragraph
 
-        if contains_khmer(text):
+        prefix = ""
+        body = text
+        ctrl_match = re.match(r"^(\([^\)]+\))\s*(.*)$", text, re.DOTALL)
+        if ctrl_match and ctrl_match.group(2).strip():
+            prefix = ctrl_match.group(1)
+            body = ctrl_match.group(2)
+
+        if contains_khmer(body):
             lang = "km"
-        elif contains_chinese(text):
+            # Keep Khmer chunks compact (~50 chars) so generation stays well within
+            # server timeout limits (~5-15s per chunk on Apple Silicon MPS)
+            max_tokens = min(chunk_max_tokens, 50) if chunk_max_tokens else 50
+            min_tokens = min(chunk_min_tokens, 20) if chunk_min_tokens else 20
+        elif contains_chinese(body):
             lang = "zh"
+            max_tokens = chunk_max_tokens
+            min_tokens = chunk_min_tokens
         else:
             lang = "en"
+            max_tokens = chunk_max_tokens
+            min_tokens = chunk_min_tokens
+
         chunks = split_paragraph(
-            text,
+            body,
             tokenize=str.split,  # word-count proxy for non-zh/km languages
             lang=lang,
-            token_max_n=chunk_max_tokens,
-            token_min_n=chunk_min_tokens,
+            token_max_n=max_tokens,
+            token_min_n=min_tokens,
         )
+        if prefix and chunks:
+            chunks = [f"{prefix}{chunks[0]}"] + chunks[1:]
+
         # Auto mode (None) and explicit True both chunk; only keep the split
         # when it actually produced more than one piece.
         return chunks if len(chunks) > 1 else [text]

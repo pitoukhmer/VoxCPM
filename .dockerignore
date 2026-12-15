@@ -1,0 +1,33 @@
+# Keep the build context small and free of secrets/large artifacts.
+.git
+.github
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.gradio
+
+# Secrets & runtime state
+.env
+.env.*
+!.env.example
+data/api_keys.json
+data/public_share_url.txt
+data/outputs
+data/profiles
+data/projects
+data/admin_logs
+
+# Large model weights (mount at runtime instead of baking into the image)
+pretrained_models
+
+# Local artifacts / docs not needed at runtime
+*.wav
+test_output.wav
+app_local.py
+app_old.py
+*.md
+docs
+examples
+assets
