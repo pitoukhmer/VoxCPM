@@ -21,6 +21,10 @@ _ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, _ROOT)  # repo root so the real provider can import app.py
 sys.path.insert(0, os.path.join(_ROOT, "src"))
 
+# These scripts check the real voice. The service itself defaults to mock.
+if not os.environ.get("TTS_PROVIDER"):
+    os.environ.setdefault("TTS_BACKEND", "voxcpm")
+
 from voxcpm.service import get_config, build_provider, SynthesisRequest  # noqa: E402
 from voxcpm.service.validation import probe_audio  # noqa: E402
 

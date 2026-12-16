@@ -8,6 +8,9 @@ The website, customer studio and admin hub live in `web/` (React, Tailwind, Vite
 `./start_all.sh` builds the web app when needed, then starts the admin hub and the server.
 To build by hand: `cd web && npm ci && npm run build`. The Docker images build it themselves.
 
+The Docker images leave the admin hub out. The address in the code samples is `https://tts.learnwithkoda.tech`;
+build with `VITE_PUBLIC_URL=...` to change it. Pages call the API on their own address, so they always match the site they are on.
+
 While changing the design: `cd web && API=http://localhost:8000 npm run dev`.
 
 ## Pages
@@ -26,7 +29,8 @@ While changing the design: `cd web && API=http://localhost:8000 npm run dev`.
 - A **customer** key sees its own voices, projects and history, plus shared voices.
   An **admin** key sees everything and can manage keys. Keys made before roles existed are customers.
 - Voices saved before this version are shared with every customer until switched off in Admin > Voices.
-- Usage (characters and minutes) is recorded per key in `data/activity/`. Plans are not enforced.
+- Usage (characters and minutes) is recorded per key in `data/activity/`. Optional limits are set on the server:
+  see `voxcpm-configuration.md`. Plans on the pricing page are not linked to limits, and there is no payment system.
 - The home page demo is limited to 5 recordings per visitor and 60 in total per hour.
   Behind a proxy that hides visitor addresses, all visitors share the limit of 5.
 - With no keys and `VOXCPM_REQUIRE_AUTH=auto`, the studio is open. Use `true` on any public server.

@@ -12,7 +12,7 @@ import unicodedata
 from pathlib import Path
 from typing import Optional, Tuple
 
-from .config import TTSConfig, get_config
+from .config import TTSConfig, estimate_seconds, get_config
 
 
 class ValidationError(Exception):
@@ -62,11 +62,12 @@ def validate_text(text: Optional[str], config: Optional[TTSConfig] = None) -> st
     text = (text or "").strip()
     if not text:
         raise ValidationError("empty_text", "Text must not be empty.", 400)
-    if len(text) > cfg.max_text_length:
+    limit = cfg.text_limit()
+    if len(text) > limit:
+        raise ValidationError("text_too_long", f"Text exceeds maximum length of {limit} characters.", 400)
+    if cfg.effective_provider() == "remote" and 0 < cfg.max_worker_seconds() < estimate_seconds(len(text)):
         raise ValidationError(
-            "text_too_long",
-            f"Text exceeds maximum length of {cfg.max_text_length} characters.",
-            400,
+            "text_too_long", f"This text would make more than {cfg.max_worker_seconds():.0f} seconds of audio.", 400
         )
     return text
 
@@ -108,6 +109,10 @@ def validate_upload_size(num_bytes: int, config: Optional[TTSConfig] = None) -> 
         )
 
 
+# What the decoder must recognise, whatever the file name claims.
+_AUDIO_FORMATS = {"WAV", "WAVEX", "RF64", "MP3", "FLAC", "OGG"}
+
+
 def probe_audio(path: os.PathLike | str) -> Tuple[float, int, int]:
     """Decode-probe an audio file. Returns (duration_s, sample_rate, channels).
 
@@ -117,6 +122,8 @@ def probe_audio(path: os.PathLike | str) -> Tuple[float, int, int]:
         import soundfile as sf
 
         info = sf.info(str(path))
+        if info.format not in _AUDIO_FORMATS:
+            raise ValidationError("unsupported_audio_format", "Use a WAV, MP3, FLAC or OGG recording.", 415)
         duration = float(info.frames) / float(info.samplerate) if info.samplerate else 0.0
         return duration, int(info.samplerate), int(info.channels)
     except ValidationError:
@@ -143,7 +150,7 @@ def validate_reference_audio(path: os.PathLike | str, config: Optional[TTSConfig
 def check_voice_consent(
     has_reference: bool, per_request_consent: Optional[bool], config: Optional[TTSConfig] = None
 ) -> None:
-    """Policy placeholder: using someone's reference voice requires explicit consent.
+    """Using someone's reference voice requires explicit consent.
 
     Consent is satisfied by either the operator-level env ack (VOXCPM_VOICE_CONSENT_ACK)
     or a per-request ``consent=true``. No reference voice => nothing to consent to.
@@ -155,7 +162,6 @@ def check_voice_consent(
         return
     raise ValidationError(
         "voice_consent_required",
-        "Using reference/cloned voice data requires confirming you have permission. "
-        "Set VOXCPM_VOICE_CONSENT_ACK=true or pass consent=true.",
+        "Confirm that this is your own voice, or that the speaker gave you permission (consent=true).",
         403,
     )

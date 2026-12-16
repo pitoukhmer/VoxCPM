@@ -18,9 +18,9 @@ import logging
 import sys
 import os
 import re
-import threading
+import tempfile
 from pathlib import Path
-from typing import Optional, Tuple, Dict, Any
+from typing import Optional, Tuple
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Header, Security, Depends, Cookie
@@ -36,8 +36,9 @@ from voxcpm.script_parser import parse_script, THEMES
 from voxcpm.audio_assembler import assemble, save_wav
 from voxcpm.api_keys import get_api_key_store, APIKey, read_session
 from voxcpm.activity import get_activity_store
+from voxcpm.metering import Ticket, get_meter
 from voxcpm.service import get_config, get_provider, set_provider, SynthesisRequest
-from voxcpm.service.providers import synthesis_lock, VoxCPMProvider
+from voxcpm.service.providers import VoxCPMProvider, synthesis_slot
 from voxcpm.service.validation import (
     ValidationError,
     validate_text,
@@ -127,6 +128,10 @@ def require_admin_key(auth: Optional[APIKey] = Depends(verify_api_key)) -> Optio
     return auth
 
 
+def owner_of(auth: Optional[APIKey]) -> str:
+    return auth.id if auth else "local"
+
+
 def _is_open_mode() -> bool:
     cfg = get_config()
     return cfg.require_auth == "false" or (cfg.require_auth != "true" and get_api_key_store().count() == 0)
@@ -177,6 +182,20 @@ api.add_middleware(
 )
 
 
+MAX_SCRIPT_CHARS = 30_000
+MAX_SCRIPT_LINES = 300
+MAX_STEPS = 50
+
+
+def parse_limited_script(script: str, theme: str) -> list:
+    if len(script) > MAX_SCRIPT_CHARS:
+        raise ValidationError("text_too_long", f"Scripts can be up to {MAX_SCRIPT_CHARS:,} characters.", 400)
+    lines = parse_script(script, theme=theme)
+    if len(lines) > MAX_SCRIPT_LINES:
+        raise ValidationError("text_too_long", f"Scripts can have up to {MAX_SCRIPT_LINES} lines.", 400)
+    return lines
+
+
 # Returned to clients for unexpected failures. Details go to the server log only,
 # never to the client (they can contain internal file paths).
 _INTERNAL_ERROR_MSG = "Audio generation failed. Quote the request_id when reporting this."
@@ -201,7 +220,7 @@ async def health():
 
 
 @api.get("/ready")
-async def ready():
+def ready():
     """Readiness: the TTS provider is loaded and able to serve requests."""
     from fastapi.responses import JSONResponse
 
@@ -220,9 +239,16 @@ async def ready():
             body["detail"] = h.detail
         return JSONResponse(status_code=200 if h.ready else 503, content=body)
     except Exception as exc:
+        # The reason can contain a path or an address, so it only goes to the log.
+        logger.error("provider is not ready: %s: %s", type(exc).__name__, exc)
         return JSONResponse(
             status_code=503,
-            content={"ready": False, "provider": cfg.effective_provider(), "detail": str(exc), "version": api.version},
+            content={
+                "ready": False,
+                "provider": cfg.effective_provider(),
+                "detail": "The voice engine could not start. See the server log.",
+                "version": api.version,
+            },
         )
 
 
@@ -322,8 +348,8 @@ def _record(auth: Optional[APIKey], *, kind: str, title: str, voice: str, file: 
         logger.warning("usage not recorded: %s", exc)
 
 
-def _synthesize(req: GenerateRequest, auth: Optional[APIKey] = None) -> Tuple[int, np.ndarray, Optional[int]]:
-    provider = get_provider()
+def _prepare(req: GenerateRequest, auth: Optional[APIKey] = None) -> SynthesisRequest:
+    """Check the text and the voice, and turn them into provider parameters. Makes no audio."""
     store = get_profile_store()
 
     # Validate text (empty / overlong) with a stable error code before any work.
@@ -361,26 +387,45 @@ def _synthesize(req: GenerateRequest, auth: Optional[APIKey] = None) -> Tuple[in
         if ref_audio and len(ctrl) > 50:
             ctrl = ctrl.split(",")[0].strip()
 
-    syn = SynthesisRequest(
+    return SynthesisRequest(
         text=req.text,
         control_instruction=ctrl,
         reference_wav_path=ref_audio,
-        cfg_value=cfg,
-        inference_timesteps=steps,
+        # Kept in the range the model is used with: extreme values only burn processing time.
+        cfg_value=min(max(float(cfg), 0.5), 10.0),
+        inference_timesteps=min(max(steps, 1), MAX_STEPS),
         denoise=req.denoise,
         seed=req.seed,
+        language="km" if is_km else None,
     )
-    # Serialise model access so concurrent requests don't exhaust RAM/VRAM.
-    with synthesis_lock:
+
+
+def _make(syn: SynthesisRequest, ticket: Ticket) -> Tuple[int, np.ndarray, Optional[int]]:
+    """Make the audio and add it to the ticket's usage."""
+    provider = get_provider()
+    syn.job_id, syn.check_cancel = ticket.next_part(), ticket.check_cancel
+    with synthesis_slot(provider):
         result = provider.synthesize(syn)
+    ticket.add(len(result.audio) / result.sample_rate, result.provider, result.model_version)
     return result.sample_rate, result.audio, result.seed
+
+
+def _synthesize(req: GenerateRequest, auth: Optional[APIKey], ticket: Ticket) -> Tuple[int, np.ndarray, Optional[int]]:
+    return _make(_prepare(req, auth), ticket)
+
+
+def _synthesize_now(req: GenerateRequest, auth: Optional[APIKey]) -> Tuple[int, np.ndarray, Optional[int]]:
+    """For requests that wait for the audio. Invalid requests are refused before they count as usage."""
+    syn = _prepare(req, auth)
+    with get_meter().request(owner_of(auth), len(syn.text)) as ticket:
+        return _make(syn, ticket)
 
 
 @api.post("/api/generate")
 def generate(req: GenerateRequest, auth: Optional[APIKey] = Depends(verify_api_key)):
     rid = new_request_id()
     try:
-        sr, wav, seed = _synthesize(req, auth)
+        sr, wav, seed = _synthesize_now(req, auth)
         out_path = OUTPUT_DIR / f"{uuid.uuid4()}.wav"
         save_wav(wav, sr, str(out_path))
         cleanup_outputs(_CONFIG)
@@ -400,7 +445,7 @@ def tts_direct(req: GenerateRequest, auth: Optional[APIKey] = Depends(verify_api
     """Direct audio output endpoint: returns audio/wav file directly in response."""
     rid = new_request_id()
     try:
-        sr, wav, seed = _synthesize(req, auth)
+        sr, wav, seed = _synthesize_now(req, auth)
         out_path = OUTPUT_DIR / f"{uuid.uuid4()}.wav"
         save_wav(wav, sr, str(out_path))
         cleanup_outputs(_CONFIG)
@@ -502,7 +547,6 @@ def create_profile(
         owner_id=auth.id if auth else "",
         shared=auth is None,
     )
-    audio_path = None
     if reference_audio and reference_audio.filename:
         # Voice-cloning consent policy: reference audio requires explicit permission.
         check_voice_consent(has_reference=True, per_request_consent=consent)
@@ -513,17 +557,14 @@ def create_profile(
         data = reference_audio.file.read(limit + 1)
         validate_upload_size(len(data))
         ext = sanitize_filename(reference_audio.filename, "ref").rsplit(".", 1)[-1].lower()
-        tmp = OUTPUT_DIR / f"tmp_{uuid.uuid4()}.{ext}"
-        tmp.write_bytes(data)
-        try:
-            validate_reference_audio(tmp)  # decode + duration check
-        except ValidationError:
-            tmp.unlink(missing_ok=True)
-            raise
-        audio_path = str(tmp)
-    store.save(profile, audio_path)
-    if audio_path:
-        Path(audio_path).unlink(missing_ok=True)
+        # Not in OUTPUT_DIR: files there can be downloaded by name.
+        with tempfile.NamedTemporaryFile(suffix=f".{ext}") as tmp:
+            tmp.write(data)
+            tmp.flush()
+            validate_reference_audio(tmp.name)  # decode, format and duration check
+            store.save(profile, tmp.name)
+    else:
+        store.save(profile)
     return profile.to_dict()
 
 
@@ -555,46 +596,43 @@ class ScriptGenerateRequest(BaseModel):
 
 @api.post("/api/generate-script")
 def generate_script_endpoint(req: ScriptGenerateRequest, auth: Optional[APIKey] = Depends(verify_api_key)):
-    provider = get_provider()
     store = get_profile_store()
-    lines = parse_script(req.script, theme=req.theme)
+    lines = parse_limited_script(req.script, req.theme)
 
     if not lines:
         raise HTTPException(status_code=400, detail="No dialogue lines found in script.")
 
     # Reject unknown profile ids up front, before any audio is generated.
     for character, pid in req.character_profiles.items():
-        found = store.load(pid) if pid else None
+        found = store.load(str(pid)) if pid else None
         if pid and (found is None or not can_see(found, auth)):
             raise ValidationError(
                 "invalid_speaker", f"Voice profile '{str(pid)[:100]}' for '{str(character)[:50]}' not found.", 404
             )
 
-    clips, results, sr = [], [], 22050
-
+    # Check every line first, so nothing is made for a script that cannot be finished.
+    requests = []
     for line in lines:
         pid = req.character_profiles.get(line.character)
-        profile = store.load(pid) if pid else None
-        ctrl = profile.control_instruction if profile else ""
-        ref_audio = store.audio_path(profile.id) if (profile and profile.has_reference_audio) else None
+        requests.append(_prepare(GenerateRequest(text=line.text, voice=str(pid) if pid else None), auth))
 
-        try:
-            syn = SynthesisRequest(
-                text=line.text,
-                control_instruction=ctrl,
-                reference_wav_path=ref_audio,
-                cfg_value=profile.cfg_value if profile else 2.0,
-                inference_timesteps=int(profile.inference_timesteps if profile else 10),
-            )
-            with synthesis_lock:
-                res = provider.synthesize(syn)
-            sr, wav, seed = res.sample_rate, res.audio, res.seed
-            clips.append((wav, line.gap_after))
-            results.append({"character": line.character, "text": line.text[:60], "status": "ok", "seed": seed})
-        except Exception as e:
-            logger.warning(f"Line {line.line_number} failed: {e}")
-            clips.append((np.zeros(int(0.5 * sr), dtype=np.float32), line.gap_after))
-            results.append({"character": line.character, "text": line.text[:60], "status": "error", "error": _INTERNAL_ERROR_MSG})
+    rid = new_request_id()
+    clips, results, sr = [], [], None
+    try:
+        with get_meter().request(owner_of(auth), sum(len(r.text) for r in requests)) as ticket:
+            for line, syn in zip(lines, requests):
+                rate, wav, seed = _make(syn, ticket)
+                sr = sr or rate
+                clips.append((wav, line.gap_after))
+                results.append({"character": line.character, "text": line.text[:60], "status": "ok", "seed": seed})
+    except ValidationError:
+        raise
+    except Exception as e:
+        # A missing line must never be hidden behind silence.
+        log_error("generate_script", rid, "internal_error", detail=type(e).__name__, message=str(e)[:300])
+        raise HTTPException(
+            status_code=500, detail={"code": "internal_error", "message": _INTERNAL_ERROR_MSG, "request_id": rid}
+        )
 
     assembled = assemble(clips, sr)
     out_path = OUTPUT_DIR / f"script_{uuid.uuid4()}.wav"

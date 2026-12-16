@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Code, Segmented } from "./ui";
 
+// The address customers use. Override at build time with VITE_PUBLIC_URL.
+export const PUBLIC_URL = (import.meta.env.VITE_PUBLIC_URL || "https://tts.learnwithkoda.tech").replace(/\/+$/, "");
+
 function apiSamples(base: string, voice = "VOICE_NAME") {
   return {
     curl: `curl -X POST ${base}/api/tts \\
@@ -34,7 +37,7 @@ await writeFile("speech.wav", Buffer.from(await r.arrayBuffer()));`,
   };
 }
 
-export function ApiSamples({ base = location.origin, voice }: { base?: string; voice?: string }) {
+export function ApiSamples({ base = PUBLIC_URL, voice }: { base?: string; voice?: string }) {
   const [tab, setTab] = useState<"curl" | "python" | "js">("curl");
   return (
     <div className="space-y-3">

@@ -27,3 +27,6 @@ web/dist
 # Customer history and website settings
 data/activity
 data/site.json
+
+# Usage records
+data/usage

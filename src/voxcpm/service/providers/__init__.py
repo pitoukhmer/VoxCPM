@@ -3,29 +3,41 @@
 from __future__ import annotations
 
 import threading
-from typing import Optional
+from contextlib import nullcontext
+from typing import ContextManager, Optional
 
 from ..config import TTSConfig, get_config
-from .base import ProviderHealth, SynthesisRequest, SynthesisResult, TTSProvider
+from .base import ProviderError, ProviderHealth, SynthesisRequest, SynthesisResult, TTSProvider
 from .mock_provider import MockTTSProvider
+from .remote_provider import RemoteGPUProvider
 from .voxcpm_provider import VoxCPMProvider
 
 __all__ = [
     "TTSProvider",
     "SynthesisRequest",
     "SynthesisResult",
+    "ProviderError",
     "ProviderHealth",
     "MockTTSProvider",
     "VoxCPMProvider",
+    "RemoteGPUProvider",
     "build_provider",
     "get_provider",
     "set_provider",
     "reset_provider",
     "synthesis_lock",
+    "synthesis_slot",
 ]
 
 # Serialises model access so concurrent requests don't exhaust RAM/VRAM.
 synthesis_lock = threading.Lock()
+
+
+def synthesis_slot(provider: TTSProvider) -> ContextManager:
+    """The lock protects memory on this computer. A GPU worker has its own limit
+    (GPU_WORKER_MAX_CONCURRENCY), enforced inside the provider."""
+    return nullcontext() if isinstance(provider, RemoteGPUProvider) else synthesis_lock
+
 
 _PROVIDER: Optional[TTSProvider] = None
 _PROVIDER_LOCK = threading.Lock()
@@ -39,7 +51,9 @@ def build_provider(config: Optional[TTSConfig] = None) -> TTSProvider:
         return MockTTSProvider()
     if kind == "voxcpm":
         return VoxCPMProvider(model=cfg.model, device=cfg.device)
-    raise ValueError(f"Unknown TTS_PROVIDER '{cfg.provider}'. Supported: 'voxcpm', 'mock' (or set TTS_MOCK_MODE=true).")
+    if kind == "remote":
+        return RemoteGPUProvider(cfg)
+    raise ValueError(f"Unknown TTS_BACKEND '{cfg.provider}'. Supported: 'mock', 'voxcpm', 'remote'.")
 
 
 def get_provider() -> TTSProvider:

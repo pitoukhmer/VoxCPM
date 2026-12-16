@@ -124,8 +124,8 @@ function AddVoice({ onClose, onDone }: { onClose: () => void; onDone: () => Prom
             <label className={cx("flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-8 text-center transition hover:border-brand has-focus-visible:border-brand", file && "border-brand bg-soft")}>
               <Upload aria-hidden className="size-6 text-soft-ink" />
               <span className="break-all font-semibold text-ink">{file?.name ?? t("Choose a recording", "ជ្រើសរើសសំឡេងថត")}</span>
-              <span className="text-[13px] text-muted">{t("5 to 15 seconds, one person, no music. WAV, MP3, M4A, FLAC or OGG.", "៥ ទៅ ១៥ វិនាទី មនុស្សម្នាក់ គ្មានតន្ត្រី។ WAV, MP3, M4A, FLAC ឬ OGG។")}</span>
-              <input type="file" accept=".wav,.mp3,.m4a,.flac,.ogg" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+              <span className="text-[13px] text-muted">{t("5 to 15 seconds, one person, no music. WAV, MP3, FLAC or OGG.", "៥ ទៅ ១៥ វិនាទី មនុស្សម្នាក់ គ្មានតន្ត្រី។ WAV, MP3, FLAC ឬ OGG។")}</span>
+              <input type="file" accept=".wav,.mp3,.flac,.ogg" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             </label>
             <label className="flex gap-3 text-[15px]">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 size-5 shrink-0 accent-[var(--brand)]" />

@@ -242,6 +242,9 @@ next phase: a domain with HTTPS through your existing reverse proxy, and the GPU
 Always include `-p voxcpm` (so commands only ever affect this project) and
 `--env-file /opt/voxcpm/.env.staging` (so the port, mock mode and auth settings apply).
 
+> Since the GPU-worker preparation, the memory and CPU limits from step 3 are also in `docker-compose.yml`, and the
+> `cpu` profile is mock unless `TTS_MOCK_MODE=false` is set. Keep the settings file from step 3 as it is.
+
 ## Updating to a newer staging commit
 
 ```bash

@@ -38,7 +38,7 @@ export function Script() {
   const projects = useLoad<{ projects: Project[] }>("/api/studio/projects");
   const project = projects.data?.projects.find((p) => p.id === params.get("project"));
   const { job, busy, run, error, cancel } = useJob<HistoryItem>("/api/studio/jobs", "koda-script-job");
-  const result = job?.status === "done" ? job.result : null;
+  const result = job?.status === "completed" ? job.result : null;
 
   useEffect(() => localStorage.setItem(DRAFT, JSON.stringify({ script, cast, theme, title })), [script, cast, theme, title]);
 

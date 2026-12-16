@@ -1,8 +1,9 @@
 # VoxCPM local/VPS compose.
 #
-#   CPU (default profile, no GPU):   docker compose --profile cpu up --build
-#   Mock mode (no model needed):     TTS_MOCK_MODE=true docker compose --profile cpu up --build
+#   Mock staging (KVM 2, no GPU):    docker compose --profile cpu up --build
 #   GPU (opt-in, needs NVIDIA):      docker compose --profile gpu up --build
+#
+# The cpu profile makes test tones only, unless TTS_MOCK_MODE=false is set on purpose.
 #
 # Secrets come from a local .env (git-ignored). Never bake secrets into images.
 # The model is mounted from the host, not baked into the image.
@@ -25,13 +26,33 @@ services:
         required: false
     environment:
       - VOXCPM_DEVICE=${VOXCPM_DEVICE:-cpu}
-      - TTS_MOCK_MODE=${TTS_MOCK_MODE:-false}
+      - TTS_MOCK_MODE=${TTS_MOCK_MODE:-true}
       - VOXCPM_REQUIRE_AUTH=${VOXCPM_REQUIRE_AUTH:-true}
       - VOXCPM_ENABLE_SHARE=false
+      # Empty means the default in src/voxcpm/service/config.py.
+      - TTS_BACKEND=${TTS_BACKEND:-}
+      - TTS_PROVIDER=${TTS_PROVIDER:-}
+      - GPU_WORKER_URL=${GPU_WORKER_URL:-}
+      - GPU_WORKER_API_KEY=${GPU_WORKER_API_KEY:-}
+      - GPU_WORKER_TIMEOUT_SECONDS=${GPU_WORKER_TIMEOUT_SECONDS:-}
+      - GPU_WORKER_MAX_CONCURRENCY=${GPU_WORKER_MAX_CONCURRENCY:-}
+      - GPU_WORKER_MAX_AUDIO_SECONDS=${GPU_WORKER_MAX_AUDIO_SECONDS:-}
+      - GPU_WORKER_MAX_TEXT_LENGTH=${GPU_WORKER_MAX_TEXT_LENGTH:-}
+      - MAX_TEXT_LENGTH=${MAX_TEXT_LENGTH:-}
+      - MAX_AUDIO_SECONDS=${MAX_AUDIO_SECONDS:-}
+      - MAX_JOBS_PER_USER=${MAX_JOBS_PER_USER:-}
+      - MAX_CONCURRENT_JOBS=${MAX_CONCURRENT_JOBS:-}
+      - MONTHLY_AUDIO_SECONDS=${MONTHLY_AUDIO_SECONDS:-}
     volumes:
       - voxcpm-data:/app/data
       - ./pretrained_models:/app/pretrained_models:ro
     restart: unless-stopped
+    # Leaves room for the other apps on a small VPS. Mock mode uses about 0.7 GB.
+    mem_limit: ${VOXCPM_MEM_LIMIT:-1536m}
+    memswap_limit: ${VOXCPM_MEM_LIMIT:-1536m}
+    cpus: ${VOXCPM_CPUS:-1.5}
+    # Time for audio that is being made to finish.
+    stop_grace_period: 30s
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
       interval: 30s
@@ -54,6 +75,7 @@ services:
     environment:
       - VOXCPM_DEVICE=${VOXCPM_DEVICE:-cuda}
       - NVIDIA_VISIBLE_DEVICES=all
+      - TTS_BACKEND=${TTS_BACKEND:-voxcpm}
       - VOXCPM_REQUIRE_AUTH=${VOXCPM_REQUIRE_AUTH:-true}
       - VOXCPM_ENABLE_SHARE=false
     volumes:

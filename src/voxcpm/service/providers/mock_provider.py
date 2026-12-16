@@ -36,6 +36,10 @@ class MockTTSProvider(TTSProvider):
     def device(self) -> str:
         return self._device
 
+    @property
+    def model_version(self) -> str:
+        return self._model
+
     def synthesize(self, req: SynthesisRequest) -> SynthesisResult:
         if not self._ready:
             self.load()
@@ -65,6 +69,7 @@ class MockTTSProvider(TTSProvider):
             provider=self.name,
             device=self._device,
             duration_s=round(duration_s, 3),
+            model_version=self._model,
         )
 
     def health(self) -> ProviderHealth:

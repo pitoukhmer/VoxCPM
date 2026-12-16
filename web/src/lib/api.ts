@@ -35,8 +35,12 @@ const KM_ERRORS: Record<string, string> = {
   empty_text: "សូមសរសេរអត្ថបទជាមុនសិន។",
   text_too_long: "អត្ថបទវែងពេក។ សូមកាត់ឱ្យខ្លី។",
   missing_voice: "សូមជ្រើសរើសសំឡេងសម្រាប់តួអង្គគ្រប់រូប។",
+  monthly_limit: "នេះនឹងលើសកំណត់សំឡេងរបស់អ្នកសម្រាប់ខែនេះ។",
+  voice_consent_required: "សូមបញ្ជាក់ថានេះជាសំឡេងរបស់អ្នក ឬម្ចាស់សំឡេងបានអនុញ្ញាត។",
+  gpu_worker_unavailable: "ម៉ាស៊ីនបង្កើតសំឡេងមិនដំណើរការនៅពេលនេះទេ។ សូមព្យាយាមម្ដងទៀត។",
+  gpu_worker_timeout: "ម៉ាស៊ីនបង្កើតសំឡេងប្រើពេលយូរពេក។ សូមសាកអត្ថបទខ្លីជាង។",
   translate_failed: "ការបកប្រែមិនដំណើរការនៅពេលនេះទេ។ សូមព្យាយាមម្ដងទៀត។",
-  unsupported_audio_format: "ប្រភេទឯកសារសំឡេងនេះប្រើមិនបានទេ។ សូមប្រើ WAV, MP3, M4A, FLAC ឬ OGG។",
+  unsupported_audio_format: "ប្រភេទឯកសារសំឡេងនេះប្រើមិនបានទេ។ សូមប្រើ WAV, MP3, FLAC ឬ OGG។",
   upload_too_large: "ឯកសារធំពេក។",
   audio_too_long: "សំឡេងវែងពេក។ សូមប្រើសំឡេងខ្លីជាង។",
   invalid_audio: "មិនអាចអានឯកសារសំឡេងនេះបានទេ។",
@@ -66,8 +70,8 @@ export type HistoryItem = {
 };
 export type Project = { id: string; name: string; description: string; theme: string; cast: Record<string, string>; created_at: string; drafts: string[] };
 export type Job<T> = {
-  id: string; status: "queued" | "running" | "done" | "error" | "cancelled"; done: number; total: number;
-  note: string; ahead: number; result: T | null; error: string;
+  id: string; status: "queued" | "running" | "completed" | "failed" | "cancelled"; done: number; total: number;
+  note: string; ahead: number; result: T | null; error: string; error_code: string;
 };
 
 /** Load once, with a way to reload. */
@@ -112,8 +116,8 @@ export function useJob<T>(base: string, remember?: string) {
     }
     if (!alive.current) return null;
     if (remember) sessionStorage.removeItem(remember);
-    if (current.status === "error") throw new ApiError(current.error, 500, "failed");
-    return current.status === "done" ? current.result : null;
+    if (current.status === "failed") throw new ApiError(current.error, 500, current.error_code);
+    return current.status === "completed" ? current.result : null;
   }, [base, remember]);
 
   useEffect(() => {

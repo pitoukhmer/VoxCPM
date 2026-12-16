@@ -1,17 +1,24 @@
 """TTS provider abstraction.
 
 A provider hides *how* audio is produced behind a small, stable interface so the
-API routes never talk to a concrete model directly. Two concrete providers exist:
-VoxCPMProvider (real model) and MockTTSProvider (deterministic, no model).
+API routes never talk to a concrete model directly. Three concrete providers exist:
+MockTTSProvider (deterministic, no model), VoxCPMProvider (real model on this
+computer) and RemoteGPUProvider (a separate GPU worker).
 """
 
 from __future__ import annotations
 
 import abc
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy as np
+
+from ..validation import ValidationError
+
+
+class ProviderError(ValidationError):
+    """The provider could not make the audio. Has a stable code and a message that is safe to show."""
 
 
 @dataclass
@@ -30,6 +37,10 @@ class SynthesisRequest:
     inference_timesteps: int = 10
     denoise: bool = False
     seed: Optional[int] = None
+    language: Optional[str] = None  # ISO code when known; the model detects it otherwise
+    job_id: Optional[str] = None  # lets a remote worker recognise a repeated request
+    # Called while waiting. Raises to stop the work (see jobs.JobCancelled).
+    check_cancel: Optional[Callable[[], None]] = None
 
 
 @dataclass
@@ -40,6 +51,7 @@ class SynthesisResult:
     provider: str = ""
     device: str = ""
     duration_s: float = 0.0
+    model_version: str = ""
 
 
 @dataclass
@@ -74,6 +86,10 @@ class TTSProvider(abc.ABC):
 
     @property
     def device(self) -> str:
+        return "unknown"
+
+    @property
+    def model_version(self) -> str:
         return "unknown"
 
     @abc.abstractmethod

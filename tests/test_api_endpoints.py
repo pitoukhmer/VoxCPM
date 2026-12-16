@@ -204,10 +204,10 @@ def test_profile_reference_undecodable_audio_hides_paths(client):
 
 
 def test_internal_error_does_not_leak_exception_text(client, monkeypatch):
-    def boom(req, auth=None):
+    def boom(syn, ticket):
         raise RuntimeError("/Users/secret/path/model.safetensors missing")
 
-    monkeypatch.setattr(api_mod, "_synthesize", boom)
+    monkeypatch.setattr(api_mod, "_make", boom)
     for route in ("/api/generate", "/api/tts"):
         r = client.post(route, json={"text": "hello"})
         assert r.status_code == 500

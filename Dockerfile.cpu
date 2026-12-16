@@ -1,13 +1,13 @@
 # CPU-only image for the VoxCPM web/API layer.
 # No NVIDIA toolkit required. Suitable for a non-GPU VPS (e.g. Hostinger KVM 2)
 # running mock mode or slow CPU inference. For GPU inference use the GPU profile.
-# Builds the website, studio and admin pages.
+# Builds the website and studio. The admin hub is left out: it has no login and never runs on a server.
 FROM --platform=$BUILDPLATFORM node:22-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-fund --no-audit
 COPY web/ ./
-RUN npm run build
+RUN SITE_ONLY=1 npm run build
 
 FROM python:3.11-slim
 

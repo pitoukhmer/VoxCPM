@@ -276,6 +276,9 @@ class ManagedService:
         
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
+        # This hub runs on a computer that has the model, so it starts the real voice unless told otherwise.
+        if not env.get("TTS_BACKEND") and not env.get("TTS_PROVIDER"):
+            env["TTS_BACKEND"] = "voxcpm"
         env["GRADIO_SERVER_PORT"] = str(self.port)
 
         self.append_log_line(f"🚀 Launching {self.name}...")

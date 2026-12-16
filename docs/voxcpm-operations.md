@@ -17,8 +17,8 @@ All commands assume the project `.venv` (Python 3.11) and repo root.
 | Real smoke test (MPS) | `PYTORCH_ENABLE_MPS_FALLBACK=1 VOXCPM_DEVICE=auto .venv/bin/python scripts/smoke_test.py` |
 | Real smoke test (CPU) | `VOXCPM_DEVICE=cpu .venv/bin/python scripts/smoke_test.py` |
 | Benchmark | `TTS_MOCK_MODE=true .venv/bin/python scripts/benchmark.py` (or real: drop the flag + set device) |
-| Start engine (local, no public tunnel) | `.venv/bin/python server.py --port 8000` |
-| Start engine in mock mode | `TTS_MOCK_MODE=true .venv/bin/python server.py --port 8000` |
+| Start engine (local, no public tunnel) | `TTS_BACKEND=voxcpm .venv/bin/python server.py --port 8000` |
+| Start engine in mock mode | `.venv/bin/python server.py --port 8000` (the default) |
 | Start admin hub + engine | `./start_all.sh 8809` |
 | Health / readiness | `curl -s localhost:8000/health` · `curl -s localhost:8000/ready` |
 
@@ -26,8 +26,7 @@ All commands assume the project `.venv` (Python 3.11) and repo root.
 
 | Action | Command |
 |---|---|
-| Build + start CPU profile | `docker compose --profile cpu up --build` |
-| Start in mock mode | `TTS_MOCK_MODE=true docker compose --profile cpu up --build` |
+| Build + start CPU profile (mock) | `docker compose --profile cpu up --build` |
 | Start GPU profile (needs NVIDIA) | `docker compose --profile gpu up --build` |
 | View logs | `docker compose --profile cpu logs -f` |
 | Stop services | `docker compose --profile cpu down` |
@@ -39,33 +38,24 @@ All commands assume the project `.venv` (Python 3.11) and repo root.
 - CPU container binds to `127.0.0.1:8000` only. For public access, place a reverse proxy (TLS) in front.
 - The model is mounted read-only from `./pretrained_models`, not baked into the image (keeps images small; respects the 4.3 GB weights).
 
-## Synchronous vs. asynchronous generation
+## How audio is generated
 
-**Current behavior (local dev): synchronous.** A `POST /api/generate` loads/uses the
-model in the request thread and returns when done. A process-wide `synthesis_lock`
-serialises model access so concurrent requests queue instead of running multiple 2B
-inferences at once (which would exhaust RAM/VRAM — measured peak ~9.4 GB RSS per
-generation on MPS, see `voxcpm-benchmark.md`).
+- The studio and the home page demo use background jobs (`src/voxcpm/jobs.py`): `queued`, `running`, `completed`, `failed`
+  or `cancelled`. `MAX_CONCURRENT_JOBS` sets how many run at once.
+- API calls (`/api/tts`, `/api/generate`, `/api/generate-script`, `/v1/text-to-speech/*`) wait for the audio.
+- On this computer a `synthesis_lock` lets only one piece of audio be made at a time, because each one needs about 9.4 GB
+  (see `voxcpm-benchmark.md`). A GPU worker uses `GPU_WORKER_MAX_CONCURRENCY` instead.
+- Jobs live in memory. A restart loses unfinished jobs; saved audio, history and usage stay.
+- Redis or Celery is not needed for a single server.
 
-This is fine for local testing and low request rates, but a single request can take
-tens of seconds (first generation) so it is **not** suitable for high concurrency.
+## Limits, usage records and timeouts
 
-**Recommended production design (not yet built — no new infra added):**
-1. **Job model** — `POST /api/generate` enqueues a job and returns `{job_id}`; clients poll `GET /api/jobs/{job_id}` for `queued|running|done|error` + the result URL. A job store can follow the existing JSON-store pattern (like `api_keys.py`/`storage.py`) — no new database required.
-2. **Single worker** — one worker process holds the model and drains the queue serially (respecting the ~9.4 GB footprint). Scale by adding worker processes/hosts, each with its own model, behind the API.
-3. **Backpressure** — cap queue depth; reject with `429` when full.
-4. **Only introduce Redis/Celery/RQ** if you need cross-host queues or persistence beyond a single box. For one VPS, an in-process queue + SQLite/JSON is sufficient and avoids new infrastructure.
-
-The provider abstraction already isolates model access, so moving from sync to a
-worker/queue is an additive change in the API layer, not a rewrite.
-
-## Rate limiting & timeouts (placeholders: not implemented)
-The project had no rate limiter before this work, so none was added; adding one would mean new
-infrastructure. Until then:
-- **Rate limiting:** the single-flight `synthesis_lock` is the only throttle; it serialises work
-  but does not reject anyone. Before public launch, add per-key limits at the reverse proxy
-  (e.g. Nginx `limit_req` or Traefik `RateLimit` middleware) keyed on the `X-API-Key` header, and/or a
-  per-key counter in the API returning `429` with the standard error envelope.
+- **Limits** (`MAX_TEXT_LENGTH`, `MAX_AUDIO_SECONDS`, `MAX_JOBS_PER_USER`, `MONTHLY_AUDIO_SECONDS`) are checked before any
+  audio is made. See `voxcpm-configuration.md`. Audio and monthly limits are off until you set them.
+- **Usage records** are in `data/usage/<YYYY-MM>.jsonl`, one line per accepted request or job, without text or keys.
+  Audio made before a script failed or was stopped counts too, because it used the engine.
+- All visitors of the home page demo count as one customer (`demo`) for these limits.
+- There is no limit on requests per second. Add one at the reverse proxy before public launch.
 - **Timeouts:** generation has no in-process timeout (PyTorch inference cannot be safely
   interrupted mid-step). Bound it from outside: set the reverse proxy read timeout (for example 120 s)
   and keep `VOXCPM_MAX_TEXT_LENGTH` short. The async job design above removes long-held HTTP

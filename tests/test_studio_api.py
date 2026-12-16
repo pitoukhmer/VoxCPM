@@ -83,7 +83,7 @@ def test_speech_job_history_and_downloads(env):
     app, keys, _ = env
     c = _signed_in(app, keys.create("A"))
     job = _finish(c, c.post("/api/studio/speech", json={"text": "សួស្តី hello", "voice": "warm-woman"}))
-    assert job["status"] == "done", job
+    assert job["status"] == "completed", job
     item = c.get("/api/studio/history").json()["items"][0]
     assert item["available"] and item["characters"] == len("សួស្តី hello")
     assert c.get(f"/api/studio/audio/{item['id']}").headers["content-type"] == "audio/wav"
@@ -100,7 +100,7 @@ def test_script_job_has_subtitles(env):
     assert r.status_code == 400 and "Sophea" in r.json()["error"]["message"]
     body["cast"]["Sophea"] = "warm-woman"
     job = _finish(c, c.post("/api/studio/script", json=body))
-    assert job["status"] == "done", job
+    assert job["status"] == "completed", job
     srt = c.get(f"/api/studio/audio/{job['result']['id']}?format=srt").text
     assert "[Sophea] Hi there." in srt and "-->" in srt
 
@@ -153,7 +153,7 @@ def test_demo_is_limited(env):
     ask = {"text": "hi", "voice": "warm-woman"}
     assert c.post("/api/demo", json={**ask, "text": "x" * 161}).status_code == 400
     for _ in range(studio_api.DEMO_PER_VISITOR_HOUR):
-        assert _finish(c, c.post("/api/demo", json=ask), "/api/demo/")["status"] == "done"
+        assert _finish(c, c.post("/api/demo", json=ask), "/api/demo/")["status"] == "completed"
     assert c.post("/api/demo", json=ask).status_code == 429
 
 

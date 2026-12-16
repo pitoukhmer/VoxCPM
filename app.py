@@ -474,7 +474,7 @@ class VoxCPMDemo:
         else:
             logger.info(f"[Voice Design] control: {control[:50] if control else 'None'}...")
 
-        logger.info(f"Generating audio for text: '{final_text[:80]}...' ({len(final_text)} chars)")
+        logger.info(f"Generating audio ({len(final_text)} chars)")
         generate_kwargs = self._build_generate_kwargs(
             final_text=final_text,
             audio_path=audio_path,
@@ -554,7 +554,7 @@ def create_demo_interface(demo: VoxCPMDemo):
         try:
             logger.info("Running ASR on reference audio...")
             asr_text = demo.prompt_wav_recognition(audio_path)
-            logger.info(f"ASR result: {asr_text[:60]}...")
+            logger.info(f"ASR finished ({len(asr_text)} chars)")
             return gr.update(value=asr_text)
         except Exception as e:
             logger.warning(f"ASR recognition failed: {e}")
@@ -574,7 +574,7 @@ def create_demo_interface(demo: VoxCPMDemo):
             asr_text = demo.prompt_wav_recognition(voice_audio_path)
             if not asr_text or not asr_text.strip():
                 raise gr.Error("Could not transcribe audio. Please try again with clearer speech.")
-            logger.info(f"Voice input ASR result: {asr_text[:80]}...")
+            logger.info(f"Voice input ASR finished ({len(asr_text)} chars)")
             if append_mode and existing_text and existing_text.strip():
                 combined = existing_text.rstrip() + " " + asr_text.strip()
                 return combined, _update_char_counter(combined)

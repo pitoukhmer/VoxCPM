@@ -17,6 +17,8 @@ export function Developers() {
     ["401", t("The key is missing, wrong or turned off.", "គ្មានសោ សោខុស ឬសោត្រូវបានបិទ។")],
     ["404", t("The voice does not exist, or your key cannot use it.", "គ្មានសំឡេងនេះ ឬសោរបស់អ្នកប្រើវាមិនបាន។")],
     ["400", t("The text is empty or too long. The message says which.", "អត្ថបទទទេ ឬវែងពេក។ សារនឹងប្រាប់មូលហេតុ។")],
+    ["429", t("Too many requests at once, or your monthly limit is reached. The message says which.", "សំណើច្រើនពេកក្នុងពេលតែមួយ ឬអស់កំណត់ប្រចាំខែ។ សារនឹងប្រាប់មូលហេតុ។")],
+    ["502 / 503 / 504", t("The voice engine is not available. Try again in a few minutes.", "ម៉ាស៊ីនបង្កើតសំឡេងមិនដំណើរការ។ សូមព្យាយាមម្ដងទៀតបន្តិចទៀត។")],
     ["500", t("Audio failed. Send us the request_id from the reply.", "បង្កើតសំឡេងមិនបាន។ សូមផ្ញើ request_id មកយើង។")],
   ];
   return (

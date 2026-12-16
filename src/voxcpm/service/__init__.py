@@ -8,6 +8,7 @@ configurable (env-driven), and safe (validation + provider health).
 
 from .config import TTSConfig, get_config, reset_config
 from .providers import (
+    ProviderError,
     TTSProvider,
     SynthesisRequest,
     SynthesisResult,
@@ -21,6 +22,7 @@ __all__ = [
     "TTSConfig",
     "get_config",
     "reset_config",
+    "ProviderError",
     "TTSProvider",
     "SynthesisRequest",
     "SynthesisResult",

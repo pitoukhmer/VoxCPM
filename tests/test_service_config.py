@@ -20,7 +20,7 @@ def _clean_env(monkeypatch):
 
 def test_defaults():
     cfg = config_mod.TTSConfig()
-    assert cfg.provider == "voxcpm"
+    assert cfg.provider == "mock"
     assert cfg.mock_mode is False
     assert cfg.device == "auto"
     assert cfg.max_text_length == 2000

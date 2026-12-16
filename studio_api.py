@@ -9,7 +9,6 @@ import re
 import time
 import uuid
 from collections import deque
-from pathlib import Path
 from typing import Any, Deque, Dict, List, Optional
 from urllib.parse import quote
 
@@ -23,8 +22,9 @@ from voxcpm.activity import get_activity_store
 from voxcpm.api_keys import APIKey, SESSION_SECONDS, make_session
 from voxcpm.audio_assembler import assemble_with_timings, generate_srt, save_wav
 from voxcpm.jobs import Job, QueueFull, jobs
+from voxcpm.metering import Ticket, get_meter
 from voxcpm.project_store import Project, get_project_store
-from voxcpm.script_parser import THEMES, get_characters, parse_script
+from voxcpm.script_parser import THEMES, get_characters
 from voxcpm.service import get_config
 from voxcpm.service.storage_cleanup import cleanup_outputs
 from voxcpm.service.validation import ValidationError, resolve_within, validate_text
@@ -37,20 +37,18 @@ from voxcpm.voice_catalog import (
 router = APIRouter()
 Auth = Optional[APIKey]
 
-MAX_SCRIPT_CHARS = 30_000
-MAX_SCRIPT_LINES = 300
+MAX_SCRIPT_CHARS = core.MAX_SCRIPT_CHARS
 DEMO_MAX_CHARS = 160
 DEMO_PER_VISITOR_HOUR = 5
 DEMO_TOTAL_HOUR = 60
 
 
-def _owner(auth: Auth) -> str:
-    return auth.id if auth else "local"
+_owner = core.owner_of
 
 
-def _submit(owner: str, total: int, work, max_active: Optional[int] = None) -> Dict[str, Any]:
+def _submit(owner: str, total: int, work, characters: int) -> Dict[str, Any]:
     try:
-        return jobs.view(jobs.submit(owner, total, work, max_active))
+        return jobs.view(jobs.submit(owner, total, work, characters))
     except QueueFull:
         raise ValidationError("busy", "Other audio is still being made. Please wait for it to finish.", 429)
 
@@ -61,7 +59,7 @@ def _submit(owner: str, total: int, work, max_active: Optional[int] = None) -> D
 def site_info():
     cfg = get_config()
     return {**load_site(), "test_mode": cfg.effective_provider() == "mock",
-            "max_text_length": cfg.max_text_length, "demo_max_chars": DEMO_MAX_CHARS}
+            "max_text_length": cfg.text_limit(), "demo_max_chars": DEMO_MAX_CHARS}
 
 
 @router.get("/api/catalog")
@@ -112,9 +110,9 @@ def demo(req: DemoRequest, request: Request):
     def work(job: Job):
         job.step(0)
         return _speak_to_file(core.GenerateRequest(
-            text=text, control_instruction=preset["instruction"], seed=preset["seed"]), None)
+            text=text, control_instruction=preset["instruction"], seed=preset["seed"]), None, job.ticket)
 
-    return _submit("demo", 1, work)
+    return _submit("demo", 1, work, len(text))
 
 
 @router.get("/api/demo/{job_id}")
@@ -217,8 +215,8 @@ def _request_for(voice: Optional[str], text: str, auth: Auth, style: str = "", i
         seed=profile.voice_seed, inference_timesteps=steps), profile.name
 
 
-def _speak_to_file(req: "core.GenerateRequest", auth: Auth) -> Dict[str, Any]:
-    sr, wav, _ = core._synthesize(req, auth)
+def _speak_to_file(req: "core.GenerateRequest", auth: Auth, ticket: Ticket) -> Dict[str, Any]:
+    sr, wav, _ = core._synthesize(req, auth, ticket)
     out = core.OUTPUT_DIR / f"{uuid.uuid4()}.wav"
     save_wav(wav, sr, str(out))
     cleanup_outputs(get_config())
@@ -240,12 +238,12 @@ def speech(req: SpeechRequest, auth: Auth = Depends(core.verify_api_key)):
 
     def work(job: Job):
         job.step(0)
-        made = _speak_to_file(gen, auth)
+        made = _speak_to_file(gen, auth, job.ticket)
         core.get_api_key_store().touch(_owner(auth))
         return get_activity_store().record(_owner(auth), kind="speech", title=text, voice=voice_name,
                                            file=made["file"], characters=len(text), seconds=made["seconds"])
 
-    return _submit(_owner(auth), 1, work)
+    return _submit(_owner(auth), 1, work, len(text))
 
 
 @router.get("/api/studio/jobs/{job_id}")
@@ -276,12 +274,7 @@ class ScriptRequest(BaseModel):
 
 
 def _parse(req: ScriptRequest):
-    if len(req.script) > MAX_SCRIPT_CHARS:
-        raise ValidationError("text_too_long", f"Scripts can be up to {MAX_SCRIPT_CHARS:,} characters.", 400)
-    lines = parse_script(req.script, theme=req.theme)
-    if len(lines) > MAX_SCRIPT_LINES:
-        raise ValidationError("text_too_long", f"Scripts can have up to {MAX_SCRIPT_LINES} lines.", 400)
-    return lines
+    return core.parse_limited_script(req.script, req.theme)
 
 
 @router.post("/api/studio/script/parse")
@@ -309,7 +302,7 @@ def script_generate(req: ScriptRequest, auth: Auth = Depends(core.verify_api_key
         clips, rate = [], None
         for i, (ln, gen) in enumerate(zip(lines, requests)):
             job.step(i, ln.character)
-            sr, wav, _ = core._synthesize(gen, auth)
+            sr, wav, _ = core._synthesize(gen, auth, job.ticket)
             rate = rate or sr
             clips.append((wav, ln.gap_after))
         job.step(len(lines))
@@ -325,7 +318,7 @@ def script_generate(req: ScriptRequest, auth: Auth = Depends(core.verify_api_key
             voice=", ".join(get_characters(lines))[:120], file=out.name,
             characters=sum(len(ln.text) for ln in lines), seconds=len(audio) / rate, cues=cues)
 
-    return _submit(_owner(auth), len(lines), work)
+    return _submit(_owner(auth), len(lines), work, sum(len(r.text) for r in requests))
 
 
 # ── History, downloads, usage ──────────────────────────────────────────────
@@ -381,7 +374,12 @@ def audio(item_id: str, format: str = "wav", download: bool = False, auth: Auth 
 
 @router.get("/api/studio/usage")
 def usage(auth: Auth = Depends(core.verify_api_key)):
-    return get_activity_store().usage(_owner(auth))
+    cfg = get_config()
+    return {**get_activity_store().usage(_owner(auth)),
+            "limits": {"monthly_seconds": cfg.monthly_audio_seconds,
+                       "used_seconds": get_meter().used_this_month(_owner(auth)),
+                       "request_seconds": cfg.max_generated_seconds, "text_length": cfg.text_limit(),
+                       "jobs": cfg.max_jobs_per_user}}
 
 
 # ── Projects and saved scripts ─────────────────────────────────────────────

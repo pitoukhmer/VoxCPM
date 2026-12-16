@@ -84,6 +84,10 @@ class VoxCPMProvider(TTSProvider):
     def device(self) -> str:
         return self._configured_device
 
+    @property
+    def model_version(self) -> str:
+        return self._safe_model()
+
     def synthesize(self, req: SynthesisRequest) -> SynthesisResult:
         if self._demo is None:
             raise RuntimeError("VoxCPM model not initialized.")
@@ -106,6 +110,7 @@ class VoxCPMProvider(TTSProvider):
             provider=self.name,
             device=self._configured_device,
             duration_s=duration,
+            model_version=self._safe_model(),
         )
 
     def health(self) -> ProviderHealth:

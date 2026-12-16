@@ -35,7 +35,7 @@ export function Speech() {
   const [target, setTarget] = useState("km");
   const [translating, setTranslating] = useState(false);
   const { job, busy, run, error, cancel } = useJob<HistoryItem>("/api/studio/jobs", "koda-speech-job");
-  const result = job?.status === "done" ? job.result : null;
+  const result = job?.status === "completed" ? job.result : null;
   const max = site.max_text_length;
   const over = text.length > max;
 

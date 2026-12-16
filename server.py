@@ -4,9 +4,10 @@ The old Gradio screen is no longer served here, because it has no login.
 For private use, run it by itself:  python app.py --host 127.0.0.1
 
 Usage:
-  python server.py                    # default port 8000
+  python server.py                    # default port 8000, test tones only
+  TTS_BACKEND=voxcpm python server.py # the real voice on this computer
   python server.py --port 8000
-  python server.py --device mps       # Apple Silicon
+  TTS_BACKEND=voxcpm python server.py --device mps   # Apple Silicon
   docker run -p 8000:8000 voxcpm
 
 UI:       http://localhost:8000/
@@ -48,16 +49,18 @@ def main():
 
     from voxcpm.service import get_provider
 
-    if cfg.effective_provider() == "mock":
-        # Mock mode: no model and no heavy imports.
-        provider = get_provider()
-        active_device = provider.health().device
-    else:
+    if cfg.effective_provider() == "voxcpm":
         from app import VoxCPMDemo
 
         demo_instance = VoxCPMDemo(model_id=args.model_id, device=args.device)
         set_demo(demo_instance)
         active_device = demo_instance.device
+    else:
+        # Mock tones or a GPU worker: nothing heavy is loaded here.
+        provider = get_provider()
+        active_device = provider.device
+        if not provider.is_ready:
+            print("⚠️  GPU worker is not configured: set GPU_WORKER_URL and GPU_WORKER_API_KEY. No audio can be made.")
 
     api.include_router(studio_router)
     mount_web(api, "index.html", SITE_PATHS)

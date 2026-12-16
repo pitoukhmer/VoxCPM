@@ -6,6 +6,7 @@ import { defineConfig } from "vite";
 // API=http://localhost:8809 npm run dev   → then open /admin.html for the admin hub
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  build: { rollupOptions: { input: ["index.html", "admin.html"] } },
+  // SITE_ONLY=1 leaves the admin hub out. Docker images use it, because the hub never runs on a server.
+  build: { rollupOptions: { input: process.env.SITE_ONLY ? ["index.html"] : ["index.html", "admin.html"] } },
   server: { proxy: { "/api": process.env.API ?? "http://localhost:8000" } },
 });

@@ -10,7 +10,7 @@ type Totals = { generations: number; characters: number; seconds: number };
 export function ApiPage() {
   const { t } = usePrefs();
   const { session, voices } = useStudio();
-  const { data } = useLoad<{ total: Totals; month: Totals }>("/api/studio/usage");
+  const { data } = useLoad<{ total: Totals; month: Totals; limits: { monthly_seconds: number; used_seconds: number } }>("/api/studio/usage");
   const cells = (x?: Totals) => [x?.generations.toLocaleString(), x?.characters.toLocaleString(), x && (x.seconds / 60).toFixed(1)];
   return (
     <>
@@ -29,6 +29,12 @@ export function ApiPage() {
               ))}
             </tbody>
           </table>
+          {!!data?.limits.monthly_seconds && (
+            <p className="mt-3 border-t pt-3 text-[15px]">
+              {t(`Monthly limit: ${(data.limits.used_seconds / 60).toFixed(1)} of ${(data.limits.monthly_seconds / 60).toFixed(0)} minutes used.`,
+                `កំណត់ប្រចាំខែ៖ បានប្រើ ${(data.limits.used_seconds / 60).toFixed(1)} ក្នុងចំណោម ${(data.limits.monthly_seconds / 60).toFixed(0)} នាទី។`)}
+            </p>
+          )}
         </Card>
         <Card>
           <h2 className="text-lg">{t("Use your voices from code", "ប្រើសំឡេងរបស់អ្នកពីកូដ")}</h2>

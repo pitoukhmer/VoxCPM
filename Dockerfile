@@ -1,10 +1,10 @@
-# Builds the website, studio and admin pages.
+# Builds the website and studio. The admin hub is left out: it has no login and never runs on a server.
 FROM node:22-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-fund --no-audit
 COPY web/ ./
-RUN npm run build
+RUN SITE_ONLY=1 npm run build
 
 FROM nvidia/cuda:12.1.0-cudnn8-runtime-ubuntu22.04
 
