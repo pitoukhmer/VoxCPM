@@ -265,12 +265,13 @@ def _synthesize(req: GenerateRequest) -> Tuple[int, np.ndarray, Optional[int]]:
     # Validate text (empty / overlong) with a stable error code before any work.
     req.text = validate_text(req.text)
 
-    target_voice = req.voice or req.voice_id or req.reference_profile_id
+    target_voice = (req.voice or req.voice_id or req.reference_profile_id or "").strip()
     profile = _resolve_profile(target_voice, store)
 
-    # An explicitly supplied profile id that resolves to nothing is a hard error.
-    if req.reference_profile_id and profile is None:
-        raise ValidationError("invalid_speaker", f"Voice profile '{req.reference_profile_id}' not found.", 404)
+    # An explicitly requested voice (name, voice_id or profile id) that resolves to
+    # nothing is a hard error, rather than silently falling back to the default voice.
+    if target_voice and profile is None:
+        raise ValidationError("invalid_speaker", f"Voice '{target_voice[:100]}' not found.", 404)
 
     ref_audio = None
     ctrl = req.control_instruction or ""
@@ -485,6 +486,13 @@ def generate_script_endpoint(req: ScriptGenerateRequest, auth: Optional[APIKey] 
 
     if not lines:
         raise HTTPException(status_code=400, detail="No dialogue lines found in script.")
+
+    # Reject unknown profile ids up front, before any audio is generated.
+    for character, pid in req.character_profiles.items():
+        if pid and store.load(pid) is None:
+            raise ValidationError(
+                "invalid_speaker", f"Voice profile '{str(pid)[:100]}' for '{str(character)[:50]}' not found.", 404
+            )
 
     clips, results, sr = [], [], 22050
 

@@ -40,6 +40,9 @@ Two servers were exercised:
 ## Invalid request results (structured `{error:{code,message,request_id}}`)
 - Empty text `"   "` → **400** `empty_text`.
 - Invalid profile id `reference_profile_id:"nope-not-real"` → **404** `invalid_speaker` (safe message, no path).
+- Unknown voice name via `voice`, `voice_id`, `/v1/text-to-speech/{voice_id}` or a `character_profiles` id in
+  `/api/generate-script` → **404** `invalid_speaker` (since 2026-12-16; before that it silently used the default voice).
+  An empty or whitespace-only voice still means "default voice".
 - Overlong text (500 chars, limit 100) → **400** `text_too_long`.
 - Download path traversal `..%2f..%2f..%2fetc%2fpasswd` → **404**, no file contents leaked (`root:` absent).
 - **Auth gating confirmed:** with real API keys present and `VOXCPM_REQUIRE_AUTH=auto`, generation returned **401** with a safe message (no secret leak). The validation cases above were then re-run with `VOXCPM_REQUIRE_AUTH=false` (test-only) to exercise the contract past auth.

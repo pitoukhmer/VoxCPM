@@ -101,6 +101,36 @@ def test_invalid_profile_id_rejected(client):
     assert r.json()["error"]["code"] == "invalid_speaker"
 
 
+@pytest.mark.parametrize("field", ["voice", "voice_id"])
+@pytest.mark.parametrize("path", ["/api/generate", "/api/tts"])
+def test_unknown_voice_name_rejected(client, field, path):
+    """An unknown voice name must not silently fall back to the default voice."""
+    r = client.post(path, json={"text": "hi", field: "NoSuchVoice-zz9"})
+    assert r.status_code == 404
+    assert r.json()["error"]["code"] == "invalid_speaker"
+
+
+def test_unknown_voice_rejected_on_elevenlabs_route(client):
+    r = client.post("/v1/text-to-speech/NoSuchVoice-zz9", json={"text": "hi"})
+    assert r.status_code == 404
+    assert r.json()["error"]["code"] == "invalid_speaker"
+
+
+def test_blank_voice_uses_default(client):
+    """An empty or whitespace voice means "no voice requested", not an unknown one."""
+    r = client.post("/api/generate", json={"text": "hi", "voice": "   "})
+    assert r.status_code == 200
+
+
+def test_script_unknown_profile_rejected(client):
+    r = client.post(
+        "/api/generate-script",
+        json={"script": "A: Hello there.", "character_profiles": {"A": "does-not-exist"}},
+    )
+    assert r.status_code == 404
+    assert r.json()["error"]["code"] == "invalid_speaker"
+
+
 # ---- download / path traversal ----
 
 
