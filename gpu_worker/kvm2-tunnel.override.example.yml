@@ -1,0 +1,67 @@
+# Copy of /opt/voxcpm/app/docker-compose.override.yml on the KVM 2, without the real address.
+# See "Private networking" in docs/gpu-worker-implementation.md.
+services:
+  voxcpm-cpu:
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    cpus: 1.5
+
+  # Private tunnel to the GPU worker. It shares the website container's network, so the website
+  # reaches the worker on http://127.0.0.1:9100 and nothing is opened on this server.
+  gpu-tunnel:
+    profiles: ["cpu"]
+    build:
+      context: /opt/voxcpm/gpu-tunnel/image
+    image: voxcpm-gpu-tunnel
+    container_name: voxcpm-gpu-tunnel
+    network_mode: "service:voxcpm-cpu"
+    depends_on:
+      voxcpm-cpu:
+        condition: service_started
+        restart: true
+    command:
+      - ssh
+      - -N
+      - -F
+      - none
+      - -i
+      - /keys/id_ed25519
+      - -o
+      - IdentitiesOnly=yes
+      - -o
+      - BatchMode=yes
+      - -o
+      - StrictHostKeyChecking=yes
+      - -o
+      - UserKnownHostsFile=/keys/known_hosts
+      - -o
+      - ExitOnForwardFailure=yes
+      - -o
+      - ConnectTimeout=15
+      - -o
+      - ServerAliveInterval=10
+      - -o
+      - ServerAliveCountMax=3
+      - -L
+      - 127.0.0.1:9100:127.0.0.1:9100
+      - -p
+      - "GPU_SERVER_SSH_PORT"
+      - koda-tunnel@GPU_SERVER_ADDRESS
+    volumes:
+      - /opt/voxcpm/gpu-tunnel/id_ed25519:/keys/id_ed25519:ro
+      - /opt/voxcpm/gpu-tunnel/known_hosts:/keys/known_hosts:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    restart: unless-stopped
+    # 401 is the worker answering that a token is needed: the tunnel works.
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qSO- http://127.0.0.1:9100/ready 2>&1 | grep -q ' 401'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}

@@ -2,7 +2,7 @@
 
 Code: `gpu_worker/`. Image: `Dockerfile.gpu-worker`. Compose profile: `gpu-worker`.
 
-**Status: built and tested on the developer's Mac. Not deployed, and not yet run on an NVIDIA GPU (CUDA).**
+**Status: runs on the Hostinger RTX 4090 server, and the KVM 2 uses it through a private tunnel since 2026-12-16.**
 
 The worker follows `gpu-worker-contract.md`, version 1, exactly as the KVM 2 client
 (`src/voxcpm/service/providers/remote_provider.py`) already speaks it. The client was not changed.
@@ -116,8 +116,17 @@ The checksum must match.
 
 ## GPU memory
 
-**Not measured on CUDA yet.** The project's README gives about 8 GB for VoxCPM2, which should leave room on a 24 GB RTX 4090.
-The worker logs `gpu memory peak_mb=` after each job, so the first real run gives the number.
+Measured on the RTX 4090 (24 GB) on 2026-12-16: 5.8 GB at the peak, about 6.7 GB including the driver's own use.
+
+| Job | Audio | Time |
+|---|---|---|
+| 100 Khmer characters | 7.4 s | 2.3 s |
+| 100 Khmer characters, cloned voice | 6.2 s | 2.0 s |
+| 1,000 Khmer characters | 71 s | 23 s |
+| 2,000 Khmer characters (the limit) | 140 s | 42 s |
+
+The first job after a start takes 5 to 6 s, and the first cloned voice ever took 21 s. A start takes just under 3 minutes.
+The same seed gave the same length within one run, but a slightly different length after a restart (7.4 s and 7.8 s).
 
 ## Concurrency
 
@@ -161,7 +170,13 @@ for `localhost` only. And `localhost` inside the KVM 2 container is the containe
 2. **WireGuard with HTTPS.** A reverse proxy with a certificate on the GPU server's private address, and
    `GPU_WORKER_URL=https://<private name>`.
 
-Neither is set up yet. The choice belongs to the deployment step.
+**The first way is in use.** On the KVM 2, `/opt/voxcpm/app/docker-compose.override.yml` (not in Git, example in
+`gpu_worker/kvm2-tunnel.override.example.yml`) adds the container `voxcpm-gpu-tunnel` to the `cpu` profile, so it starts
+with the website. Its key is in `/opt/voxcpm/gpu-tunnel`. On the GPU server it belongs to the user `koda-tunnel`, who cannot
+log in or run commands and can only open `127.0.0.1:9100`.
+
+The tunnel reconnects by itself: at once when the connection drops, and in about 45 s when only the website container is
+restarted. If the GPU server gets a new address, port or identity, change the override file and `known_hosts`.
 
 ## Deploying, for later
 
@@ -187,11 +202,25 @@ Run the CUDA tests there before connecting the KVM 2. They need a Python environ
 VOXCPM_MODEL=/path/to/VoxCPM2 python -m pytest -rs tests/test_gpu_worker_model.py
 ```
 
+### Without Docker (how the RTX 4090 runs today)
+
+Hostinger's GPU instance is itself a container without Docker, so the worker is a systemd service: `gpu_worker/koda-worker.service`.
+
+| What | Where on the GPU server |
+|---|---|
+| Code from commit `5b7d25e`, and its Python | `/opt/koda-worker/app` |
+| Model | `/opt/koda-worker/model` |
+| Settings and token, readable by root only | `/etc/koda-worker.env` |
+| Audio, in memory, removed on stop | `/run/koda-worker` |
+
+`sudo systemctl status|restart|stop koda-worker` controls it and `sudo journalctl -u koda-worker` shows the log. It starts by
+itself after a crash and is set to start after a reboot. To remove it: stop and disable the service, then delete the places above.
+
 ## Rollback
 
-The KVM 2 is mock-only today, so stopping the worker changes nothing for visitors.
-
-1. If the KVM 2 was connected: set `TTS_MOCK_MODE=true` there and recreate its container. The website makes test tones again.
+1. On the KVM 2, set `TTS_MOCK_MODE=true` in `/opt/voxcpm/.env.staging` and run the line below in `/opt/voxcpm/app`. The
+   website makes test tones again. The settings from before the connection are in `/opt/voxcpm/backups`, named `before-gpu`.
+   `docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu up -d --no-build`
 2. Stop the worker: `docker compose --env-file gpu_worker/.env --profile gpu-worker down`
 3. For an older worker: before each update run `docker tag voxcpm-gpu-worker voxcpm-gpu-worker:previous`. To go back, tag it
    the other way round and start with `up -d --no-build`.
@@ -211,4 +240,10 @@ On an Apple M3 Max Mac, 2026-12-16:
   user with a read-only disk, publishes `127.0.0.1` only, becomes healthy in mock mode and stops cleanly. In real mode it
   stays "not ready", as it should.
 
-**Not tested:** CUDA. The two CUDA tests skip on a computer without an NVIDIA GPU.
+On the RTX 4090 server, the same day: both CUDA tests and the other worker tests passed. The KVM 2 client code, run on that
+server, made Khmer, English and cloned speech and cancelled a job. Stop, start and crash recovery worked.
+
+On https://tts.learnwithkoda.tech after connecting: demo, studio, API with 1,000 and 1,990 Khmer characters (31 s and 52 s),
+a cloned voice, and recovery from a stopped tunnel, a dropped connection and a restarted website container.
+
+**Not tested:** a reboot of either server.

@@ -1,0 +1,23 @@
+[Unit]
+Description=Koda Voice private GPU worker (127.0.0.1:9100 only)
+After=network.target
+
+[Service]
+User=koda-worker
+WorkingDirectory=/opt/koda-worker/app
+EnvironmentFile=/etc/koda-worker.env
+ExecStart=/opt/koda-worker/app/.venv/bin/python -m gpu_worker
+RuntimeDirectory=koda-worker
+RuntimeDirectoryMode=0700
+CacheDirectory=koda-worker
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
