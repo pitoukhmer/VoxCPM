@@ -362,3 +362,33 @@ def test_ready_returns_503_safely_when_provider_not_ready():
             assert forbidden not in blob
     finally:
         set_provider(None)
+
+
+# ── Ready-made voices for other apps ───────────────────────────────────────
+
+def test_every_listed_ready_made_voice_can_be_used(client, monkeypatch):
+    """Other apps list the voices, then speak with the id they were given."""
+    from voxcpm.voice_catalog import PRESET_VOICES
+
+    made = []
+    provider = api_mod.get_provider()
+    original = provider.synthesize
+    monkeypatch.setattr(provider, "synthesize", lambda req: made.append(req) or original(req))
+
+    listed = {v["voice_id"] for v in client.get("/v1/voices").json()["voices"]}
+    for preset in PRESET_VOICES:
+        assert preset["id"] in listed
+        r = client.post(f"/v1/text-to-speech/{preset['id']}", json={"text": "សួស្តី"})
+        assert r.status_code == 200 and r.headers["content-type"] == "audio/wav"
+        # The same voice as in the studio, every time.
+        assert (made[-1].control_instruction, made[-1].seed) == (preset["instruction"], preset["seed"])
+
+
+def test_ready_made_voice_keeps_the_callers_tone_and_seed(client, monkeypatch):
+    made = []
+    provider = api_mod.get_provider()
+    original = provider.synthesize
+    monkeypatch.setattr(provider, "synthesize", lambda req: made.append(req) or original(req))
+    r = client.post("/api/generate", json={"text": "hi", "voice": "deep-man", "control_instruction": "slowly", "seed": 7})
+    assert r.status_code == 200
+    assert made[-1].control_instruction.endswith("male voice, slowly") and made[-1].seed == 7

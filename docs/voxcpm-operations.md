@@ -42,6 +42,7 @@ All commands assume the project `.venv` (Python 3.11) and repo root.
 
 - The studio and the home page demo use background jobs (`src/voxcpm/jobs.py`): `queued`, `running`, `completed`, `failed`
   or `cancelled`. `MAX_CONCURRENT_JOBS` sets how many run at once.
+- Other apps can use the ready-made voices: `GET /v1/voices` lists them after the saved voices, and their ids (such as `warm-woman`) work as `voice` or `{voice_id}`.
 - API calls (`/api/tts`, `/api/generate`, `/api/generate-script`, `/v1/text-to-speech/*`) wait for the audio.
 - On this computer a `synthesis_lock` lets only one piece of audio be made at a time, because each one needs about 9.4 GB
   (see `voxcpm-benchmark.md`). A GPU worker uses `GPU_WORKER_MAX_CONCURRENCY` instead.

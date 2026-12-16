@@ -35,6 +35,7 @@ from voxcpm.storage import VoiceProfile, get_profile_store
 from voxcpm.script_parser import parse_script, THEMES
 from voxcpm.audio_assembler import assemble, save_wav
 from voxcpm.api_keys import get_api_key_store, APIKey, read_session
+from voxcpm.voice_catalog import PRESET_VOICES, get_preset, join_instruction
 from voxcpm.activity import get_activity_store
 from voxcpm.metering import Ticket, get_meter
 from voxcpm.service import get_config, get_provider, set_provider, SynthesisRequest
@@ -356,17 +357,24 @@ def _prepare(req: GenerateRequest, auth: Optional[APIKey] = None) -> SynthesisRe
     req.text = validate_text(req.text)
 
     target_voice = (req.voice or req.voice_id or req.reference_profile_id or "").strip()
-    profile = _resolve_profile(target_voice, store, auth)
+    # Ready-made voices have the same ids and the same sound here as in the studio.
+    preset = get_preset(target_voice)
+    profile = None if preset else _resolve_profile(target_voice, store, auth)
 
     # An explicitly requested voice (name, voice_id or profile id) that resolves to
     # nothing is a hard error, rather than silently falling back to the default voice.
-    if target_voice and profile is None:
+    if target_voice and profile is None and preset is None:
         raise ValidationError("invalid_speaker", f"Voice '{target_voice[:100]}' not found.", 404)
 
     ref_audio = None
     ctrl = req.control_instruction or ""
     cfg = req.cfg_value
     steps = int(req.inference_timesteps)
+    seed = req.seed
+
+    if preset:
+        ctrl = join_instruction(preset["instruction"], ctrl)
+        seed = preset["seed"] if seed is None else seed
 
     if profile:
         if not ctrl and profile.control_instruction:
@@ -395,7 +403,7 @@ def _prepare(req: GenerateRequest, auth: Optional[APIKey] = None) -> SynthesisRe
         cfg_value=min(max(float(cfg), 0.5), 10.0),
         inference_timesteps=min(max(steps, 1), MAX_STEPS),
         denoise=req.denoise,
-        seed=req.seed,
+        seed=seed,
         language="km" if is_km else None,
     )
 
@@ -477,7 +485,7 @@ class ElevenLabsTTSRequest(BaseModel):
 
 @api.get("/v1/voices")
 async def list_voices_v1(auth: Optional[APIKey] = Depends(optional_api_key)):
-    """ElevenLabs-compatible voices list."""
+    """ElevenLabs-compatible voices list: the caller's saved voices, then the ready-made ones."""
     store = get_profile_store()
     voices = []
     for p in store.list_all():
@@ -494,6 +502,15 @@ async def list_voices_v1(auth: Optional[APIKey] = Depends(optional_api_key)):
                 "inference_timesteps": p.inference_timesteps,
                 "voice_style": p.voice_style
             }
+        })
+    for preset in PRESET_VOICES:
+        voices.append({
+            "voice_id": preset["id"],
+            "name": preset["name"],
+            "category": preset["gender"],
+            "description": preset["use"],
+            "preview_url": None,
+            "settings": {},
         })
     return {"voices": voices}
 

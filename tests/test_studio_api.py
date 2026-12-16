@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 import tests.test_api_endpoints  # noqa: F401  (sets mock-mode env before api is imported)
 import api as api_mod
 import studio_api
+from voxcpm.voice_catalog import PRESET_VOICES
 from voxcpm import activity, project_store, storage
 from voxcpm.api_keys import APIKeyStore
 from voxcpm.service import config as config_mod
@@ -115,7 +116,9 @@ def test_customers_cannot_see_each_other(env):
 
     assert b.get("/api/studio/voices").json()["voices"] == []
     assert b.get("/api/profiles").json()["profiles"] == []
-    assert b.get("/v1/voices").json()["voices"] == []
+    # Only the ready-made voices everyone has, nothing of A's.
+    assert [v["voice_id"] for v in b.get("/v1/voices").json()["voices"]] == [p["id"] for p in PRESET_VOICES]
+    assert b.post(f"/v1/text-to-speech/{vid}", json={"text": "x"}).status_code == 404
     assert b.get("/api/studio/projects").json()["projects"] == []
     assert b.post("/api/studio/speech", json={"text": "x", "voice": vid}).status_code == 404
     assert b.post("/api/generate", json={"text": "x", "voice": "Private"}).status_code == 404
