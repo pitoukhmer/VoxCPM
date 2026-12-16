@@ -2,7 +2,8 @@
 
 How the Koda Voice server (control plane) talks to a separate GPU worker.
 
-**Status: the client side is written and tested against a fake worker only. No real worker exists or is connected.**
+**Status: both sides are written and tested together on one computer. No worker is deployed or connected.**
+The worker: `gpu-worker-implementation.md`.
 Client code: `src/voxcpm/service/providers/remote_provider.py`. All addresses and keys below are placeholders.
 
 ```

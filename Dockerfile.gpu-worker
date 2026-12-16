@@ -1,0 +1,42 @@
+# Private GPU worker (gpu_worker/). Not the website: see docs/gpu-worker-implementation.md.
+# PyTorch brings its own CUDA libraries, so the host only needs the NVIDIA driver and container toolkit.
+# The model files are mounted at run time and are never part of the image.
+FROM python:3.11-slim-bookworm
+
+WORKDIR /app
+
+# ffmpeg: torchcodec and MP3 input.  curl is left out on purpose: the health check is Python.
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir uv
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project --no-cache
+
+# Only what the worker runs. No website, no customer data, no settings files.
+COPY src/voxcpm ./src/voxcpm
+COPY gpu_worker ./gpu_worker
+
+RUN useradd --uid 10001 --no-create-home worker && mkdir -p /output /model && chown worker /output
+
+ENV PATH=/app/.venv/bin:$PATH \
+    PYTHONPATH=/app/src:/app \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    HOME=/tmp \
+    NUMBA_CACHE_DIR=/tmp/numba \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    TOKENIZERS_PARALLELISM=false \
+    TQDM_DISABLE=1 \
+    WORKER_OUTPUT_DIR=/output \
+    VOXCPM_MODEL=/model
+
+USER worker
+
+# WORKER_BIND_HOST stays 127.0.0.1 unless Compose changes it, so plain "docker run -p" reaches nothing.
+EXPOSE 9100
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 --start-period=600s CMD ["python", "-m", "gpu_worker", "--check"]
+STOPSIGNAL SIGTERM
+CMD ["python", "-m", "gpu_worker"]

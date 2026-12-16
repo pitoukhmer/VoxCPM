@@ -3,6 +3,8 @@
 Date: 2026-12-16. Branch: `voxcpm-staging`. Everything below was checked on the developer's Mac only.
 The VPS, DNS, the reverse proxy and GPU providers were not touched.
 
+> Later the same day the worker was written: see `gpu-worker-implementation.md`. This report describes the state before that.
+
 ## Conclusion
 
 **READY FOR MOCK UI DEPLOYMENT**

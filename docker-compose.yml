@@ -2,6 +2,7 @@
 #
 #   Mock staging (KVM 2, no GPU):    docker compose --profile cpu up --build
 #   GPU (opt-in, needs NVIDIA):      docker compose --profile gpu up --build
+#   GPU worker only (GPU server):    docker compose --env-file gpu_worker/.env --profile gpu-worker up --build
 #
 # The cpu profile makes test tones only, unless TTS_MOCK_MODE=false is set on purpose.
 #
@@ -95,6 +96,56 @@ services:
       timeout: 10s
       retries: 3
       start_period: 60s
+
+  # The private GPU worker. Runs on the GPU server, never on the KVM 2. See docs/gpu-worker-implementation.md.
+  gpu-worker:
+    profiles: ["gpu-worker"]
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu-worker
+    image: voxcpm-gpu-worker
+    container_name: voxcpm-gpu-worker
+    # This machine only. The KVM 2 reaches it through a private tunnel.
+    ports:
+      - "127.0.0.1:${WORKER_BIND_PORT:-9100}:9100"
+    # Named one by one, so no other secret from an .env file reaches the worker.
+    environment:
+      - WORKER_MODE=${WORKER_MODE:-real}
+      - WORKER_AUTH_TOKEN=${WORKER_AUTH_TOKEN:-}
+      - WORKER_MAX_CONCURRENCY=${WORKER_MAX_CONCURRENCY:-1}
+      - WORKER_MAX_QUEUE=${WORKER_MAX_QUEUE:-1}
+      - WORKER_TIMEOUT_SECONDS=${WORKER_TIMEOUT_SECONDS:-120}
+      - WORKER_MAX_TEXT_LENGTH=${WORKER_MAX_TEXT_LENGTH:-2000}
+      - WORKER_MAX_AUDIO_SECONDS=${WORKER_MAX_AUDIO_SECONDS:-0}
+      - VOXCPM_DEVICE=cuda
+      - VOXCPM_MODEL=/model
+      - WORKER_OUTPUT_DIR=/output
+      # Inside the container only. The "ports" line above keeps it closed to the network.
+      - WORKER_BIND_HOST=0.0.0.0
+      - WORKER_BIND_PORT=9100
+      - WORKER_ALLOW_NON_LOCAL_BIND=true
+    volumes:
+      - ${WORKER_MODEL_DIR:-./pretrained_models/VoxCPM2}:/model:ro
+    # Audio and temporary files stay in memory and are gone when the container stops.
+    tmpfs:
+      - /output:uid=10001,mode=0700,size=1g
+      - /tmp:mode=1777,size=2g
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    stop_grace_period: 45s
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
 
 volumes:
   voxcpm-data:
