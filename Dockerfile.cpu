@@ -1,6 +1,14 @@
 # CPU-only image for the VoxCPM web/API layer.
 # No NVIDIA toolkit required. Suitable for a non-GPU VPS (e.g. Hostinger KVM 2)
 # running mock mode or slow CPU inference. For GPU inference use the GPU profile.
+# Builds the website, studio and admin pages.
+FROM --platform=$BUILDPLATFORM node:22-slim AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-fund --no-audit
+COPY web/ ./
+RUN npm run build
+
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -36,6 +44,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     && rm -f /tmp/reqs.txt
 
 COPY . .
+COPY --from=web /web/dist ./web/dist
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv pip install --python /app/.venv/bin/python --no-deps . \
     && uv pip install --python /app/.venv/bin/python deep-translator

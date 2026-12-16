@@ -1,4 +1,7 @@
-"""Production entry point: FastAPI + Gradio in one process, one port (8000).
+"""Production entry point: API + Koda Voice website and studio, one port (8000).
+
+The old Gradio screen is no longer served here, because it has no login.
+For private use, run it by itself:  python app.py --host 127.0.0.1
 
 Usage:
   python server.py                    # default port 8000
@@ -15,12 +18,12 @@ import sys
 import os
 
 import uvicorn
-import gradio as gr
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
 from api import api, set_demo
-from app import VoxCPMDemo, create_demo_interface, I18N
+from studio_api import router as studio_router
+from web_app import SITE_PATHS, mount_web
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from voxcpm.service import get_config
@@ -46,30 +49,21 @@ def main():
     from voxcpm.service import get_provider
 
     if cfg.effective_provider() == "mock":
-        # Mock mode: keep Gradio UI shell lazy (no model load) and wire MockTTSProvider for API.
-        demo_instance = VoxCPMDemo(model_id=args.model_id, device="cpu")
+        # Mock mode: no model and no heavy imports.
         provider = get_provider()
         active_device = provider.health().device
     else:
+        from app import VoxCPMDemo
+
         demo_instance = VoxCPMDemo(model_id=args.model_id, device=args.device)
         set_demo(demo_instance)
         active_device = demo_instance.device
 
-    gradio_app = create_demo_interface(demo_instance)
-    gradio_app.queue(max_size=10, default_concurrency_limit=1)
-
-    from pathlib import Path
-
-    app_with_ui = gr.mount_gradio_app(
-        api,
-        gradio_app,
-        path="/",
-        i18n=I18N,
-        allowed_paths=[str(Path("data").resolve())],
-    )
+    api.include_router(studio_router)
+    mount_web(api, "index.html", SITE_PATHS)
 
     summary = cfg.safe_summary()
-    print(f"\n🚀 VoxCPM Server v{api.version} starting on http://{args.host}:{args.port}")
+    print(f"\n🚀 Koda Voice server v{api.version} starting on http://{args.host}:{args.port}")
     print(f"   provider={summary['provider']} device={active_device} model={summary['model']}")
     print(f"   require_auth={summary['require_auth']} public_share={args.share}")
     print(f"   UI:  http://localhost:{args.port}/")
@@ -81,6 +75,8 @@ def main():
         import threading
         import time
         from pathlib import Path
+
+        import gradio as gr
 
         pub_file = Path("data/public_share_url.txt")
         pub_file.parent.mkdir(parents=True, exist_ok=True)
@@ -101,7 +97,7 @@ def main():
 
         threading.Thread(target=_launch_tunnel, daemon=True).start()
 
-    uvicorn.run(app_with_ui, host=args.host, port=args.port)
+    uvicorn.run(api, host=args.host, port=args.port)
 
 
 if __name__ == "__main__":

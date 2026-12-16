@@ -1,0 +1,105 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/noto-sans-khmer";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Koda's brand, on quiet grey pages. Components use these names, never raw shades. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Khmer Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Noto Sans Khmer Variable", monospace;
+  --breakpoint-rail: 58rem;
+}
+
+:root {
+  --canvas: #f4f4f7;
+  --surface: #ffffff;
+  --well: #f1eff7;
+  --ink: #1b1628;
+  --body: #4e4860;
+  --muted: #6c667e;
+  --line: #e3e1eb;
+  --brand: #6b46c1;
+  --brand-hover: #5a38a8;
+  --soft: #eee9fb;
+  --soft-ink: #553c9a;
+  --ok: #0a7550;
+  --ok-soft: #e2f4ec;
+  --bad: #be1350;
+  --bad-soft: #fdeaf1;
+  color-scheme: light;
+}
+:root.dark {
+  --canvas: #0f0b18;
+  --surface: #191426;
+  --well: #241d35;
+  --ink: #f6f4fb;
+  --body: #cbc5da;
+  --muted: #a099b3;
+  --line: #2f2744;
+  --brand: #7b59d4;
+  --brand-hover: #8c6be0;
+  --soft: #2b2049;
+  --soft-ink: #cdbbfb;
+  --ok: #54d3a1;
+  --ok-soft: #12332a;
+  --bad: #ff86ad;
+  --bad-soft: #3d1729;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-soft: var(--soft);
+  --color-soft-ink: var(--soft-ink);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--canvas); color: var(--body); font-weight: 500; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { color: var(--ink); font-weight: 700; text-wrap: balance; }
+  button, select, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  ::selection { background: var(--soft); color: var(--soft-ink); }
+  audio { display: none; }
+}
+
+/* Display headings. Khmer stacks vowels above and below, so it needs taller lines and no tightening. */
+@utility display-1 {
+  font-size: clamp(2.3rem, 6vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  &:where(:lang(km), :lang(km) *) { font-size: clamp(1.9rem, 4.8vw, 3.4rem); line-height: 1.45; letter-spacing: 0; }
+}
+@utility display-2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  &:where(:lang(km), :lang(km) *) { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.5; letter-spacing: 0; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes hum { 50% { transform: scaleY(0.35); } }
+.rise { animation: rise 0.25s ease-out; }
+.hum > * { animation: hum 0.9s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

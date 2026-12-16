@@ -12,6 +12,8 @@ Supports:
 import os
 import json
 import time
+import hmac
+import hashlib
 import secrets
 import threading
 from pathlib import Path
@@ -34,6 +36,12 @@ class APIKey:
     last_used_at: Optional[str] = None
     usage_count: int = 0
     is_active: bool = True
+    # "customer" sees only its own work; "admin" can also manage keys and every voice.
+    role: str = "customer"
+
+    @property
+    def is_admin(self) -> bool:
+        return self.role == "admin"
 
     def to_dict(self, expose_full_key: bool = False) -> Dict[str, Any]:
         data = asdict(self)
@@ -53,6 +61,7 @@ class APIKey:
             last_used_at=d.get("last_used_at"),
             usage_count=int(d.get("usage_count", 0)),
             is_active=bool(d.get("is_active", True)),
+            role="admin" if d.get("role") == "admin" else "customer",
         )
 
 
@@ -121,7 +130,7 @@ class APIKeyStore:
                     return APIKey.from_dict(d)
             return None
 
-    def create(self, name: str = "College Dev Key") -> APIKey:
+    def create(self, name: str = "College Dev Key", role: str = "customer") -> APIKey:
         with _LOCK:
             raw_list = self._read_raw()
             key_id = f"key_{secrets.token_hex(6)}"
@@ -140,6 +149,7 @@ class APIKeyStore:
                 last_used_at=None,
                 usage_count=0,
                 is_active=True,
+                role="admin" if role == "admin" else "customer",
             )
 
             raw_list.insert(0, asdict(api_key))
@@ -169,6 +179,26 @@ class APIKeyStore:
                 self._write_raw(raw_list)
             return found
 
+    def set_role(self, key_id: str, role: str) -> Optional[APIKey]:
+        with _LOCK:
+            raw_list = self._read_raw()
+            for d in raw_list:
+                if d.get("id") == key_id:
+                    d["role"] = "admin" if role == "admin" else "customer"
+                    self._write_raw(raw_list)
+                    return APIKey.from_dict(d)
+            return None
+
+    def touch(self, key_id: Optional[str]) -> None:
+        """Note that a key was used through the studio, which signs in with a cookie."""
+        with _LOCK:
+            raw_list = self._read_raw()
+            for d in raw_list:
+                if d.get("id") == key_id:
+                    d["last_used_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+                    self._write_raw(raw_list)
+                    return
+
     def verify_and_record(self, raw_key: str) -> Optional[APIKey]:
         """Verify the given key string and record usage timestamp + counter."""
         if not raw_key:
@@ -183,6 +213,33 @@ class APIKeyStore:
                     self._write_raw(raw_list)
                     return APIKey.from_dict(d)
             return None
+
+
+SESSION_SECONDS = 30 * 24 * 3600
+
+
+def _session_signature(key: APIKey, expires: int) -> str:
+    return hmac.new(key.key.encode(), f"session:{key.id}:{expires}".encode(), hashlib.sha256).hexdigest()
+
+
+def make_session(key: APIKey) -> str:
+    """Signed browser session. It is signed with the key itself, so disabling or
+    deleting the key ends every session, and the key never sits in the cookie."""
+    expires = int(time.time()) + SESSION_SECONDS
+    return f"{key.id}.{expires}.{_session_signature(key, expires)}"
+
+
+def read_session(store: APIKeyStore, token: Optional[str]) -> Optional[APIKey]:
+    try:
+        key_id, expires, signature = (token or "").split(".")
+        if int(expires) < time.time():
+            return None
+    except ValueError:
+        return None
+    key = store.get_by_id(key_id)
+    if not key or not key.is_active:
+        return None
+    return key if hmac.compare_digest(signature, _session_signature(key, int(expires))) else None
 
 
 _STORE: Optional[APIKeyStore] = None

@@ -23,6 +23,12 @@ print " 🌐 Admin Dashboard:  http://localhost:${PORT}/"
 print " 🎨 VoxCPM Web & API: http://localhost:8000/"
 print "=======================================================\n"
 
-lsof -ti:${PORT} | xargs kill -9 2>/dev/null
+# Build the website, studio and admin pages when they are missing or out of date.
+if [ ! -f web/dist/index.html ] || [ -n "$(find web/src web/public web/*.html web/package.json -newer web/dist/index.html -print -quit)" ]; then
+    print "Building the web app..."
+    (cd web && { [ -d node_modules ] || npm ci --no-fund --no-audit; } && npm run build) || { print "Web app build failed"; exit 1 }
+fi
+
+lsof -ti:${PORT} -sTCP:LISTEN | xargs kill -9 2>/dev/null
 
 $PYTHON_BIN admin_server.py --port "${PORT}" --auto-start

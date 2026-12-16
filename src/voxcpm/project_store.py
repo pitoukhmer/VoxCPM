@@ -10,6 +10,7 @@ from datetime import datetime
 
 _BASE = Path("data")
 PROJECTS_DIR = _BASE / "projects"
+_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 
 
 @dataclass
@@ -20,6 +21,7 @@ class Project:
     theme: str = "default"
     cast: Dict[str, str] = field(default_factory=dict)   # char_name -> profile_id
     created_at: str = ""
+    owner_id: str = ""      # access key that created it; empty => created by the operator
 
     @classmethod
     def create(cls, name: str, **kwargs) -> "Project":
@@ -48,6 +50,9 @@ class ProjectStore:
         self.base_dir.mkdir(parents=True, exist_ok=True)
 
     def _dir(self, pid: str) -> Path:
+        # Ids come from URLs: anything that is not a plain id ("..", ".") must never reach the disk.
+        if not _ID_RE.match(pid or ""):
+            return self.base_dir / "_invalid_id"
         return self.base_dir / pid
 
     def _meta(self, pid: str) -> Path:
@@ -96,7 +101,7 @@ class ProjectStore:
 
     # ── Script drafts ─────────────────────────────────────────────────────
     def _safe_name(self, draft_name: str) -> str:
-        return re.sub(r"[^\w\-]", "_", (draft_name or "draft").strip()) or "draft"
+        return re.sub(r"[^\w\-\u1780-\u17FF]", "_", (draft_name or "draft").strip()) or "draft"
 
     def save_draft(self, pid: str, draft_name: str, content: str) -> str:
         scripts_dir = self._dir(pid) / "scripts"

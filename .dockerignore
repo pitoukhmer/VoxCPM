@@ -31,3 +31,11 @@ app_old.py
 docs
 examples
 assets
+
+# Web app build
+web/node_modules
+web/dist
+
+# Customer history and website settings
+data/activity
+data/site.json

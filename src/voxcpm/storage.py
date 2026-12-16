@@ -1,5 +1,6 @@
 """Persistent storage for voice profiles."""
 import json
+import re
 import uuid
 import shutil
 import random
@@ -9,6 +10,7 @@ from typing import Optional, List
 
 _BASE = Path("data")
 PROFILES_DIR = _BASE / "profiles"
+_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 
 
 @dataclass
@@ -23,6 +25,9 @@ class VoiceProfile:
     inference_timesteps: int = 10
     has_reference_audio: bool = False
     voice_seed: int = field(default_factory=lambda: random.randint(1, 2**31 - 1))
+
+    owner_id: str = ""      # access key that created it; empty => created by the operator
+    shared: bool = True     # shared voices are offered to every customer
 
     @classmethod
     def create(cls, name: str, **kwargs) -> "VoiceProfile":
@@ -50,6 +55,9 @@ class ProfileStore:
         self.base_dir.mkdir(parents=True, exist_ok=True)
 
     def _dir(self, pid: str) -> Path:
+        # Ids come from URLs: anything that is not a plain id ("..", ".") must never reach the disk.
+        if not _ID_RE.match(pid or ""):
+            return self.base_dir / "_invalid_id"
         return self.base_dir / pid
 
     def _meta(self, pid: str) -> Path:

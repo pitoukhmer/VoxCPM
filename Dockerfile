@@ -1,3 +1,11 @@
+# Builds the website, studio and admin pages.
+FROM node:22-slim AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-fund --no-audit
+COPY web/ ./
+RUN npm run build
+
 FROM nvidia/cuda:12.1.0-cudnn8-runtime-ubuntu22.04
 
 WORKDIR /app
@@ -16,6 +24,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
 COPY . .
+COPY --from=web /web/dist ./web/dist
 
 RUN mkdir -p data/profiles data/outputs
 

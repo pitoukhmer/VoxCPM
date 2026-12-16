@@ -19,3 +19,11 @@ data/profiles/
 data/projects/
 data/admin_logs/
 .gradio/
+
+# Web app build
+web/node_modules
+web/dist
+
+# Customer history and website settings
+data/activity
+data/site.json

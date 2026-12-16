@@ -10,7 +10,8 @@ Endpoints:
   POST /api/generate-script         - multi-character script -> assembled WAV
   GET  /api/download/{filename}     - download generated file
   GET  /api/themes                  - list available gap themes
-  GET  /admin/restart               - restart the server process
+
+The website and studio use studio_api.py, which builds on the helpers here.
 """
 import uuid
 import logging
@@ -22,7 +23,7 @@ from pathlib import Path
 from typing import Optional, Tuple, Dict, Any
 
 import numpy as np
-from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Header, Security, Depends
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Header, Security, Depends, Cookie
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -33,7 +34,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 from voxcpm.storage import VoiceProfile, get_profile_store
 from voxcpm.script_parser import parse_script, THEMES
 from voxcpm.audio_assembler import assemble, save_wav
-from voxcpm.api_keys import get_api_key_store, APIKey
+from voxcpm.api_keys import get_api_key_store, APIKey, read_session
+from voxcpm.activity import get_activity_store
 from voxcpm.service import get_config, get_provider, set_provider, SynthesisRequest
 from voxcpm.service.providers import synthesis_lock, VoxCPMProvider
 from voxcpm.service.validation import (
@@ -62,6 +64,7 @@ def verify_api_key(
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
     xi_api_key: Optional[str] = Header(None, alias="xi-api-key"),
     authorization: Optional[HTTPAuthorizationCredentials] = Security(_security),
+    koda_session: Optional[str] = Cookie(None),
 ) -> Optional[APIKey]:
     """Verify API key (ElevenLabs-style).
 
@@ -82,19 +85,66 @@ def verify_api_key(
     if not candidate and authorization and authorization.credentials:
         candidate = authorization.credentials
 
+    if not candidate and koda_session:
+        signed_in = read_session(store, koda_session)
+        if signed_in:
+            return signed_in
+
     if not candidate:
         raise HTTPException(
             status_code=401,
-            detail="Authentication required. Provide 'X-API-Key' or 'Authorization: Bearer <key>'. Manage keys in VoxCPM Admin Hub at http://localhost:8809.",
+            detail="Authentication required. Provide 'X-API-Key' or 'Authorization: Bearer <key>'.",
         )
 
     matched = store.verify_and_record(candidate)
     if not matched:
         raise HTTPException(
             status_code=401,
-            detail="Invalid or revoked API Key. Please generate a new key in the VoxCPM Admin Hub.",
+            detail="This access key is not valid or has been switched off.",
         )
     return matched
+
+
+def optional_api_key(
+    x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
+    xi_api_key: Optional[str] = Header(None, alias="xi-api-key"),
+    authorization: Optional[HTTPAuthorizationCredentials] = Security(_security),
+    koda_session: Optional[str] = Cookie(None),
+) -> Optional[APIKey]:
+    """Who is asking, without requiring it. Used by the public voice lists."""
+    store = get_api_key_store()
+    candidate = x_api_key or xi_api_key or (authorization.credentials if authorization else None)
+    if candidate:
+        found = store.get_by_key(candidate)
+        return found if found and found.is_active else None
+    return read_session(store, koda_session)
+
+
+def require_admin_key(auth: Optional[APIKey] = Depends(verify_api_key)) -> Optional[APIKey]:
+    """Key management: a customer's key must never list, reveal or change other keys."""
+    if auth is not None and not auth.is_admin:
+        raise HTTPException(status_code=403, detail="This key cannot manage access keys.")
+    return auth
+
+
+def _is_open_mode() -> bool:
+    cfg = get_config()
+    return cfg.require_auth == "false" or (cfg.require_auth != "true" and get_api_key_store().count() == 0)
+
+
+def can_see(item, auth: Optional[APIKey]) -> bool:
+    """Shared voices are visible to all; private work only to its owner and admins."""
+    if getattr(item, "shared", False):
+        return True
+    if auth is None:
+        return _is_open_mode()
+    return auth.is_admin or (bool(item.owner_id) and item.owner_id == auth.id)
+
+
+def can_edit(item, auth: Optional[APIKey]) -> bool:
+    if auth is None:
+        return _is_open_mode()
+    return auth.is_admin or (bool(item.owner_id) and item.owner_id == auth.id)
 
 
 def set_demo(demo) -> None:
@@ -181,13 +231,13 @@ class KeyCreateRequest(BaseModel):
 
 
 @api.get("/api/keys")
-def api_list_keys(auth: Optional[APIKey] = Depends(verify_api_key)):
+def api_list_keys(auth: Optional[APIKey] = Depends(require_admin_key)):
     store = get_api_key_store()
     return {"keys": store.list_all(expose_full_key=False)}
 
 
 @api.post("/api/keys")
-def api_create_key(req: KeyCreateRequest, auth: Optional[APIKey] = Depends(verify_api_key)):
+def api_create_key(req: KeyCreateRequest, auth: Optional[APIKey] = Depends(require_admin_key)):
     store = get_api_key_store()
     created = store.create(name=req.name)
     return {
@@ -198,7 +248,7 @@ def api_create_key(req: KeyCreateRequest, auth: Optional[APIKey] = Depends(verif
 
 
 @api.delete("/api/keys/{key_id}")
-def api_delete_key(key_id: str, auth: Optional[APIKey] = Depends(verify_api_key)):
+def api_delete_key(key_id: str, auth: Optional[APIKey] = Depends(require_admin_key)):
     store = get_api_key_store()
     if not store.delete(key_id):
         raise HTTPException(status_code=404, detail="Key not found")
@@ -206,7 +256,7 @@ def api_delete_key(key_id: str, auth: Optional[APIKey] = Depends(verify_api_key)
 
 
 @api.post("/api/keys/{key_id}/toggle")
-def api_toggle_key(key_id: str, auth: Optional[APIKey] = Depends(verify_api_key)):
+def api_toggle_key(key_id: str, auth: Optional[APIKey] = Depends(require_admin_key)):
     store = get_api_key_store()
     updated = store.toggle_active(key_id)
     if not updated:
@@ -215,7 +265,7 @@ def api_toggle_key(key_id: str, auth: Optional[APIKey] = Depends(verify_api_key)
 
 
 @api.get("/api/keys/{key_id}/reveal")
-def api_reveal_key(key_id: str, auth: Optional[APIKey] = Depends(verify_api_key)):
+def api_reveal_key(key_id: str, auth: Optional[APIKey] = Depends(require_admin_key)):
     store = get_api_key_store()
     key_obj = store.get_by_id(key_id)
     if not key_obj:
@@ -232,9 +282,10 @@ class GenerateRequest(BaseModel):
     cfg_value: float = 2.0
     inference_timesteps: int = 10
     denoise: bool = False
+    seed: Optional[int] = None
 
 
-def _resolve_profile(voice_identifier: Optional[str], profile_store):
+def _resolve_profile(voice_identifier: Optional[str], profile_store, auth: Optional[APIKey] = None):
     """Find voice profile by exact ID, exact Name, or partial Name match."""
     if not voice_identifier:
         return None
@@ -242,23 +293,36 @@ def _resolve_profile(voice_identifier: Optional[str], profile_store):
 
     # 1. Exact ID
     p = profile_store.load(clean)
-    if p:
+    if p and can_see(p, auth):
         return p
 
+    visible = [c for c in profile_store.list_all() if can_see(c, auth)]
+
     # 2. Case-insensitive exact name
-    for candidate in profile_store.list_all():
+    for candidate in visible:
         if candidate.name.lower() == clean.lower() or candidate.id == clean:
             return candidate
 
     # 3. Substring name match
-    for candidate in profile_store.list_all():
+    for candidate in visible:
         if clean.lower() in candidate.name.lower():
             return candidate
 
     return None
 
 
-def _synthesize(req: GenerateRequest) -> Tuple[int, np.ndarray, Optional[int]]:
+def _record(auth: Optional[APIKey], *, kind: str, title: str, voice: str, file: str, characters: int, seconds: float):
+    """Add an API call to the key's history and usage. Never fails the request."""
+    if auth is None:
+        return
+    try:
+        get_activity_store().record(auth.id, kind=kind, title=title, voice=voice, file=file,
+                                    characters=characters, seconds=seconds, source="api")
+    except Exception as exc:
+        logger.warning("usage not recorded: %s", exc)
+
+
+def _synthesize(req: GenerateRequest, auth: Optional[APIKey] = None) -> Tuple[int, np.ndarray, Optional[int]]:
     provider = get_provider()
     store = get_profile_store()
 
@@ -266,7 +330,7 @@ def _synthesize(req: GenerateRequest) -> Tuple[int, np.ndarray, Optional[int]]:
     req.text = validate_text(req.text)
 
     target_voice = (req.voice or req.voice_id or req.reference_profile_id or "").strip()
-    profile = _resolve_profile(target_voice, store)
+    profile = _resolve_profile(target_voice, store, auth)
 
     # An explicitly requested voice (name, voice_id or profile id) that resolves to
     # nothing is a hard error, rather than silently falling back to the default voice.
@@ -304,6 +368,7 @@ def _synthesize(req: GenerateRequest) -> Tuple[int, np.ndarray, Optional[int]]:
         cfg_value=cfg,
         inference_timesteps=steps,
         denoise=req.denoise,
+        seed=req.seed,
     )
     # Serialise model access so concurrent requests don't exhaust RAM/VRAM.
     with synthesis_lock:
@@ -315,10 +380,12 @@ def _synthesize(req: GenerateRequest) -> Tuple[int, np.ndarray, Optional[int]]:
 def generate(req: GenerateRequest, auth: Optional[APIKey] = Depends(verify_api_key)):
     rid = new_request_id()
     try:
-        sr, wav, seed = _synthesize(req)
+        sr, wav, seed = _synthesize(req, auth)
         out_path = OUTPUT_DIR / f"{uuid.uuid4()}.wav"
         save_wav(wav, sr, str(out_path))
         cleanup_outputs(_CONFIG)
+        _record(auth, kind="speech", title=req.text, voice=req.voice or req.voice_id or req.reference_profile_id or "",
+                file=out_path.name, characters=len(req.text), seconds=len(wav) / sr)
         log_event("generate", request_id=rid, provider=get_config().effective_provider(), sample_rate=sr, status="ok")
         return {"file": out_path.name, "seed": seed, "sample_rate": sr, "request_id": rid}
     except ValidationError:
@@ -333,10 +400,12 @@ def tts_direct(req: GenerateRequest, auth: Optional[APIKey] = Depends(verify_api
     """Direct audio output endpoint: returns audio/wav file directly in response."""
     rid = new_request_id()
     try:
-        sr, wav, seed = _synthesize(req)
+        sr, wav, seed = _synthesize(req, auth)
         out_path = OUTPUT_DIR / f"{uuid.uuid4()}.wav"
         save_wav(wav, sr, str(out_path))
         cleanup_outputs(_CONFIG)
+        _record(auth, kind="speech", title=req.text, voice=req.voice or req.voice_id or req.reference_profile_id or "",
+                file=out_path.name, characters=len(req.text), seconds=len(wav) / sr)
         log_event("tts", request_id=rid, provider=get_config().effective_provider(), sample_rate=sr, status="ok")
         return FileResponse(
             str(out_path),
@@ -362,11 +431,13 @@ class ElevenLabsTTSRequest(BaseModel):
 
 
 @api.get("/v1/voices")
-async def list_voices_v1():
+async def list_voices_v1(auth: Optional[APIKey] = Depends(optional_api_key)):
     """ElevenLabs-compatible voices list."""
     store = get_profile_store()
     voices = []
     for p in store.list_all():
+        if not can_see(p, auth):
+            continue
         voices.append({
             "voice_id": p.id,
             "name": p.name,
@@ -401,9 +472,9 @@ def tts_elevenlabs_compat(voice_id: str, req: ElevenLabsTTSRequest, auth: Option
 
 
 @api.get("/api/profiles")
-async def list_profiles():
+async def list_profiles(auth: Optional[APIKey] = Depends(optional_api_key)):
     store = get_profile_store()
-    return {"profiles": [p.to_dict() for p in store.list_all()]}
+    return {"profiles": [p.to_dict() for p in store.list_all() if can_see(p, auth)]}
 
 
 @api.post("/api/profiles")
@@ -428,6 +499,8 @@ def create_profile(
         voice_style=voice_style,
         cfg_value=cfg_value,
         inference_timesteps=int(inference_timesteps),
+        owner_id=auth.id if auth else "",
+        shared=auth is None,
     )
     audio_path = None
     if reference_audio and reference_audio.filename:
@@ -457,7 +530,8 @@ def create_profile(
 @api.delete("/api/profiles/{profile_id}")
 async def delete_profile(profile_id: str, auth: Optional[APIKey] = Depends(verify_api_key)):
     store = get_profile_store()
-    if not store.delete(profile_id):
+    profile = store.load(profile_id)
+    if not profile or not can_edit(profile, auth) or not store.delete(profile_id):
         raise HTTPException(status_code=404, detail="Profile not found")
     return {"deleted": profile_id}
 
@@ -466,7 +540,8 @@ async def delete_profile(profile_id: str, auth: Optional[APIKey] = Depends(verif
 async def get_profile_audio(profile_id: str, auth: Optional[APIKey] = Depends(verify_api_key)):
     """Reference audio is a real person's recorded voice: auth-gated like other private data."""
     store = get_profile_store()
-    path = store.audio_path(profile_id)
+    profile = store.load(profile_id)
+    path = store.audio_path(profile_id) if profile and can_see(profile, auth) else None
     if not path:
         raise HTTPException(status_code=404, detail="No reference audio for this profile")
     return FileResponse(path, media_type="audio/wav")
@@ -489,7 +564,8 @@ def generate_script_endpoint(req: ScriptGenerateRequest, auth: Optional[APIKey] 
 
     # Reject unknown profile ids up front, before any audio is generated.
     for character, pid in req.character_profiles.items():
-        if pid and store.load(pid) is None:
+        found = store.load(pid) if pid else None
+        if pid and (found is None or not can_see(found, auth)):
             raise ValidationError(
                 "invalid_speaker", f"Voice profile '{str(pid)[:100]}' for '{str(character)[:50]}' not found.", 404
             )
@@ -523,6 +599,8 @@ def generate_script_endpoint(req: ScriptGenerateRequest, auth: Optional[APIKey] 
     assembled = assemble(clips, sr)
     out_path = OUTPUT_DIR / f"script_{uuid.uuid4()}.wav"
     save_wav(assembled, sr, str(out_path))
+    _record(auth, kind="script", title=lines[0].text, voice="", file=out_path.name,
+            characters=sum(len(ln.text) for ln in lines), seconds=len(assembled) / sr)
 
     return {
         "file": out_path.name,

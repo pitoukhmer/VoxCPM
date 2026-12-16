@@ -24,10 +24,9 @@ from pathlib import Path
 from typing import Dict, Optional, List, Any
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, RedirectResponse
+from pydantic import BaseModel, Field
 
 try:
     import psutil
@@ -43,7 +42,6 @@ logger = logging.getLogger("VoxCPM-Admin")
 WORKSPACE_DIR = Path(__file__).resolve().parent
 LOGS_DIR = WORKSPACE_DIR / "data" / "admin_logs"
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
-TEMPLATE_PATH = WORKSPACE_DIR / "templates" / "admin_dashboard.html"
 
 PYTHON_EXE = (
     str(WORKSPACE_DIR / ".venv" / "bin" / "python")
@@ -52,18 +50,26 @@ PYTHON_EXE = (
 )
 
 sys.path.insert(0, str(WORKSPACE_DIR / "src"))
+from voxcpm.activity import get_activity_store
 from voxcpm.api_keys import get_api_key_store
+from voxcpm.site_settings import load_site, save_site
+from voxcpm.storage import get_profile_store
+from web_app import mount_web
+
+OWN_SCRIPTS = ("server.py", "app.py", "lora_ft_webui.py")
+
 
 def kill_process_on_port(port: int):
-    """Ensure no stale process holds the target port before launching."""
+    """Clear a stale VoxCPM process from the port. Never touches other programs."""
     try:
         if sys.platform != "win32":
-            res = subprocess.run(["lsof", "-ti", f":{port}"], capture_output=True, text=True)
+            res = subprocess.run(["lsof", "-ti", f"tcp:{port}", "-sTCP:LISTEN"], capture_output=True, text=True)
             pids = res.stdout.strip().split()
             for pid_str in pids:
                 try:
                     p = int(pid_str)
-                    if p != os.getpid():
+                    cmd = subprocess.run(["ps", "-o", "command=", "-p", str(p)], capture_output=True, text=True).stdout
+                    if p != os.getpid() and any(script in cmd for script in OWN_SCRIPTS):
                         os.kill(p, signal.SIGKILL)
                         logger.info(f"Cleaned up stale process {p} on port {port}")
                 except Exception:
@@ -258,10 +264,15 @@ class ManagedService:
         # Clean up any stale process occupying this port
         kill_process_on_port(self.port)
         time.sleep(0.15)
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            if probe.connect_ex(("127.0.0.1", self.port)) == 0:
+                raise RuntimeError(f"Port {self.port} is used by another program. Choose a different port.")
 
         cmd = [PYTHON_EXE, self.script_path, "--port", str(self.port)]
         if self.service_id in ("server", "app"):
             cmd.extend(["--device", self.device, "--model-id", self.model_id])
+        if self.service_id == "app":
+            cmd.extend(["--host", "127.0.0.1"])  # the classic screen has no login
         
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
@@ -349,8 +360,8 @@ class ServiceManager:
         self.services: Dict[str, ManagedService] = {
             "server": ManagedService(
                 service_id="server",
-                name="VoxCPM Full Server (Backend & UI)",
-                description="Unified FastAPI REST API + Gradio Web UI on port 8000.",
+                name="Koda Voice",
+                description="The website, studio and API your customers use.",
                 script_path="server.py",
                 default_port=8000,
                 default_device="auto",
@@ -360,8 +371,8 @@ class ServiceManager:
             ),
             "app": ManagedService(
                 service_id="app",
-                name="VoxCPM Standalone Gradio WebUI",
-                description="Original Gradio interface with voice clone, design & project studio.",
+                name="Classic studio",
+                description="The original Gradio screen. It has no login, so keep it private.",
                 script_path="app.py",
                 default_port=8808,
                 default_device="auto",
@@ -370,8 +381,8 @@ class ServiceManager:
             ),
             "lora": ManagedService(
                 service_id="lora",
-                name="LoRA Fine-Tuning WebUI",
-                description="Voice adaptation & custom LoRA model training studio.",
+                name="Voice training",
+                description="Train a custom voice model from your own recordings.",
                 script_path="lora_ft_webui.py",
                 default_port=7861,
                 default_device="auto",
@@ -407,12 +418,13 @@ signal.signal(signal.SIGTERM, _cleanup_handler)
 
 app = FastAPI(title="VoxCPM Admin Control Hub", version="2.6.0")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+
+@app.middleware("http")
+async def block_other_websites(request: Request, call_next):
+    """The hub has no login, so a web page open in the same browser must not reach it."""
+    if request.url.path != "/" and request.headers.get("sec-fetch-site") in ("cross-site", "same-site"):
+        return JSONResponse({"detail": "Blocked: request came from another website."}, status_code=403)
+    return await call_next(request)
 
 
 class ServiceActionRequest(BaseModel):
@@ -576,19 +588,25 @@ async def quick_restart_main():
 # ---------------------------------------------------------------------------
 
 class KeyCreateRequest(BaseModel):
-    name: str = "College Dev Key"
+    name: str = "New customer"
+    role: str = "customer"
+
+
+class KeyRoleRequest(BaseModel):
+    role: str
 
 
 @app.get("/api/keys")
 async def api_list_keys():
     store = get_api_key_store()
-    return {"keys": store.list_all(expose_full_key=False)}
+    activity = get_activity_store()
+    return {"keys": [{**k, "usage": activity.usage(k["id"])} for k in store.list_all(expose_full_key=False)]}
 
 
 @app.post("/api/keys")
 async def api_create_key(req: KeyCreateRequest):
     store = get_api_key_store()
-    created = store.create(name=req.name)
+    created = store.create(name=req.name, role=req.role)
     return {
         "success": True,
         "key": created.to_dict(expose_full_key=True),
@@ -622,11 +640,64 @@ async def api_reveal_key(key_id: str):
     return {"id": key_obj.id, "name": key_obj.name, "key": key_obj.key}
 
 
-@app.get("/", response_class=FileResponse)
-async def admin_dashboard():
-    if TEMPLATE_PATH.exists():
-        return FileResponse(TEMPLATE_PATH, media_type="text/html")
-    return HTMLResponse("<h1>Dashboard template not found</h1>")
+@app.post("/api/keys/{key_id}/role")
+async def api_key_role(key_id: str, req: KeyRoleRequest):
+    updated = get_api_key_store().set_role(key_id, req.role)
+    if not updated:
+        raise HTTPException(status_code=404, detail="API Key not found")
+    return {"success": True, "key": updated.to_dict(expose_full_key=False)}
+
+
+# ---------------------------------------------------------------------------
+# Voices offered to customers, and website settings
+# ---------------------------------------------------------------------------
+
+class ShareRequest(BaseModel):
+    shared: bool
+
+
+class SiteRequest(BaseModel):
+    name: str = Field(..., min_length=1, max_length=40)
+    contact_url: str = Field("", max_length=300)
+    contact_label: str = Field("", max_length=40)
+    demo_enabled: bool = True
+    prices: Dict[str, str] = {}
+
+
+@app.get("/api/voices")
+async def api_voices():
+    names = {k["id"]: k["name"] for k in get_api_key_store().list_all()}
+    return {"voices": [
+        {"id": p.id, "name": p.name, "description": p.description, "cloned": p.has_reference_audio,
+         "shared": p.shared, "owner": names.get(p.owner_id, "")}
+        for p in get_profile_store().list_all()
+    ]}
+
+
+@app.post("/api/voices/{voice_id}/share")
+async def api_share_voice(voice_id: str, req: ShareRequest):
+    store = get_profile_store()
+    profile = store.load(voice_id)
+    if not profile:
+        raise HTTPException(status_code=404, detail="Voice not found")
+    profile.shared = req.shared
+    store.save(profile)
+    return {"success": True, "shared": profile.shared}
+
+
+@app.get("/api/site")
+async def api_get_site():
+    return load_site()
+
+
+@app.post("/api/site")
+async def api_save_site(req: SiteRequest):
+    if req.contact_url and not re.match(r"^(https://|mailto:|tel:)", req.contact_url):
+        raise HTTPException(status_code=400, detail="The contact link must start with https://, mailto: or tel:")
+    return save_site(req.model_dump())
+
+
+mount_web(app, "admin.html", ["/"])
 
 
 # ---------------------------------------------------------------------------

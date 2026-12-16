@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Turn text into natural Khmer and English speech for videos, adverts, lessons and stories." />
+    <meta name="theme-color" content="#6B46C1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Koda Voice: Khmer text to speech</title>
+    <script>
+      // Set theme and language before first paint, so the page never flashes.
+      try {
+        const p = JSON.parse(localStorage.getItem("koda-voice-prefs") || "{}");
+        const dark = p.theme === "dark" || (p.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+        if (p.lang) document.documentElement.lang = p.lang;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
