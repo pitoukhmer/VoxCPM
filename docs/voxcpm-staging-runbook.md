@@ -8,7 +8,7 @@ at a time and check each **✅ Expect** line before moving on. If anything diffe
 don't improvise: nothing in this runbook touches your other apps, so stopping is always safe.
 
 **What this deploys:** the VoxCPM web UI and API in a Docker container named `voxcpm-cpu`, under
-its own Compose project `voxcpm` in `/opt/voxcpm`, listening on `127.0.0.1:8200`. Mock mode
+its own Compose project `voxcpm`, listening on `127.0.0.1:8200`. Mock mode
 returns placeholder audio, so you can test accounts, keys, the UI and the API without loading the
 9.4 GB model, which the KVM 2 cannot run.
 
@@ -16,6 +16,23 @@ returns placeholder audio, so you can test accounts, keys, the UI and the API wi
 Traefik, ports 80/443, the firewall, DNS, or any other Docker volume.
 
 Commands assume you are `root`. If not, prefix them with `sudo`.
+
+### Where things live on the VPS
+
+| What | Path |
+|---|---|
+| Code (git checkout of `voxcpm-staging`) | `/opt/voxcpm/app` |
+| Settings (no secrets, `chmod 600`) | `/opt/voxcpm/.env.staging`, **outside** the checkout |
+| Memory/CPU cap (untracked) | `/opt/voxcpm/app/docker-compose.override.yml` |
+| Data (API keys, profiles, outputs) | Docker volume `voxcpm_voxcpm-data` |
+
+Every Compose command must be run from `/opt/voxcpm/app` and include
+`-p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu`. Without `--env-file`, Compose finds
+no settings, falls back to port 8000 (already used by VibeVoice) and leaves mock mode off.
+
+> **Status, 2026-12-16:** steps 0–7 are done on srv849735. The container runs commit `1e491ce`
+> (checkout detached at that commit), healthy, capped at 1.5 GiB, and all smoke tests passed.
+> For day-to-day work, jump to **Everyday commands**. Steps 1–5 are for a fresh install only.
 
 ---
 
@@ -40,14 +57,14 @@ docker buildx version
 ss -tlnp | grep -E ':8200\b' || echo "port 8200 is free"
 docker ps -a --format '{{.Names}}' | grep -x voxcpm-cpu || echo "no voxcpm-cpu container yet"
 docker volume ls --format '{{.Name}}' | grep voxcpm || echo "no voxcpm volumes yet"
-ls -d /opt/voxcpm 2>/dev/null || echo "/opt/voxcpm does not exist yet"
+ls -d /opt/voxcpm/app 2>/dev/null || echo "/opt/voxcpm/app does not exist yet"
 ```
 
 ✅ **Expect, and stop if any line differs:**
 | Check | Needed |
 |---|---|
 | `free -h` → *available* column | **≥ 2.5 Gi** (the build needs ~1–2 GB; the running container ~0.7 GB) |
-| `df -h /` → *Avail* | **≥ 15 G** (image 6.6 GB plus build cache) |
+| `df -h /` → *Avail* | **≥ 15 G** (image ~5 GB plus build cache) |
 | `docker compose version` | **v2.24 or newer** (the compose file uses `env_file: required: false`) |
 | `docker buildx version` | prints a version (the Dockerfile needs BuildKit) |
 | port 8200 | `port 8200 is free` |
@@ -59,8 +76,9 @@ ls -d /opt/voxcpm 2>/dev/null || echo "/opt/voxcpm does not exist yet"
 ## Step 2 — Get the code (staging branch only)
 
 ```bash
-git clone --branch voxcpm-staging --single-branch https://github.com/pitoukhmer/VoxCPM.git /opt/voxcpm
-cd /opt/voxcpm
+mkdir -p /opt/voxcpm
+git clone --branch voxcpm-staging --single-branch https://github.com/pitoukhmer/VoxCPM.git /opt/voxcpm/app
+cd /opt/voxcpm/app
 git merge-base --is-ancestor 1e491ce HEAD && echo "verified app commit 1e491ce is included"
 git diff --name-only 1e491ce HEAD -- . ':!docs'
 ```
@@ -71,23 +89,27 @@ branch has code that wasn't verified.
 
 ## Step 3 — Write the staging settings
 
-The `.env` file holds settings only, no secrets. Write it fresh rather than copying
+The settings file holds settings only, no secrets. It lives outside the checkout, so a
+`git reset` or re-clone can never overwrite it. Write it fresh rather than copying
 `.env.example`, which has inline comments.
 
 ```bash
-cd /opt/voxcpm
-cat > .env <<'EOF'
-VOXCPM_PORT=8200
+cat > /opt/voxcpm/.env.staging <<'EOF'
+TTS_PROVIDER=mock
 TTS_MOCK_MODE=true
-VOXCPM_REQUIRE_AUTH=true
 VOXCPM_DEVICE=cpu
+VOXCPM_REQUIRE_AUTH=true
+VOXCPM_ENABLE_SHARE=false
+VOXCPM_HOST=127.0.0.1
+VOXCPM_PORT=8200
 EOF
-chmod 600 .env
+chmod 600 /opt/voxcpm/.env.staging
 ```
 
 Cap the container so it can never starve your other apps (measured use is ~670 MB):
 
 ```bash
+cd /opt/voxcpm/app
 cat > docker-compose.override.yml <<'EOF'
 services:
   voxcpm-cpu:
@@ -101,7 +123,7 @@ mkdir -p pretrained_models
 Check the result before building:
 
 ```bash
-docker compose -p voxcpm --profile cpu config | grep -E 'host_ip|published|TTS_MOCK_MODE|REQUIRE_AUTH|ENABLE_SHARE|mem_limit|name: voxcpm'
+docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu config | grep -E 'host_ip|published|TTS_MOCK_MODE|REQUIRE_AUTH|ENABLE_SHARE|mem_limit|name: voxcpm'
 ```
 
 ✅ **Expect** (order may vary): `host_ip: 127.0.0.1`, `published: "8200"`, `TTS_MOCK_MODE: "true"`,
@@ -110,8 +132,8 @@ docker compose -p voxcpm --profile cpu config | grep -E 'host_ip|published|TTS_M
 ## Step 4 — Build the image (10–25 min on 2 vCPU)
 
 ```bash
-cd /opt/voxcpm
-docker compose -p voxcpm --profile cpu build
+cd /opt/voxcpm/app
+docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu build
 docker image ls voxcpm-cpu
 ```
 
@@ -122,8 +144,8 @@ below ~500 Mi, press `Ctrl+C`; the build stops with nothing else affected.
 ## Step 5 — Start the container
 
 ```bash
-cd /opt/voxcpm
-docker compose -p voxcpm --profile cpu up -d --no-build
+cd /opt/voxcpm/app
+docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu up -d --no-build
 sleep 40
 docker inspect -f '{{.State.Health.Status}}' voxcpm-cpu
 docker stats --no-stream voxcpm-cpu
@@ -196,7 +218,7 @@ The service is bound to the VPS's localhost, so reach it through an SSH tunnel. 
 to the internet. On your **Mac**:
 
 ```bash
-ssh -N -L 8200:127.0.0.1:8200 root@<YOUR_VPS_IP>
+ssh -i ~/.ssh/<YOUR_HOSTINGER_KEY> -N -L 8200:127.0.0.1:8200 root@<YOUR_VPS_IP>
 ```
 
 Leave that running, then open http://localhost:8200 (UI) and http://localhost:8200/docs (API) in
@@ -207,27 +229,28 @@ next phase: a domain with HTTPS through your existing reverse proxy, and the GPU
 
 ---
 
-## Everyday commands (run in `/opt/voxcpm`)
+## Everyday commands (run in `/opt/voxcpm/app`)
 
 | Task | Command |
 |---|---|
-| Status | `docker compose -p voxcpm --profile cpu ps` |
-| Logs (live) | `docker compose -p voxcpm --profile cpu logs -f --tail 100` |
-| Restart | `docker compose -p voxcpm --profile cpu restart` |
-| Stop (keeps data) | `docker compose -p voxcpm --profile cpu down` |
-| Start again | `docker compose -p voxcpm --profile cpu up -d --no-build` |
+| Status | `docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu ps` |
+| Logs (live) | `docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu logs -f --tail 100` |
+| Restart | `docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu restart` |
+| Stop (keeps data) | `docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu down` |
+| Start again | `docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu up -d --no-build` |
 
-Always include `-p voxcpm`, so commands can only ever affect this project.
+Always include `-p voxcpm` (so commands only ever affect this project) and
+`--env-file /opt/voxcpm/.env.staging` (so the port, mock mode and auth settings apply).
 
 ## Updating to a newer staging commit
 
 ```bash
-cd /opt/voxcpm
+cd /opt/voxcpm/app
 git fetch origin voxcpm-staging
 git log --oneline HEAD..origin/voxcpm-staging   # review what's new
-git reset --hard origin/voxcpm-staging            # .env and the override file are untracked and kept
-docker compose -p voxcpm --profile cpu build
-docker compose -p voxcpm --profile cpu up -d --no-build
+git reset --hard origin/voxcpm-staging            # .env.staging (outside the checkout) and the untracked override are kept
+docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu build
+docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu up -d --no-build
 ```
 
 Then repeat steps 5 and 7.
@@ -237,14 +260,14 @@ Then repeat steps 5 and 7.
 Only VoxCPM's own resources are touched:
 
 ```bash
-cd /opt/voxcpm
-docker compose -p voxcpm --profile cpu down       # stops and removes the container; keeps the data volume
-docker image rm voxcpm-cpu                        # frees ~6.6 GB
+cd /opt/voxcpm/app
+docker compose -p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu down       # stops and removes the container; keeps the data volume
+docker image rm voxcpm-cpu                        # frees ~5 GB
 ```
 
 That fully undoes the deployment. Two extra steps are **permanent**, so run them only if you're sure:
 - `docker volume rm voxcpm_voxcpm-data` deletes the staging API keys and any test profiles.
-- `rm -rf /opt/voxcpm` deletes the code folder (including `.env`).
+- `rm -rf /opt/voxcpm` deletes the code folder and the settings file `.env.staging`.
 
 **Never** run `docker system prune`, `docker volume prune`, or `docker compose down -v` on this
 VPS: those can delete data belonging to your other apps.
@@ -266,7 +289,7 @@ docker compose --profile cpu build
 docker save voxcpm-cpu:latest | gzip | ssh root@<YOUR_VPS_IP> 'gunzip | docker load'
 ```
 
-Then on the VPS, do steps 2–3 (you need the compose files and `.env`), skip step 4, and continue at step 5.
+Then on the VPS, do steps 2–3 (you need the compose files and `.env.staging`), skip step 4, and continue at step 5.
 
 ## Not in this phase
 - Real VoxCPM voices: the KVM 2 has no GPU and too little RAM. The next phase adds a GPU worker.
