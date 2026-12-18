@@ -123,6 +123,35 @@ def test_seed_that_was_used_is_returned(engine):
     assert (len(audio), rate, seed) == (4800, 48000, 99)
 
 
+def test_a_line_is_made_in_one_pass_on_every_device(engine, tmp_path):
+    line = "សួស្តី។ ខ្ញុំឈ្មោះដារ៉ា។ ថ្ងៃនេះយើងទៅផ្សារ។"
+    for device in ("cpu", "cuda"):
+        engine.device = device
+        engine.generate(make_work(text=line, instruction="warm narrator"), None, lambda: None)
+        assert engine._model.calls[-1]["chunk_long_text"] is False
+        engine.generate(make_work(text=line), tmp_path / "reference.wav", lambda: None)
+        assert engine._model.calls[-1]["chunk_long_text"] is False
+    engine.generate(make_work(text="ក" * 400), tmp_path / "reference.wav", lambda: None)
+    assert engine._model.calls[-1]["chunk_long_text"] is None
+
+
+def test_recorded_voice_is_never_retried_with_another_seed(engine, tmp_path):
+    engine.generate(make_work(seed=7), tmp_path / "reference.wav", lambda: None)
+    call = engine._model.calls[-1]
+    assert (call["retry_badcase"], call["seed"]) == (False, 7)
+    # Without a recording a retry is the only guard against a runaway take.
+    engine.generate(make_work(seed=7, instruction="deep voice"), None, lambda: None)
+    assert engine._model.calls[-1]["retry_badcase"] is True
+
+
+def test_style_on_a_recorded_voice_uses_the_recording_without_continuation(engine, tmp_path):
+    ref = tmp_path / "reference.wav"
+    engine.generate(make_work(instruction="speaking softly", reference_text="words"), ref, lambda: None)
+    call = engine._model.calls[-1]
+    assert call["text"] == "(speaking softly)hello"
+    assert call["reference_wav_path"] == str(ref) and "prompt_wav_path" not in call
+
+
 def test_model_can_be_stopped_between_steps(engine):
     steps = []
 

@@ -413,7 +413,8 @@ class VoxCPMDemo:
     def _build_generate_kwargs(
         self,
         *,
-        final_text: str,
+        text: str,
+        control: str,
         audio_path: Optional[str],
         prompt_text_clean: Optional[str],
         cfg_value_input: float,
@@ -422,19 +423,21 @@ class VoxCPMDemo:
         inference_timesteps: int = 10,
         seed: Optional[int] = None,
     ) -> dict:
-        generate_kwargs = dict(
-            text=final_text,
-            reference_wav_path=audio_path,
+        # The same choices as the GPU worker: see voxcpm.voice_policy.
+        from voxcpm.voice_policy import generation_kwargs
+
+        voice_kwargs, mode = generation_kwargs(
+            text, instruction=control, reference_path=audio_path, reference_text=prompt_text_clean
+        )
+        logger.info(f"Voice mode: {mode}")
+        return dict(
             cfg_value=float(cfg_value_input),
             inference_timesteps=inference_timesteps,
             normalize=do_normalize,
             denoise=denoise,
             seed=seed,
+            **voice_kwargs,
         )
-        if prompt_text_clean and audio_path:
-            generate_kwargs["prompt_wav_path"] = audio_path
-            generate_kwargs["prompt_text"] = prompt_text_clean
-        return generate_kwargs
 
     def generate_tts_audio(
         self,
@@ -462,21 +465,14 @@ class VoxCPMDemo:
 
         control = (control_instruction or "").strip()
         control = re.sub(r"[()（）]", "", control).strip()
-        final_text = f"({control}){text}" if control else text
 
         audio_path = reference_wav_path_input if reference_wav_path_input else None
         prompt_text_clean = (prompt_text or "").strip() or None
 
-        if audio_path and prompt_text_clean:
-            logger.info(f"[Voice Cloning] prompt_wav + prompt_text + reference_wav")
-        elif audio_path:
-            logger.info(f"[Voice Control] reference_wav only")
-        else:
-            logger.info(f"[Voice Design] control: {control[:50] if control else 'None'}...")
-
-        logger.info(f"Generating audio ({len(final_text)} chars)")
+        logger.info(f"Generating audio ({len(text)} chars)")
         generate_kwargs = self._build_generate_kwargs(
-            final_text=final_text,
+            text=text,
+            control=control,
             audio_path=audio_path,
             prompt_text_clean=prompt_text_clean,
             cfg_value_input=cfg_value_input,

@@ -10,7 +10,6 @@ import abc
 import hashlib
 import json
 import logging
-import re
 import zlib
 from pathlib import Path
 from typing import Any, Callable, Optional, Tuple
@@ -112,17 +111,20 @@ class VoxCPMEngine(Engine):
             self._checkpoint()
 
     def generate(self, work: Work, reference_path: Optional[Path], checkpoint: Checkpoint) -> Audio:
-        # The same prompt format and settings as the app's own VoxCPMDemo.generate_tts_audio.
-        instruction = re.sub(r"[()（）]", "", work.instruction).strip()
-        kwargs = {}
-        if reference_path is not None:
-            kwargs["reference_wav_path"] = str(reference_path)
-            if work.reference_text:
-                kwargs.update(prompt_wav_path=str(reference_path), prompt_text=work.reference_text)
+        # The same choices as the app's own VoxCPMDemo.generate_tts_audio (see voxcpm.voice_policy):
+        # a voice with a recording is made in one pass, with its seed, and never retried with another seed.
+        from voxcpm.voice_policy import generation_kwargs
+
+        kwargs, mode = generation_kwargs(
+            work.text,
+            instruction=work.instruction,
+            reference_path=str(reference_path) if reference_path is not None else None,
+            reference_text=work.reference_text,
+        )
+        logger.info("voice mode=%s single_pass=%s", mode, kwargs["chunk_long_text"] is False)
         self._checkpoint = checkpoint
         try:
             audio = self._model.generate(
-                text=f"({instruction}){work.text}" if instruction else work.text,
                 cfg_value=work.cfg_value,
                 inference_timesteps=work.steps,
                 normalize=True,

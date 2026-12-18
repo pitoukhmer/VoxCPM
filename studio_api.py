@@ -5,6 +5,7 @@ jobs so long scripts survive proxy timeouts and the page can show progress.
 """
 
 import io
+import random
 import re
 import time
 import uuid
@@ -29,7 +30,10 @@ from voxcpm.service import get_config
 from voxcpm.service.storage_cleanup import cleanup_outputs
 from voxcpm.service.validation import ValidationError, resolve_within, validate_text
 from voxcpm.site_settings import load_site
+from voxcpm.anchors import ANCHOR_LANGUAGES, anchor_text, get_anchor_store
+from voxcpm.service import SynthesisRequest
 from voxcpm.storage import VoiceProfile, get_profile_store
+from voxcpm.transcribe import clean_transcript
 from voxcpm.voice_catalog import (
     LANGUAGE_IDS, LANGUAGES, PRESET_VOICES, QUALITY_STEPS, STYLES, get_preset, join_instruction, style_instruction,
 )
@@ -65,8 +69,10 @@ def site_info():
 @router.get("/api/catalog")
 def catalog():
     hidden = {"instruction", "seed"}
+    anchors = get_anchor_store()
     return {
-        "voices": [{k: v for k, v in p.items() if k not in hidden} for p in PRESET_VOICES],
+        "voices": [{**{k: v for k, v in p.items() if k not in hidden}, "locked": anchors.get(p["id"]) is not None}
+                   for p in PRESET_VOICES],
         "styles": [{k: v for k, v in s.items() if k not in hidden} for s in STYLES],
         "languages": LANGUAGES,
         "themes": THEMES,
@@ -110,7 +116,7 @@ def demo(req: DemoRequest, request: Request):
     def work(job: Job):
         job.step(0)
         return _speak_to_file(core.GenerateRequest(
-            text=text, control_instruction=preset["instruction"], seed=preset["seed"]), None, job.ticket)
+            text=text, voice=preset["id"], seed=preset["seed"]), None, job.ticket)
 
     return _submit("demo", 1, work, len(text))
 
@@ -164,8 +170,18 @@ def sign_out(response: Response):
 # ── Voices ─────────────────────────────────────────────────────────────────
 
 def _voice_view(p: VoiceProfile, auth: Auth) -> Dict[str, Any]:
-    return {"id": p.id, "name": p.name, "description": p.description, "instruction": p.control_instruction,
-            "cloned": p.has_reference_audio, "editable": core.can_edit(p, auth)}
+    editable = core.can_edit(p, auth)
+    view = {"id": p.id, "name": p.name, "description": p.description, "instruction": p.control_instruction,
+            "cloned": p.has_reference_audio, "editable": editable,
+            # Locked: every line starts from the same recording, so the voice cannot drift.
+            "locked": p.anchored}
+    if editable and p.has_reference_audio:
+        # What is said in a person's recording is as private as the recording.
+        view.update(transcript=p.reference_text, transcript_source=p.reference_text_source)
+    if editable and not p.has_reference_audio:
+        take = get_profile_store().take_info(p.id)
+        view["take"] = {"seed": take["seed"]} if take else None
+    return view
 
 
 @router.get("/api/studio/voices")
@@ -177,6 +193,8 @@ class VoiceUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=1, max_length=80)
     description: Optional[str] = Field(None, max_length=300)
     instruction: Optional[str] = Field(None, max_length=500)
+    # Exactly what is said in the voice's recording.
+    transcript: Optional[str] = Field(None, max_length=2000)
 
 
 @router.patch("/api/studio/voices/{voice_id}")
@@ -189,10 +207,102 @@ def update_voice(voice_id: str, req: VoiceUpdate, auth: Auth = Depends(core.veri
         profile.name = req.name.strip() or profile.name
     if req.description is not None:
         profile.description = req.description
-    if req.instruction is not None:
+    if req.instruction is not None and req.instruction != profile.control_instruction:
         profile.control_instruction = req.instruction
+        if not profile.has_reference_audio:
+            # The kept take was made from the old description: lock the voice again from the new one.
+            store.drop_anchor(profile)
+    if req.transcript is not None and profile.has_reference_audio:
+        profile.reference_text = clean_transcript(req.transcript)
+        profile.reference_text_source = "typed" if profile.reference_text else ""
     store.save(profile)
     return _voice_view(profile, auth)
+
+
+# ── Locking a voice made from a description ───────────────────────────────
+# The model invents a described voice again for every line. The owner listens to
+# takes and keeps one; from then on every line starts from that take.
+
+_NO_STORE = {"Cache-Control": "private, no-store"}
+
+
+class TakeRequest(BaseModel):
+    language: str = "km"
+    seed: Optional[int] = Field(None, ge=1, lt=2**31)
+
+
+def _require_real_voice_model() -> None:
+    if get_config().effective_provider() == "mock":
+        raise ValidationError("test_mode", "Voices can be locked only with the real voice model, not in test mode.", 409)
+
+
+def _own_described_voice(voice_id: str, auth: Auth) -> VoiceProfile:
+    profile = get_profile_store().load(voice_id)
+    if not profile or not core.can_see(profile, auth) or not core.can_edit(profile, auth):
+        raise HTTPException(404, "Voice not found")
+    if profile.has_reference_audio:
+        raise ValidationError("voice_has_recording", "This voice already takes its sound from its recording.", 409)
+    if not profile.control_instruction.strip():
+        raise ValidationError("missing_description", "Describe how the voice should sound first.", 400)
+    return profile
+
+
+@router.post("/api/studio/voices/{voice_id}/take")
+def make_take(voice_id: str, req: TakeRequest, auth: Auth = Depends(core.verify_api_key)):
+    profile = _own_described_voice(voice_id, auth)
+    _require_real_voice_model()
+    if req.language not in ANCHOR_LANGUAGES:
+        raise ValidationError("invalid_language", "Choose Khmer or English for the take.", 400)
+    text = anchor_text(req.language)
+    # Each take tries another seed unless one is asked for again.
+    seed = req.seed or random.randint(1, 2**31 - 1)
+    store = get_profile_store()
+
+    def work(job: Job):
+        job.step(0)
+        # Always from the description, also when the voice is already locked.
+        syn = SynthesisRequest(
+            text=text, control_instruction=profile.control_instruction, seed=seed,
+            cfg_value=min(max(float(profile.cfg_value or 2.0), 0.5), 10.0),
+            inference_timesteps=QUALITY_STEPS["best"], language=req.language,
+        )
+        sr, wav, used = core._make(syn, job.ticket)
+        out = store.take_path(profile.id)
+        save_wav(wav, sr, str(out))
+        kept_seed = used if isinstance(used, int) else seed
+        store.save_take_info(profile.id, text=text, seed=kept_seed, model_version=job.ticket.model_version)
+        return {"voice": profile.id, "seed": kept_seed, "seconds": round(len(wav) / sr, 2)}
+
+    return _submit(_owner(auth), 1, work, len(text))
+
+
+@router.post("/api/studio/voices/{voice_id}/take/keep")
+def keep_take(voice_id: str, auth: Auth = Depends(core.verify_api_key)):
+    profile = _own_described_voice(voice_id, auth)
+    store = get_profile_store()
+    take = store.take_info(profile.id)
+    if take is None or not core._usable_take(str(store.take_path(profile.id))):
+        raise ValidationError("no_take", "Make a take first, then keep the one you like.", 404)
+    return _voice_view(store.keep_take(profile), auth)
+
+
+@router.get("/api/studio/voices/{voice_id}/take/audio")
+def take_audio(voice_id: str, auth: Auth = Depends(core.verify_api_key)):
+    profile = _own_described_voice(voice_id, auth)
+    path = get_profile_store().take_path(profile.id)
+    if not path.is_file():
+        raise HTTPException(404, "No take")
+    return FileResponse(str(path), media_type="audio/wav", headers=_NO_STORE)
+
+
+@router.get("/api/studio/voices/{voice_id}/anchor/audio")
+def anchor_audio(voice_id: str, auth: Auth = Depends(core.verify_api_key)):
+    """A kept take is made by the model, so anyone who may use the voice may hear it."""
+    profile = get_profile_store().load(voice_id)
+    path = get_profile_store().anchor_path(voice_id) if profile and core.can_see(profile, auth) else None
+    if not path:
+        raise HTTPException(404, "No kept take")
+    return FileResponse(path, media_type="audio/wav", headers=_NO_STORE)
 
 
 # ── Speech ─────────────────────────────────────────────────────────────────
@@ -205,13 +315,13 @@ def _request_for(voice: Optional[str], text: str, auth: Auth, style: str = "", i
     preset = get_preset(voice)
     if preset:
         return core.GenerateRequest(
-            text=text, control_instruction=join_instruction(preset["instruction"], tone), seed=preset["seed"],
+            text=text, voice=preset["id"], control_instruction=tone, seed=preset["seed"],
             inference_timesteps=steps), preset["name"]
     profile = get_profile_store().load(voice or "")
     if not profile or not core.can_see(profile, auth):
         raise ValidationError("invalid_speaker", "That voice is no longer available. Choose another one.", 404)
     return core.GenerateRequest(
-        text=text, voice=profile.id, control_instruction=join_instruction(profile.control_instruction, tone),
+        text=text, voice=profile.id, control_instruction=tone,
         seed=profile.voice_seed, inference_timesteps=steps), profile.name
 
 

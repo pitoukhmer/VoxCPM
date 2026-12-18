@@ -36,6 +36,8 @@ from voxcpm.script_parser import parse_script, THEMES
 from voxcpm.audio_assembler import assemble, save_wav
 from voxcpm.api_keys import get_api_key_store, APIKey, read_session
 from voxcpm.voice_catalog import PRESET_VOICES, get_preset, join_instruction
+from voxcpm.anchors import get_anchor_store
+from voxcpm.transcribe import clean_transcript, transcribe
 from voxcpm.activity import get_activity_store
 from voxcpm.metering import Ticket, get_meter
 from voxcpm.service import get_config, get_provider, set_provider, SynthesisRequest
@@ -349,7 +351,36 @@ def _record(auth: Optional[APIKey], *, kind: str, title: str, voice: str, file: 
         logger.warning("usage not recorded: %s", exc)
 
 
-def _prepare(req: GenerateRequest, auth: Optional[APIKey] = None) -> SynthesisRequest:
+def _usable_take(path: str, checked: Optional[set] = None) -> bool:
+    """A kept take is checked like a recording before it is sent anywhere."""
+    if checked is not None and path in checked:
+        return True
+    try:
+        if not Path(path).is_file() or Path(path).is_symlink():
+            return False
+        validate_upload_size(Path(path).stat().st_size)
+        validate_reference_audio(path)
+    except (ValidationError, OSError):
+        logger.warning("an anchor recording is unusable; using the voice description instead")
+        return False
+    if checked is not None:
+        checked.add(path)
+    return True
+
+
+def _saved_anchor(store, profile: VoiceProfile, checked: Optional[set] = None) -> str:
+    """A locked voice must not silently fall back to a newly invented one."""
+    path = store.anchor_path(profile.id)
+    if path and _usable_take(path, checked):
+        return path
+    raise ValidationError(
+        "invalid_reference_audio",
+        "This voice's kept take is missing or unreadable. Make a new take on the Voices page.",
+        409,
+    )
+
+
+def _prepare(req: GenerateRequest, auth: Optional[APIKey] = None, *, checked: Optional[set] = None) -> SynthesisRequest:
     """Check the text and the voice, and turn them into provider parameters. Makes no audio."""
     store = get_profile_store()
 
@@ -367,20 +398,36 @@ def _prepare(req: GenerateRequest, auth: Optional[APIKey] = None) -> SynthesisRe
         raise ValidationError("invalid_speaker", f"Voice '{target_voice[:100]}' not found.", 404)
 
     ref_audio = None
-    ctrl = req.control_instruction or ""
+    transcript = ""
+    synthetic = False
+    # The request's direction is the style of this line only. A voice with a
+    # recording keeps its sound from the recording, so its description is not
+    # added: changing the style must never change who is speaking.
+    style = req.control_instruction or ""
+    ctrl = style
     cfg = req.cfg_value
     steps = int(req.inference_timesteps)
     seed = req.seed
 
     if preset:
-        ctrl = join_instruction(preset["instruction"], ctrl)
         seed = preset["seed"] if seed is None else seed
+        anchor = get_anchor_store().get(preset["id"])
+        if anchor and _usable_take(anchor.path, checked):
+            ref_audio, transcript, synthetic = anchor.path, anchor.text, True
+            seed = anchor.seed if req.seed is None and anchor.seed is not None else seed
+        else:
+            ctrl = join_instruction(preset["instruction"], style)
 
     if profile:
-        if not ctrl and profile.control_instruction:
-            ctrl = profile.control_instruction
+        seed = profile.voice_seed if seed is None else seed
         if profile.has_reference_audio:
             ref_audio = store.audio_path(profile.id)
+            transcript = profile.reference_text
+        elif profile.has_anchor:
+            ref_audio = _saved_anchor(store, profile, checked)
+            transcript, synthetic = profile.anchor_text, True
+        else:
+            ctrl = join_instruction(profile.control_instruction, style)
         if profile.cfg_value and req.cfg_value == 2.0:
             cfg = profile.cfg_value
         if profile.inference_timesteps and req.inference_timesteps == 10:
@@ -405,6 +452,8 @@ def _prepare(req: GenerateRequest, auth: Optional[APIKey] = None) -> SynthesisRe
         denoise=req.denoise,
         seed=seed,
         language="km" if is_km else None,
+        prompt_text=transcript if ref_audio else "",
+        synthetic_reference=synthetic,
     )
 
 
@@ -536,7 +585,16 @@ def tts_elevenlabs_compat(voice_id: str, req: ElevenLabsTTSRequest, auth: Option
 @api.get("/api/profiles")
 async def list_profiles(auth: Optional[APIKey] = Depends(optional_api_key)):
     store = get_profile_store()
-    return {"profiles": [p.to_dict() for p in store.list_all() if can_see(p, auth)]}
+    return {"profiles": [_profile_view(p, auth) for p in store.list_all() if can_see(p, auth)]}
+
+
+def _profile_view(p: VoiceProfile, auth: Optional[APIKey]) -> dict:
+    """What is said in a person's recording is as private as the recording itself."""
+    view = p.to_dict()
+    if not can_edit(p, auth):
+        view.pop("reference_text", None)
+        view.pop("reference_text_source", None)
+    return view
 
 
 @api.post("/api/profiles")
@@ -550,8 +608,11 @@ def create_profile(
     inference_timesteps: int = Form(10),
     consent: bool = Form(False),
     reference_audio: Optional[UploadFile] = File(None),
+    reference_text: str = Form("", max_length=2000),
     auth: Optional[APIKey] = Depends(verify_api_key),
 ):
+    """reference_text is exactly what is said in the recording. Left blank, it is filled in
+    by speech recognition when the server has it (see voxcpm.transcribe)."""
     store = get_profile_store()
     profile = VoiceProfile.create(
         name=name,
@@ -579,10 +640,17 @@ def create_profile(
             tmp.write(data)
             tmp.flush()
             validate_reference_audio(tmp.name)  # decode, format and duration check
+            typed = clean_transcript(reference_text)
+            if typed:
+                profile.reference_text, profile.reference_text_source = typed, "typed"
+            else:
+                heard = transcribe(tmp.name)
+                if heard:
+                    profile.reference_text, profile.reference_text_source = heard, "auto"
             store.save(profile, tmp.name)
     else:
         store.save(profile)
-    return profile.to_dict()
+    return _profile_view(profile, auth)
 
 
 @api.delete("/api/profiles/{profile_id}")

@@ -32,7 +32,9 @@ class SynthesisRequest:
     text: str
     control_instruction: str = ""
     reference_wav_path: Optional[str] = None
-    prompt_text: str = ""
+    prompt_text: str = ""  # exactly what is said in the reference recording
+    # The reference is a take the model made and the owner kept, not a person's recording.
+    synthetic_reference: bool = False
     cfg_value: float = 2.0
     inference_timesteps: int = 10
     denoise: bool = False

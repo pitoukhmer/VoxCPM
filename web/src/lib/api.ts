@@ -44,6 +44,10 @@ const KM_ERRORS: Record<string, string> = {
   upload_too_large: "ឯកសារធំពេក។",
   audio_too_long: "សំឡេងវែងពេក។ សូមប្រើសំឡេងខ្លីជាង។",
   invalid_audio: "មិនអាចអានឯកសារសំឡេងនេះបានទេ។",
+  test_mode: "អាចចាក់សោសំឡេងបានតែជាមួយម៉ូដែលសំឡេងពិតប៉ុណ្ណោះ មិនមែនក្នុងម៉ូដសាកល្បងទេ។",
+  no_take: "សូមបង្កើតសំឡេងសាកល្បងជាមុនសិន រួចរក្សាទុកមួយដែលអ្នកចូលចិត្ត។",
+  voice_has_recording: "សំឡេងនេះយកសំឡេងពីការថតរបស់វារួចហើយ។",
+  missing_description: "សូមពិពណ៌នាថាសំឡេងគួរស្ដាប់ទៅដូចម្ដេចជាមុនសិន។",
 };
 
 export function errorText(e: unknown, t: (en: string, km: string) => string) {
@@ -51,8 +55,15 @@ export function errorText(e: unknown, t: (en: string, km: string) => string) {
   return t(err.message, KM_ERRORS[err.code] ?? "មានបញ្ហាកើតឡើង។ សូមព្យាយាមម្ដងទៀត។");
 }
 
-export type Preset = { id: string; name: string; name_km: string; gender: "female" | "male" | "child"; use: string; use_km: string };
-export type SavedVoice = { id: string; name: string; description: string; instruction: string; cloned: boolean; editable: boolean };
+export type Preset = { id: string; name: string; name_km: string; gender: "female" | "male" | "child"; use: string; use_km: string; locked?: boolean };
+/** locked: every line starts from the same recording (an upload or a kept take), so the voice cannot drift. */
+export type SavedVoice = {
+  id: string; name: string; description: string; instruction: string; cloned: boolean; editable: boolean; locked?: boolean;
+  /** Owner only, for a voice from a recording: exactly what is said in it. */
+  transcript?: string; transcript_source?: "typed" | "auto" | "";
+  /** Owner only, for a voice from a description: the take waiting to be kept. */
+  take?: { seed: number } | null;
+};
 export type Catalog = {
   voices: Preset[];
   styles: { id: string; name: string; name_km: string }[];
