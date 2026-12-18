@@ -1,6 +1,6 @@
 # VoxCPM Staging Runbook — Hostinger KVM 2
 
-**For:** Pitou · **Prepared:** 2026-12-15 · **Deploys:** branch `voxcpm-staging`, verified application code commit `1e491ce`
+**For:** Pitou · **Prepared:** 2026-12-15 · **Deploys:** branch `voxcpm-staging`, verified application code commit `4db5e45`
 **Mode:** staging only, **mock TTS** (no real model), **auth required**, private (localhost-only).
 
 This is the hands-on companion to `voxcpm-vps-deployment-plan.md`. Copy the commands one block
@@ -30,8 +30,11 @@ Every Compose command must be run from `/opt/voxcpm/app` and include
 `-p voxcpm --env-file /opt/voxcpm/.env.staging --profile cpu`. Without `--env-file`, Compose finds
 no settings, falls back to port 8000 (already used by VibeVoice) and leaves mock mode off.
 
-> **Status, 2026-12-16:** steps 0–7 are done on srv849735. The container runs commit `1e491ce`
-> (checkout detached at that commit), healthy, capped at 1.5 GiB, and all smoke tests passed.
+> **Status, 2026-12-18:** steps 0–7 are done on srv849735. The container runs commit `4db5e45`,
+> healthy and capped at 1.5 GiB. The checkout there is on branch `koda-voice-website-port`, which
+> points to the same commit as `voxcpm-staging`. Mock mode is now **off** (`TTS_MOCK_MODE=false`):
+> real voices come from the GPU worker over the private tunnel in `docker-compose.override.yml`
+> (see `gpu-worker-implementation.md`). The mock-mode steps below describe the original install.
 > For day-to-day work, jump to **Everyday commands**. Steps 1–5 are for a fresh install only.
 
 ---
@@ -79,11 +82,11 @@ ls -d /opt/voxcpm/app 2>/dev/null || echo "/opt/voxcpm/app does not exist yet"
 mkdir -p /opt/voxcpm
 git clone --branch voxcpm-staging --single-branch https://github.com/pitoukhmer/VoxCPM.git /opt/voxcpm/app
 cd /opt/voxcpm/app
-git merge-base --is-ancestor 1e491ce HEAD && echo "verified app commit 1e491ce is included"
-git diff --name-only 1e491ce HEAD -- . ':!docs'
+git merge-base --is-ancestor 4db5e45 HEAD && echo "verified app commit 4db5e45 is included"
+git diff --name-only 4db5e45 HEAD -- . ':!docs'
 ```
 
-✅ **Expect:** `verified app commit 1e491ce is included`, and the second command prints **nothing**,
+✅ **Expect:** `verified app commit 4db5e45 is included`, and the second command prints **nothing**,
 meaning only documentation changed after the verified code. If it lists any other file, stop: the
 branch has code that wasn't verified.
 
